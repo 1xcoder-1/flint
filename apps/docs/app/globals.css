@@ -2281,70 +2281,6 @@
 }
 
 /* ------------------------------------------------------------- examples */
-.example-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(302px, 1fr));
-  gap: 22px;
-  margin: 0 0 28px;
-}
-.example-card {
-  border-radius: var(--radius-panel);
-  border: 1px solid var(--color-line);
-  background: var(--color-card);
-  overflow: hidden;
-}
-.example-body {
-  padding: 38px 28px;
-  min-height: 120px;
-  display: grid;
-  place-items: center;
-  font-size: 22px;
-  font-weight: 500;
-  color: var(--color-fg);
-  text-align: center;
-}
-.example-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding: 12px 16px;
-  border-top: 1px solid var(--color-line);
-  background: var(--color-inset);
-}
-.example-info h3 {
-  margin: 0;
-  font-size: 14.5px;
-  font-weight: 600;
-  color: var(--color-fg);
-}
-.example-info p {
-  margin: 2px 0 0;
-  font-size: 12.5px;
-  color: var(--color-faint);
-}
-.example-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.copy-inline {
-  display: inline-flex;
-}
-.example-src {
-  margin: 0;
-  padding: 16px 18px;
-  border-top: 1px solid var(--color-line);
-  background: var(--color-inset);
-  color: var(--color-ink);
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  line-height: 1.6;
-  tab-size: 2;
-  overflow-x: auto;
-}
-
 /* ---------------------------------------------------------------- responsive */
 @media (max-width: 900px) {
   .bento {
@@ -2459,11 +2395,6 @@
   }
   .catalog-grid {
     grid-template-columns: 1fr;
-  }
-  .example-grid {
-    grid-template-columns: 1fr;
-  }
-  .nav {
     gap: 0;
   }
   .footer-top {
@@ -2647,9 +2578,84 @@ pre.hl {
 .preview-code > .hl {
   padding: 16px 18px 18px;
 }
-.example-src > .hl {
-  font-size: inherit;
-  color: inherit;
+
+/* ------------------------------------------------------- effect gallery
+   The examples page runs every effect's main view. The cards reuse the parts the
+   effect pages are built from: the #121212 card, its corners, the 6% hairline, the
+   stage wash and the Allo face, so a grid card reads as the same object as a stage. */
+.g-sections {
+  margin-top: 34px;
+}
+.g-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+  gap: 14px;
+  margin: 0;
+}
+.g-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 0%, #1d1d1d, #181818 70%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: box-shadow 0.2s, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.g-card:hover {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+}
+.g-card:focus-visible {
+  outline: 2px solid #8ab4ff;
+  outline-offset: 3px;
+}
+.g-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 14px 0;
+  color: #979797;
+}
+.g-glyph {
+  display: grid;
+  place-items: center;
+}
+.g-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  color: #cdcdcd;
+}
+.g-body {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 16px 12px 10px;
+  min-height: 116px;
+}
+.g-demo {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.g-card .demo-pair {
+  cursor: pointer;
+}
+.g-grid .g-card .demo-pair .ncard,
+.g-grid .g-card .g-demo .ncard {
+  width: min(200px, 100%);
+}
+.g-hint {
+  margin: 0;
+  padding: 0 14px 11px;
+  font-size: 11.5px;
+  font-weight: 450;
+  color: #5e5e5e;
 }
 
 /* ------------------------------------------------------- docs pager card */
@@ -3613,7 +3619,8 @@ pre.hl {
 }
 
 /* DOM notification card: same art as the upstream canvas drawCard. */
-.fx-view .ncard {
+.fx-view .ncard,
+.g-card .ncard {
   width: min(360px, calc(100% - 48px));
   height: 84px;
   background: #1f2125;
@@ -3624,14 +3631,16 @@ pre.hl {
   padding: 0 16px;
   font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
 }
-.fx-view .ncard.sm {
+.fx-view .ncard.sm,
+.g-card .ncard.sm {
   width: min(300px, calc(100% - 28px));
   height: 72px;
   border-radius: 17px;
   gap: 12px;
   padding: 0 14px;
 }
-.fx-view .nc-thumb {
+.fx-view .nc-thumb,
+.g-card .nc-thumb {
   flex: none;
   width: 48px;
   height: 48px;
@@ -3639,18 +3648,21 @@ pre.hl {
   object-fit: cover;
   display: block;
 }
-.fx-view .ncard.sm .nc-thumb {
+.fx-view .ncard.sm .nc-thumb,
+.g-card .ncard.sm .nc-thumb {
   width: 41px;
   height: 41px;
   border-radius: 10px;
 }
-.fx-view .nc-body {
+.fx-view .nc-body,
+.g-card .nc-body {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
 }
-.fx-view .nc-meta {
+.fx-view .nc-meta,
+.g-card .nc-meta {
   display: flex;
   justify-content: space-between;
   font-size: 11px;
@@ -3658,7 +3670,8 @@ pre.hl {
   color: #858b94;
   line-height: 14px;
 }
-.fx-view .nc-title {
+.fx-view .nc-title,
+.g-card .nc-title {
   font-size: 14.5px;
   font-weight: 600;
   color: #f2f4f7;
@@ -3667,7 +3680,8 @@ pre.hl {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.fx-view .nc-text {
+.fx-view .nc-text,
+.g-card .nc-text {
   font-size: 13.5px;
   font-weight: 400;
   color: #a9afb8;
@@ -3690,6 +3704,14 @@ pre.hl {
 }
 
 /* ---------- Playground ---------- */
+.g-sections .section-title {
+  margin: 44px 0 14px;
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 680;
+  letter-spacing: -0.01em;
+  color: #fbfbfb;
+}
 .fx-view .pg {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 236px;
