@@ -629,13 +629,11 @@ ${entries.join("\n")}
 
 /** The "Copy prompt" text, like upstream promptFor(). */
 export function fxPrompt(id: string, title: string, desc: string, code: string): string {
-  return `Add the ${title} effect from ${PKG} to this React app. ${desc}
-Install: pnpm add ${PKG}
-Use these exact settings:
+  return `Implement the ${title} effect with ${PKG}, preset "${id}". ${desc}
 
 ${code}
 
-Hide the original view while it dissolves and update state after the promise resolves. Keep grains reasonable (6000 max per burst) and respect reduced motion.`;
+Keep the state update after the await; reduced motion is handled by the library.`;
 }
 
 /* ---------- tile scene data (mirrors the lists in web/demo.js) ---------- */
