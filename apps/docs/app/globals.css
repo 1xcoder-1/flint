@@ -3999,6 +3999,61 @@ pre.hl {
   color: var(--muted);
   max-width: 680px;
 }
+/* Prose blocks inside a card: lists keep the body rhythm, links keep the accent. */
+.fx-view ul.dc-text,
+.fx-view ul.dc-note {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.fx-view ul.dc-text li,
+.fx-view ul.dc-note li {
+  position: relative;
+  padding-left: 15px;
+}
+.fx-view ul.dc-text li::before,
+.fx-view ul.dc-note li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.7em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--faint);
+}
+.fx-view .dc-text a,
+.fx-view .dc-note a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.fx-view .dc-text a:hover,
+.fx-view .dc-note a:hover {
+  text-decoration: underline;
+}
+/* The install bar is left-aligned under its heading, on the card's own spacing. */
+.fx-view .install-actions-group {
+  justify-content: flex-start;
+  margin: 14px 0 22px;
+}
+/* On a card the controls take its surfaces: no cool-tinted gradient of their own. */
+.fx-view .install-command-bar,
+.fx-view .ai-prompt-bar {
+  border-color: var(--line-2);
+  background: var(--surface);
+  box-shadow: none;
+}
+.fx-view .install-command-bar:hover,
+.fx-view .ai-prompt-bar:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: var(--surface-2);
+  box-shadow: none;
+}
+.fx-view .custom-dropdown-menu {
+  background: var(--surface-2);
+  border-color: var(--line-2);
+}
 
 /* ---------- Best practices ---------- */
 .fx-view .bp {
