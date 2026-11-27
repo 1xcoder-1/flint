@@ -2587,14 +2587,10 @@ pre.hl {
   scroll-margin-top: 67px;
 }
 .fx-view .g-item {
-  margin-bottom: 40px;
+  margin-bottom: 44px;
 }
-.fx-view .section-title + .g-item {
-  margin-top: 6px;
-}
-/* The first group sits under the card's own padding, not a 52px section gap. */
-.fx-view > section:first-of-type > .section-title {
-  margin-top: 2px;
+.fx-view .g-item:last-child {
+  margin-bottom: 0;
 }
 
 /* ------------------------------------------------------- docs pager card */
