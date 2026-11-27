@@ -2682,6 +2682,29 @@ pre.hl {
   text-align: right;
   align-items: flex-end;
 }
+/* Under an effect page the pager is a sibling of the `.fx-view` card, so it has to take the same
+   32px inset as the content inside it. Its cards also borrow the `--surface-2` chip the header's
+   arrows use, instead of the page-coloured fill that read as two empty boxes on the backdrop. */
+.doc > .fx-view + .docs-pager {
+  margin: 44px 32px 8px;
+}
+.doc > .fx-view + .docs-pager .pager-card {
+  border-color: rgba(255, 255, 255, 0.04);
+  background: #1e1e1e;
+}
+.doc > .fx-view + .docs-pager .pager-card:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: #262626;
+}
+.doc > .fx-view + .docs-pager .pager-dir {
+  color: #979797;
+}
+.doc > .fx-view + .docs-pager .pager-title {
+  color: #fbfbfb;
+}
+.doc > .fx-view + .docs-pager .pager-card:hover .pager-title {
+  color: #8ab4ff;
+}
 
 /* ---------------------------------------------------------- prop pill */
 .prop-pill {
