@@ -1798,6 +1798,16 @@
 .doc > :not(.fx-view) {
   margin-inline: 26px;
 }
+/* An effect page is the card itself: it starts on the rule under the header instead of floating
+   24px below it, and its top corners square off against that rule, so the column between the two
+   side rules is covered edge to edge with no backdrop strip above it. */
+.doc:has(> .fx-view) {
+  padding-top: 0;
+}
+.doc > .fx-view {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
 .doc > br {
   display: none;
 }
