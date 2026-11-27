@@ -1789,19 +1789,13 @@
    24px below it, and its top corners square off against that rule, so the column between the two
    side rules is covered edge to edge with no backdrop strip above it. */
 .doc:has(> .fx-view) {
-  padding-top: 0;
-  /* The card owns the column top to bottom: the column takes the card's own colour and the
-     panel squares off against the rules above and below it, so no backdrop band and no
-     rounded corner shows at either end. */
-  padding-bottom: 0;
+  /* A short gutter keeps the panel off the two rules, and the column keeps the panel's colour
+     so the space above and below reads as part of it. */
+  padding: 14px 0 18px;
   background: #121212;
 }
 .doc > .fx-view {
-  border-radius: 0;
-}
-/* Without the corner the last block's own bottom padding would push the card past its edge. */
-.doc > .fx-view > :last-child {
-  margin-bottom: 0;
+  border-radius: var(--r-lg);
 }
 /* The footer's own 40px margin would leave a sheet-coloured band under the card. */
 .sheet:has(.fx-view) footer {
@@ -2304,7 +2298,9 @@
   }
   .pager-card.is-next {
     text-align: left;
-    align-items: flex-start;
+  }
+  .pager-card.is-next .pager-title {
+    justify-content: flex-start;
   }
   .docs-layout {
     grid-template-columns: 1fr;
@@ -2591,67 +2587,102 @@ pre.hl {
   margin-bottom: 0;
 }
 
-/* ------------------------------------------------------- docs pager card */
+/* ------------------------------------------------------- docs pager card
+   Two directions out of the page. Same dark chip family as the header arrows: a
+   quiet tile with the direction in words, the target's glyph if it has one, and an
+   arrow that answers the hover. */
 .docs-pager {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin: 56px 0 8px;
+  gap: 12px;
+  margin: 28px 0 0;
+}
+.doc > .fx-view + .docs-pager {
+  margin: 24px 32px 0;
 }
 .pager-card {
   display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 14px 16px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-card);
-  background: var(--color-card);
-  transition: border-color 0.15s ease, background 0.15s ease;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #181818;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  transition: background 0.2s, box-shadow 0.2s, transform 0.25s var(--ease-out);
 }
 .pager-card:hover {
-  border-color: #2a2d31;
-  background: var(--color-inset);
+  background: #1f2124;
+  box-shadow: inset 0 0 0 1px rgba(138, 180, 255, 0.34);
 }
-.pager-dir {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 12px;
-  color: var(--color-faint);
-}
-.pager-title {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--color-ink);
-}
-.pager-card:hover .pager-title {
-  color: var(--color-accent);
+.pager-card:active {
+  transform: scale(0.99);
 }
 .pager-card.is-next {
+  flex-direction: row-reverse;
   text-align: right;
-  align-items: flex-end;
 }
-/* Under an effect page the pager is a sibling of the `.fx-view` card, so it has to take the same
-   32px inset as the content inside it. Its cards also borrow the `--surface-2` chip the header's
-   arrows use, instead of the page-coloured fill that read as two empty boxes on the backdrop. */
-.doc > .fx-view + .docs-pager {
-  margin: 28px 32px 8px;
-}
-.doc > .fx-view + .docs-pager .pager-card {
-  border-color: rgba(255, 255, 255, 0.04);
-  background: #1e1e1e;
-}
-.doc > .fx-view + .docs-pager .pager-card:hover {
-  border-color: rgba(255, 255, 255, 0.12);
+.pager-arrow {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
   background: #262626;
+  color: #cdcdcd;
+  transition: background 0.2s, color 0.2s, transform 0.25s var(--ease-out);
 }
-.doc > .fx-view + .docs-pager .pager-dir {
+.pager-card:hover .pager-arrow {
+  background: rgba(138, 180, 255, 0.16);
+  color: #8ab4ff;
+}
+.pager-card.is-prev:hover .pager-arrow {
+  transform: translateX(-3px);
+}
+.pager-card.is-next:hover .pager-arrow {
+  transform: translateX(3px);
+}
+.pager-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.pager-dir {
+  font-size: 10.5px;
+  font-weight: 620;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: #979797;
 }
-.doc > .fx-view + .docs-pager .pager-title {
+.pager-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14.5px;
+  font-weight: 560;
+  line-height: 1.3;
   color: #fbfbfb;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: color 0.2s;
 }
-.doc > .fx-view + .docs-pager .pager-card:hover .pager-title {
+.pager-card.is-next .pager-title {
+  justify-content: flex-end;
+}
+.pager-card:hover .pager-title {
+  color: #8ab4ff;
+}
+.pager-glyph {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  color: #979797;
+  transition: color 0.2s;
+}
+.pager-card:hover .pager-glyph {
   color: #8ab4ff;
 }
 
