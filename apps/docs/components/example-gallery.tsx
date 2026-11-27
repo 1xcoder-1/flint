@@ -1,25 +1,25 @@
 "use client";
 
-/* The examples page: every effect's own first example, unedited. Each panel is the
-   effect page's head and preview block, so the stage, its tiles, the wash, the type
-   and the motion are the same objects, not a copy of them. */
+/* The examples page: each effect's own first example — the stage — under the effect's
+   name, inside the same `.fx-view` card the effect pages are built from, so the wash,
+   the surface, the type and the motion are the page's own objects and not a restyle. */
 
 import { EFFECT_GROUPS, EFFECTS } from "@/lib/effect-examples";
 import { FxPreview } from "./fx/effect-variant";
 
 export function ExampleGallery() {
   return (
-    <div className="g-sections">
+    <div className="fx-view">
       {EFFECT_GROUPS.map((group) => (
         <section key={group}>
           <h2 className="section-title">{group}</h2>
           {EFFECTS.filter((e) => e.group === group).map((e) => (
-            <article className="g-panel fx-view" key={e.slug}>
+            <article className="g-item" key={e.slug}>
               <header className="head">
                 <h1>{e.name}</h1>
                 <p className="sub">{e.tagline}</p>
               </header>
-              <FxPreview id={e.slug} />
+              <FxPreview id={e.slug} tiles={false} />
             </article>
           ))}
         </section>

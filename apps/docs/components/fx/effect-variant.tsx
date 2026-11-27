@@ -139,11 +139,11 @@ function NavArrow({ href, title, dir, label }: { href?: string; title?: string; 
 
 /* ---------- the first example: stage plus tiles, shared with the examples page ---------- */
 
-export function FxPreview({ id }: { id: string }) {
+export function FxPreview({ id, tiles = true }: { id: string; tiles?: boolean }) {
   return (
     <>
       <VariantStage id={id} />
-      <FxTiles id={id} />
+      {tiles ? <FxTiles id={id} /> : null}
     </>
   );
 }

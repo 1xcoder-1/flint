@@ -2580,27 +2580,21 @@ pre.hl {
 }
 
 /* ------------------------------------------------------- effect gallery
-   The examples page stacks every effect's own first example. Each panel is the
-   `.fx-view` card the effect pages are made of, so nothing here restyles the
-   stage, the tiles, the wash or the type — it only stacks them. */
-.g-sections {
-  margin-top: 8px;
+   The examples page is the effect page's card: one `.fx-view` around every effect's
+   first example. Nothing here restyles a surface or a type scale, it only stacks the
+   heads and stages that the effect pages already define. */
+.doc > .fx-view {
+  scroll-margin-top: 67px;
 }
-.g-panel {
-  margin-bottom: 14px;
+.fx-view .g-item {
+  margin-bottom: 40px;
 }
-/* Full bleed on the document column: the panels sit where an effect page's card
-   sits, so their 32px padding lands on the same pixels. */
-.doc > .g-sections {
-  margin-inline: 0;
+.fx-view .section-title + .g-item {
+  margin-top: 6px;
 }
-.g-sections .section-title {
-  margin: 44px 32px 14px;
-  font-size: 22px;
-  line-height: 1.3;
-  font-weight: 680;
-  letter-spacing: -0.01em;
-  color: #fbfbfb;
+/* The first group sits under the card's own padding, not a 52px section gap. */
+.fx-view > section:first-of-type > .section-title {
+  margin-top: 2px;
 }
 
 /* ------------------------------------------------------- docs pager card */
