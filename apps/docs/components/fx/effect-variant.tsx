@@ -137,6 +137,17 @@ function NavArrow({ href, title, dir, label }: { href?: string; title?: string; 
   );
 }
 
+/* ---------- the first example: stage plus tiles, shared with the examples page ---------- */
+
+export function FxPreview({ id }: { id: string }) {
+  return (
+    <>
+      <VariantStage id={id} />
+      <FxTiles id={id} />
+    </>
+  );
+}
+
 /* ---------- install panel (upstream installPanel, web edition) ---------- */
 
 const PEERS: [string, string, string][] = [
@@ -217,8 +228,7 @@ export function EffectVariant({
       {tab === "preview"
         ? (
             <>
-              <VariantStage id={id} />
-              <FxTiles id={id} />
+              <FxPreview id={id} />
               <h2 className="section-title" id="playground">Playground</h2>
               <FxPlayground id={id} title={effect.name} plat={plat} />
               <h2 className="section-title">Options</h2>
