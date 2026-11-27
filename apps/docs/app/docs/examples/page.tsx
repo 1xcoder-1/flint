@@ -7,7 +7,7 @@ export default function ExamplesPage() {
     <>
       <h1>Examples</h1>
       <p className="lead">
-        All 23 grain effects, running live on this page — the same playground
+        All 33 grain effects, running live on this page — the same playground
         the effect pages use, no video, no screenshot. Click a card or press
         Play, then copy the snippet.
       </p>

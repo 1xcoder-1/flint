@@ -5,7 +5,7 @@ import { Footer } from "@/components/footer";
 import "./globals.css";
 
 const DESCRIPTION =
-  "Twenty-three ready-made, dependency-free grain effects for React. Reduced-motion aware and SSR friendly.";
+  "Thirty-three ready-made, dependency-free grain effects for React. Reduced-motion aware and SSR friendly.";
 
 export const metadata: Metadata = {
   title: {
@@ -72,7 +72,7 @@ export default function RootLayout({
         <div className="banner">
           <span className="pill">New</span>
           <Link href="/docs/quickstart">
-            Flint v0.1.0 is out — twenty-three effects, zero dependencies →
+            Flint v0.1.0 is out — thirty-three effects, zero dependencies →
           </Link>
         </div>
         <div className="sheet-page">

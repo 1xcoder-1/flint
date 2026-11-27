@@ -17,7 +17,7 @@ export default function Quickstart() {
       <InstallTabs />
       <p>
         Flint is a single ESM + CJS package with React 18+ as its only peer
-        dependency. All twenty-three effects share one hand-written Canvas2D grain
+        dependency. All thirty-three effects share one hand-written Canvas2D grain
         engine, and the whole surface tree-shakes to what you import —
         pulling in <code className="inline-code">useDissolve</code> gets you
         the hook and the engine, nothing else.
@@ -36,7 +36,7 @@ export default function Quickstart() {
         update after the <code className="inline-code">await</code>.
       </p>
 
-      <h3>The twenty-three presets</h3>
+      <h3>The thirty-three presets</h3>
       <p>
         Exits: <code className="inline-code">dust</code>,{" "}
         <code className="inline-code">sand</code>,{" "}
@@ -48,19 +48,29 @@ export default function Quickstart() {
         <code className="inline-code">puff</code>,{" "}
         <code className="inline-code">shred</code>,{" "}
         <code className="inline-code">crush</code>,{" "}
-        <code className="inline-code">ripple</code>. Entrances:{" "}
+        <code className="inline-code">ripple</code>,{" "}
+        <code className="inline-code">crumble</code>,{" "}
+        <code className="inline-code">sweep</code>,{" "}
+        <code className="inline-code">unravel</code>,{" "}
+        <code className="inline-code">evaporate</code>. Entrances:{" "}
         <code className="inline-code">gather</code>,{" "}
         <code className="inline-code">rain</code>,{" "}
         <code className="inline-code">print</code>,{" "}
         <code className="inline-code">sparkle</code>,{" "}
-        <code className="inline-code">sink</code>. Gestures:{" "}
+        <code className="inline-code">sink</code>,{" "}
+        <code className="inline-code">unfold</code>,{" "}
+        <code className="inline-code">bloom</code>. Gestures:{" "}
         <code className="inline-code">snap</code>,{" "}
         <code className="inline-code">fling</code>,{" "}
         <code className="inline-code">charge</code>. Special:{" "}
         <code className="inline-code">morph</code>,{" "}
-        <code className="inline-code">zap</code>. Casual:{" "}
+        <code className="inline-code">zap</code>,{" "}
+        <code className="inline-code">iris</code>,{" "}
+        <code className="inline-code">blinds</code>. Casual:{" "}
         <code className="inline-code">peel</code>,{" "}
-        <code className="inline-code">melt</code>.
+        <code className="inline-code">melt</code>,{" "}
+        <code className="inline-code">confetti</code>,{" "}
+        <code className="inline-code">fizz</code>.
       </p>
 
       <h2>3. Use the ready-made wrappers</h2>
@@ -93,7 +103,7 @@ export default function Quickstart() {
           <Link className="inline" href="/docs/effects">
             All effects
           </Link>
-          : the twenty-three presets, each with a tunable playground and copy-paste
+          : the thirty-three presets, each with a tunable playground and copy-paste
           code
         </li>
         <li>

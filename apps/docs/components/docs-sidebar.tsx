@@ -38,6 +38,10 @@ const GROUPS: Group[] = [
       { href: "/docs/effects/shred", label: "Shred" },
       { href: "/docs/effects/crush", label: "Crush" },
       { href: "/docs/effects/ripple", label: "Ripple" },
+      { href: "/docs/effects/crumble", label: "Crumble" },
+      { href: "/docs/effects/sweep", label: "Sweep" },
+      { href: "/docs/effects/unravel", label: "Unravel" },
+      { href: "/docs/effects/evaporate", label: "Evaporate" },
     ],
   },
   {
@@ -48,6 +52,8 @@ const GROUPS: Group[] = [
       { href: "/docs/effects/print", label: "Print" },
       { href: "/docs/effects/sparkle", label: "Sparkle" },
       { href: "/docs/effects/sink", label: "Sink" },
+      { href: "/docs/effects/unfold", label: "Unfold" },
+      { href: "/docs/effects/bloom", label: "Bloom" },
     ],
   },
   {
@@ -63,6 +69,8 @@ const GROUPS: Group[] = [
     links: [
       { href: "/docs/effects/morph", label: "Morph" },
       { href: "/docs/effects/zap", label: "Zap" },
+      { href: "/docs/effects/iris", label: "Iris" },
+      { href: "/docs/effects/blinds", label: "Blinds" },
     ],
   },
   {
@@ -70,6 +78,8 @@ const GROUPS: Group[] = [
     links: [
       { href: "/docs/effects/peel", label: "Peel" },
       { href: "/docs/effects/melt", label: "Melt" },
+      { href: "/docs/effects/confetti", label: "Confetti" },
+      { href: "/docs/effects/fizz", label: "Fizz" },
     ],
   },
 ];

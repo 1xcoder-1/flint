@@ -8,7 +8,7 @@ export default function EffectsPage() {
     <>
       <h1>Effects</h1>
       <p className="lead">
-        Twenty-three grain effects for any view — dust it away, gather it back, or
+        Thirty-three grain effects for any view — dust it away, gather it back, or
         tear it apart with a gesture. Each one is one call to the shared engine.
       </p>
 

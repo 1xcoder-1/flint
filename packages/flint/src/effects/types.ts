@@ -1,20 +1,22 @@
 import type { RefObject } from "react";
 
-/** The 22 effects, in the same groups the docs use. */
+/** The 33 effects, in the same groups the docs use. */
 export type SwashPreset =
   | "dust" | "sand" | "ember" | "pixel" | "vortex" | "shatter" | "stream"
   | "puff" | "shred" | "crush" | "zap" | "ripple"
+  | "crumble" | "sweep" | "unravel" | "evaporate"
   | "gather" | "rain" | "print" | "sparkle" | "sink"
+  | "unfold" | "bloom"
   | "snap" | "fling" | "charge"
-  | "morph"
-  | "peel" | "melt";
+  | "morph" | "iris" | "blinds"
+  | "peel" | "melt" | "confetti" | "fizz";
 
 export type SwashOrigin = "left" | "right" | "top" | "bottom" | "center" | { x: number; y: number };
 export type SwashPoint = { x: number; y: number };
 export type SwashBox = { x: number; y: number; width: number; height: number };
 
 export interface DissolveOptions {
-  /** Which of the 23 effects to run. */
+  /** Which of the 33 effects to run. */
   preset?: SwashPreset;
   /** Grain count. Each preset has its own default. */
   grain?: number;

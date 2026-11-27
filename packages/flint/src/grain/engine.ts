@@ -723,9 +723,9 @@ const sink: GrainVariant = {
 };
 
 const zap: GrainVariant = {
-  // Electric: grains jump in scanline steps, flickering toward the element colour.
+  // Electric: the rows scan downward, every grain jumping in steps and flickering.
   grain: 3, spread: 0.5, jitter: 0.14, extra: 2, tint: 'dominant',
-  timing: (g) => ({ delay: g.r1 * 0.5, life: 0.3 }),
+  timing: (g, P) => ({ delay: (g.row / Math.max(1, P.rows - 1)) * 0.5 + g.r1 * 0.08, life: 0.3 }),
   prepare(d, stride, count) {
     for (let i = 0; i < count; i++) {
       const k = i * stride;
@@ -733,14 +733,262 @@ const zap: GrainVariant = {
       d[k + 9] = 5 + d[k + 4] * 24;
     }
   },
-  step(o, t, d, k) {
-    const q = Math.floor(t * 7) / 7;
-    const flick = Math.sin(t * 40 + d[k + 5] * 6.28) > 0 ? 1 : 0.62;
+  step(o, t, d, k, P) {
+    // Flicker knob: more steps per grain life reads as a hotter discharge.
+    const steps = Math.max(3, Math.round(5 + ((P.n0 || 1) - 1) * 5));
+    const q = Math.floor(t * steps) / steps;
+    const flick = Math.sin(t * 40 + d[k + 5] * 6.28) > 0 ? 1 : 0.78;
     o.cx += d[k + 8] * q * flick;
     o.cy -= d[k + 9] * q * (0.6 + 0.4 * flick);
     o.s = 1 - 0.4 * q;
     o.k = flick * (1 - q);
     o.a = (1 - q * q) * flick;
+  },
+};
+
+/* ---------- crumble, sweep, unravel, evaporate ---------- */
+
+const crumble: GrainVariant = {
+  // Heavy chunks break loose from the bottom up, tumble and squash as they land.
+  grain: 5, spread: 0.55, jitter: 0.12, extra: 3,
+  timing: (g, P) => ({ delay: (g.ly / P.h) * 0.35 + (1 - g.lx / P.w) * 0.1 + g.r1 * 0.14, life: 0.5 }),
+  prepare(d, stride, count) {
+    for (let i = 0; i < count; i++) {
+      const k = i * stride, side = d[k + 3] - 0.5;
+      d[k + 8] = side * 80;
+      d[k + 9] = 60 + d[k + 4] * 200;
+      d[k + 10] = side * 6 + (d[k + 5] - 0.5) * 3;
+    }
+  },
+  step(o, t, d, k) {
+    const e = t * t, land = ss(Math.max(0, (t - 0.55) / 0.45));
+    o.cx += d[k + 8] * e;
+    o.cy += d[k + 9] * e;
+    o.rot = d[k + 10] * e;
+    o.s = (1 - 0.2 * t) * (1 + 0.24 * land);
+    o.a = 1 - ss(Math.max(0, (t - 0.32) / 0.68));
+  },
+};
+
+const sweep: GrainVariant = {
+  // A gust crosses the view from the leading edge: grains lift into an arc and slide out.
+  grain: 4, spread: 0.55, jitter: 0.1, extra: 4,
+  timing: (g, P) => ({ delay: (1 - g.lx / P.w) * 0.4 + (g.ly / P.h) * 0.12 + g.r1 * 0.08, life: 0.45 }),
+  prepare(d, stride, count) {
+    for (let i = 0; i < count; i++) {
+      const k = i * stride;
+      d[k + 8] = 130 + d[k + 3] * 220;
+      d[k + 9] = 40 + d[k + 4] * 90;
+      d[k + 10] = 30 + d[k + 5] * 70;
+      d[k + 11] = (d[k + 4] - 0.5) * 5;
+    }
+  },
+  step(o, t, d, k) {
+    const e = t * t;
+    o.cx += d[k + 8] * e;
+    o.cy += -d[k + 9] * Math.sin(t * Math.PI) + d[k + 10] * e;
+    o.rot = d[k + 11] * e;
+    o.s = 1 - 0.35 * t;
+    o.a = 1 - ss(Math.max(0, (t - 0.3) / 0.7));
+  },
+};
+
+const unravel: GrainVariant = {
+  // The view unthreads into strands: each column lets go from the top and drops away.
+  grain: 3, spread: 0.6, jitter: 0.12, extra: 2,
+  timing: (g, P) => ({ delay: (g.lx / P.w) * 0.45 + (1 - g.ly / P.h) * 0.12 + g.r1 * 0.08, life: 0.45 }),
+  prepare(d, stride, count) {
+    for (let i = 0; i < count; i++) {
+      const k = i * stride;
+      d[k + 8] = (d[k + 3] - 0.5) * 16;
+      d[k + 9] = 40 + d[k + 4] * 170;
+    }
+  },
+  step(o, t, d, k) {
+    const e = t * t;
+    o.cx += d[k + 8] * e;
+    o.cy += d[k + 9] * e;
+    o.s = 1 - 0.55 * t;
+    o.rot = (d[k + 5] - 0.5) * 0.5 * e;
+    o.a = 1 - ss(Math.max(0, (t - 0.25) / 0.75));
+  },
+};
+
+const evaporate: GrainVariant = {
+  // Burns off as mist: the view thins upward and lightens toward paper as it goes.
+  grain: 2.5, spread: 0.5, jitter: 0.12, tint: 'paper',
+  timing: (g, P) => ({ delay: (g.ly / P.h) * 0.3 + g.r1 * 0.22, life: 0.6 }),
+  step(o, t, d, k, P) {
+    const drift = Math.min(2, Math.max(0.3, P.n0 || 1)), e = eo(t);
+    // The curl grows as the grain leaves, so the mist opens out instead of vibrating.
+    o.cx += Math.sin(t * 4.2 + d[k + 5] * 6.28) * (6 + 10 * t) * drift * e + (d[k + 3] - 0.5) * 18 * e;
+    o.cy -= (28 + d[k + 4] * 90) * e * (0.6 + 0.4 * drift);
+    o.s = 1 - 0.45 * t;
+    o.rot = (d[k + 5] - 0.5) * 2 * e;
+    o.k = ss(Math.min(1, t * 1.6)) * 0.78;
+  },
+};
+
+/* ---------- unfold, bloom ---------- */
+
+const unfold: GrainVariant = {
+  // A letter unfolding: the view opens from the bottom fold line, the crease darkest first.
+  grain: 4, natural: 'in', extra: 3, tint: 'paper',
+  timing: (g, P) => ({ delay: (1 - g.ly / P.h) * 0.5 + g.r1 * 0.06, life: 0.5 }),
+  prepare(d, stride, count, P) {
+    for (let i = 0; i < count; i++) {
+      const k = i * stride, y = d[k + 1] / P.h;
+      d[k + 8] = (P.h - d[k + 1]) * 0.9; // distance back to the fold line
+      d[k + 9] = (d[k + 3] - 0.5) * 10 * y;
+      d[k + 10] = y;
+    }
+  },
+  step(o, t, d, k, P) {
+    if (t >= 1) { o.a = 1; return; }
+    const v = 1 - backOut(t), y = d[k + 10], crease = Math.min(3, Math.max(0.2, P.n0 ?? 1));
+    o.cy += d[k + 8] * v;
+    o.cx += d[k + 9] * v;
+    o.s = 0.88 + 0.12 * (1 - v);
+    // The crease shade must die out before the grain lands, or every grain keeps a grey film.
+    o.dark = v * 0.45 * y * crease * (1 - ss(t));
+    o.k = 0.4 * v * (1 - y); // the fold line itself catches the light
+    o.a = ss(Math.min(1, t * 3.2));
+  },
+};
+
+const bloom: GrainVariant = {
+  // The view swells out of its own centre, the whole frame growing until it is whole.
+  grain: 3, natural: 'in', extra: 2,
+  timing: (g) => ({ delay: g.r1 * 0.5, life: 0.45 }),
+  prepare(d, stride, count, P) {
+    for (let i = 0; i < count; i++) {
+      const k = i * stride;
+      // Start at 22% of the view around its centre, so the frame itself grows.
+      d[k + 8] = (P.w / 2 - d[k]) * 0.78 + (d[k + 3] - 0.5) * 10;
+      d[k + 9] = (P.h / 2 - d[k + 1]) * 0.78 + (d[k + 4] - 0.5) * 10;
+    }
+  },
+  step(o, t, d, k) {
+    if (t >= 1) { o.a = 1; return; }
+    const v = 1 - ss(t);
+    o.cx += d[k + 8] * v;
+    o.cy += d[k + 9] * v;
+    // Scale overshoots on the way in, the frame lands with a small pop.
+    o.s = 0.55 + 0.45 * eo(t) + 0.14 * Math.max(0, Math.sin((t - 0.55) * Math.PI * 2.6)) * ss(Math.min(1, t * 3));
+    o.rot = (d[k + 5] - 0.5) * 1.5 * v;
+    o.a = ss(Math.min(1, t * 3.2));
+  },
+};
+
+/* ---------- iris, blinds ---------- */
+
+const iris: GrainVariant = {
+  // A camera aperture: a bright ring runs out from the touch point and closes over the view.
+  grain: 3, natural: 'both', ownsOrigin: true, extra: 2, spread: 0.5, jitter: 0.08, tint: 'dominant',
+  timing: (g, P) => {
+    const dn = Math.min(1, Math.hypot(g.lx - P.ox, g.ly - P.oy) / (P.maxD || 1));
+    return { delay: dn * 0.55 + g.r1 * 0.08, life: 0.4 };
+  },
+  prepare(d, stride, count, P) {
+    for (let i = 0; i < count; i++) {
+      const k = i * stride;
+      const dx = d[k] - P.ox, dy = d[k + 1] - P.oy, dist = Math.hypot(dx, dy) || 1;
+      d[k + 8] = dx / dist;
+      d[k + 9] = dy / dist;
+    }
+  },
+  step(o, t, d, k, P) {
+    if (t >= 1 && P.dir === 1) { o.a = 1; return; }
+    const rim = Math.sin(Math.min(1, t) * Math.PI);
+    if (P.dir === 0) {
+      const e = t * t;
+      o.cx += d[k + 8] * 26 * e;
+      o.cy += d[k + 9] * 26 * e;
+      o.s = 1 - 0.6 * ss(Math.max(0, (t - 0.45) / 0.55));
+      o.k = rim;
+      o.a = 1 - ss(Math.max(0, (t - 0.5) / 0.5));
+      return;
+    }
+    // In: the ring opens outward and the grains settle behind it.
+    const v = 1 - eo(t);
+    o.cx += d[k + 8] * 10 * v;
+    o.cy += d[k + 9] * 10 * v;
+    o.s = 0.4 + 0.6 * eo(t);
+    o.k = rim;
+    o.a = ss(Math.min(1, t * 2.4));
+  },
+};
+
+const blinds: GrainVariant = {
+  // Slats flip shut from the top: each row turns over with a dark crease and a light edge. The
+  // row order is the whole point, so blinds ignores `origin` and keeps its own stagger.
+  grain: 4, spread: 0.35, jitter: 0.04, extra: 1, tint: 'paper', ownsOrigin: true,
+  timing: (g, P) => ({
+    delay: (g.row / Math.max(1, P.rows - 1)) * 0.55 * Math.min(1.5, Math.max(0.3, P.n0 || 1)) + g.r1 * 0.04,
+    life: 0.35,
+  }),
+  prepare(d, stride, count) {
+    for (let i = 0; i < count; i++) d[i * stride + 8] = (d[i * stride + 4] - 0.5) * 5;
+  },
+  step(o, t, d, k) {
+    const turn = Math.sin(Math.min(1, t) * Math.PI);
+    o.cy += d[k + 8] * t;
+    o.s = 1 - 0.55 * ss(t);
+    o.dark = 0.5 * (1 - turn);
+    o.k = 0.5 * Math.pow(turn, 0.6);
+    o.a = 1 - ss(Math.max(0, (t - 0.55) / 0.45));
+  },
+};
+
+/* ---------- confetti, fizz ---------- */
+
+const confetti: GrainVariant = {
+  // Celebration: the view bursts into bits that spin up, then flutter down.
+  grain: 5, spread: 0.5, jitter: 0.15, extra: 4, tint: 'dominant',
+  timing: (g) => ({ delay: g.r1 * 0.25, life: 0.75 }),
+  prepare(d, stride, count, P) {
+    const spread = Math.min(2, Math.max(0.4, P.n0 || 1));
+    for (let i = 0; i < count; i++) {
+      const k = i * stride, ang = -Math.PI / 2 + (d[k + 3] - 0.5) * 1.6 * spread, speed = 70 + d[k + 4] * 150;
+      d[k + 8] = Math.cos(ang) * speed;
+      d[k + 9] = Math.sin(ang) * speed;
+      d[k + 10] = (d[k + 5] - 0.5) * 14 * (0.8 + d[k + 3] * 0.6);
+      d[k + 11] = d[k + 4] * 0.9;
+    }
+  },
+  step(o, t, d, k) {
+    const e = eo(t), fall = t * t;
+    o.cx += d[k + 8] * e + Math.sin(t * (7 + d[k + 4] * 6) + d[k + 5] * 6.28) * 7 * t;
+    o.cy += d[k + 9] * e + 150 * fall;
+    o.rot = d[k + 10] * t;
+    o.s = 1 - 0.15 * t;
+    o.k = d[k + 11];
+    // Paper catches the light as it turns, the shade keeps the bits from flattening into dots.
+    o.shade = 0.75 + 0.25 * Math.sin(t * 11 + d[k + 4] * 6.28);
+    o.a = 1 - ss(Math.max(0, (t - 0.45) / 0.55));
+  },
+};
+
+const fizz: GrainVariant = {
+  // Carbonation: grains jitter in place, then pop straight up and blink out.
+  grain: 3, spread: 0.5, jitter: 0.14, extra: 2,
+  timing: (g) => ({ delay: g.r1 * 0.55, life: 0.3 }),
+  prepare(d, stride, count) {
+    for (let i = 0; i < count; i++) {
+      const k = i * stride;
+      d[k + 8] = (d[k + 3] - 0.5) * 12;
+      d[k + 9] = 80 + d[k + 4] * 180;
+    }
+  },
+  step(o, t, d, k) {
+    const hold = Math.min(1, t * 2.4) * (1 - t);
+    o.cx += Math.sin(t * 44 + d[k + 5] * 6.28) * 2.4 * (1 - t) + d[k + 8] * hold * 0.4;
+    if (t > 0.4) {
+      const q = (t - 0.4) / 0.6;
+      o.cy -= d[k + 9] * q * q;
+      o.s = 1 - 0.45 * q;
+    }
+    o.a = 1 - ss(Math.max(0, (t - 0.35) / 0.65));
   },
 };
 
@@ -1080,7 +1328,8 @@ const shatter: CustomVariant = {
 
 export const VARIANTS: Record<string, Variant> = {
   dust, sand, ember, pixel, vortex, snap, fling, stream, gather, rain, print, charge, peel, melt,
-  puff, shred, crush, sparkle, sink, zap, ripple,
+  puff, shred, crush, sparkle, sink, zap, ripple, crumble, sweep, unravel, evaporate,
+  unfold, bloom, iris, blinds, confetti, fizz,
   morph: { grain: 4, custom: true },
   shatter,
 };

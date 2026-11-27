@@ -22,11 +22,14 @@ export const GRAIN: Record<string, number> = {
   dust: 3, sand: 2.5, ember: 3, pixel: 7, vortex: 3, shatter: 3, stream: 3.5,
   gather: 3, rain: 3, print: 3, snap: 3, fling: 3, charge: 3, morph: 4, peel: 3, melt: 3,
   puff: 3.5, shred: 4, crush: 3, sparkle: 2.5, sink: 3, zap: 3, ripple: 3,
+  crumble: 5, sweep: 4, unravel: 3, evaporate: 2.5, unfold: 4, bloom: 3,
+  iris: 3, blinds: 4, confetti: 5, fizz: 3,
 };
 export const ATLAS = ["dust", "sand", "ember", "pixel", "vortex", "snap", "fling",
   "stream", "gather", "rain", "print", "charge", "peel",
-  "puff", "shred", "crush", "sparkle", "sink", "zap", "ripple"];
-export const ENTRANCES = ["gather", "rain", "print", "sparkle", "sink"];
+  "puff", "shred", "crush", "sparkle", "sink", "zap", "ripple",
+  "crumble", "sweep", "unravel", "evaporate", "iris", "blinds", "confetti", "fizz"];
+export const ENTRANCES = ["gather", "rain", "print", "sparkle", "sink", "unfold", "bloom"];
 export const CLASSIC = ["dust", "sand", "ember", "pixel", "vortex"];
 export const ORIGINS = ["auto", "touch", "left", "right", "top", "bottom", "center"];
 export const FLINGS = [
@@ -49,6 +52,11 @@ export const KNOB: Record<string, KnobSpec> = {
     fmt: (v) => `${Math.round(v * 100)}%`, when: (s) => s.mode === "hand",
   },
   ripple: { key: "n", title: "Crest", min: 0.4, max: 2.5, step: 0.1, def: 1, fmt: (v) => `${v}x` },
+  zap: { key: "n", title: "Flicker", min: 0.4, max: 2, step: 0.1, def: 1, fmt: (v) => `${v}x` },
+  confetti: { key: "n", title: "Spread", min: 0.4, max: 2, step: 0.1, def: 1, fmt: (v) => `${v}x` },
+  blinds: { key: "n", title: "Stagger", min: 0.3, max: 1.5, step: 0.05, def: 1, fmt: (v) => `${v}x` },
+  evaporate: { key: "n", title: "Drift", min: 0.3, max: 2, step: 0.1, def: 1, fmt: (v) => `${v}x` },
+  unfold: { key: "n", title: "Crease", min: 0.2, max: 3, step: 0.1, def: 1, fmt: (v) => `${v}x` },
 };
 
 export const MODES: Record<string, { title: string; opts: [string, string][]; def: string }> = {
@@ -69,6 +77,9 @@ export function durationDef(id: string, s: FxSettings): number {
   if (id === "shred") return 1300;
   if (id === "zap") return 1100;
   if (id === "ripple") return 1400;
+  if (id === "confetti") return 1100;
+  if (id === "blinds") return 1100;
+  if (id === "fizz") return 1000;
   return 1500;
 }
 
@@ -76,7 +87,7 @@ export function durationDef(id: string, s: FxSettings): number {
 export function caps(id: string, s: FxSettings) {
   const hook = id === "charge" || id === "morph" || (id === "peel" && s.mode === "hand") || s.mode === "scrub";
   return {
-    origin: (ATLAS.includes(id) || id === "shatter") && !hook && id !== "peel",
+    origin: (ATLAS.includes(id) || id === "shatter") && !hook && id !== "peel" && id !== "blinds",
     direction: !hook,
     field: ATLAS.includes(id) && !hook && id !== "peel",
     grain: id !== "shatter",
@@ -90,7 +101,9 @@ export function caps(id: string, s: FxSettings) {
 export function defaultsFor(id: string): FxSettings {
   const s: FxSettings = {
     mode: MODES[id]?.def ?? null,
-    origin: id === "snap" || id === "shatter" || id === "ripple" ? "touch" : "auto",
+    origin: id === "snap" || id === "shatter" || id === "ripple" || id === "iris"
+      ? "touch"
+      : id === "confetti" ? "bottom" : "auto",
     direction: naturalOf(id) as "out" | "in",
     field: false,
     grain: GRAIN[id] ?? 3,
@@ -114,6 +127,14 @@ export function hintFor(id: string, s: FxSettings): string {
   if (id === "crush") return "Tap the card to press it flat";
   if (id === "zap") return "Tap the card to spark it out";
   if (id === "ripple") return "Tap the card where the stone should land";
+  if (id === "crumble") return "Tap the card to break it apart";
+  if (id === "sweep") return "Tap the card to let the gust take it";
+  if (id === "unravel") return "Tap the card to unthread it";
+  if (id === "evaporate") return "Tap the card to let it burn off";
+  if (id === "iris") return "Tap the card where the aperture starts";
+  if (id === "blinds") return "Tap the card to roll it shut";
+  if (id === "confetti") return "Tap the card to burst it into confetti";
+  if (id === "fizz") return "Tap the card to fizz it away";
   if (caps(id, s).origin && s.origin === "touch") return "Tap the card where it should break";
   return "Tap the card or press Play";
 }
@@ -129,6 +150,9 @@ export const STAGE_HINTS: Record<string, string> = {
   morph: "Tap to morph", melt: "Tap",
   puff: "Tap", shred: "Tap", crush: "Tap", zap: "Tap", ripple: "Tap a spot",
   sparkle: "Tap to replay", sink: "Tap to replay",
+  crumble: "Tap", sweep: "Tap", unravel: "Tap", evaporate: "Tap",
+  unfold: "Tap to replay", bloom: "Tap to replay",
+  iris: "Tap a spot", blinds: "Tap", confetti: "Tap", fizz: "Tap",
 };
 
 export type FxCard = { app: string; title: string; body: string; painting: string };
@@ -159,6 +183,16 @@ export const FX_COPY: Record<string, FxCard> = {
   sink: { app: "Fitness", title: "Session logged", body: "38 min, 420 kcal. Nice work.", painting: "valley" },
   zap: { app: "Deploys", title: "Build 2048", body: "Zapped onto the staging cluster.", painting: "arch" },
   ripple: { app: "Pond", title: "Stone skipped", body: "Three rings and it sank at the fourth.", painting: "pond" },
+  crumble: { app: "Blocks", title: "Tower at level 9", body: "Pull one brick and the rest follow.", painting: "aqueduct" },
+  sweep: { app: "Desk", title: "Wind advisory", body: "Gusts at 40 km/h until evening.", painting: "pines" },
+  unravel: { app: "Knit", title: "Pattern, draft 3", body: "Row twelve, thread by thread.", painting: "cypress" },
+  evaporate: { app: "Weather", title: "Fog lifting", body: "Visibility 200 m, clearing by noon.", painting: "valley" },
+  unfold: { app: "Archive", title: "Letter, 1974", body: "Folded three times, opened once.", painting: "temple" },
+  bloom: { app: "Garden", title: "First bloom", body: "Seed to petals in three days.", painting: "tuscany" },
+  iris: { app: "Camera", title: "Aperture f/2.8", body: "Tap where the focus should fall.", painting: "arch" },
+  blinds: { app: "Studio", title: "Roll the blinds", body: "Afternoon light, slat by slat.", painting: "villa" },
+  confetti: { app: "Ship", title: "You shipped it", body: "Three weeks of work, one green build.", painting: "pond" },
+  fizz: { app: "Soda", title: "Open the bottle", body: "Cold, 4 °C, first pour of the day.", painting: "lake" },
 };
 
 /** The two example tiles under the stage: exact upstream titles and hints. */
@@ -255,6 +289,46 @@ export const TILE_META: Record<string, [{ title: string; hint: string }, { title
     { title: "Drop a pebble", hint: "Tap the pond where it lands" },
     { title: "Tags", hint: "Tap a tag to ripple it away" },
   ],
+  crumble: [
+    { title: "Demolish a tower", hint: "Tap the tower, bottom first" },
+    { title: "Brick wall", hint: "Tap bricks to break the wall down" },
+  ],
+  sweep: [
+    { title: "Clear the desk", hint: "Press Gust and watch it all go" },
+    { title: "Inbox swept", hint: "Tap a mail, it leaves to the right" },
+  ],
+  unravel: [
+    { title: "Unthread a note", hint: "Tap the note" },
+    { title: "Draft shelf", hint: "Tap a draft to unravel it" },
+  ],
+  evaporate: [
+    { title: "Fog on the glass", hint: "Tap the pane" },
+    { title: "Tags", hint: "Tap a tag to let it burn off" },
+  ],
+  unfold: [
+    { title: "Open the letter", hint: "Press Unfold" },
+    { title: "Feed", hint: "Press Unfold to open more" },
+  ],
+  bloom: [
+    { title: "Plant a seed", hint: "Press Plant" },
+    { title: "Feed", hint: "Press Grow to bloom more" },
+  ],
+  iris: [
+    { title: "Aperture", hint: "Tap where the ring should start" },
+    { title: "Frames", hint: "Tap a frame where it should close" },
+  ],
+  blinds: [
+    { title: "Afternoon window", hint: "Tap the window" },
+    { title: "Toasts", hint: "Tap a toast to roll it away" },
+  ],
+  confetti: [
+    { title: "Ship a release", hint: "Press Ship" },
+    { title: "Tags", hint: "Tap a tag to burst it" },
+  ],
+  fizz: [
+    { title: "Cold bottle", hint: "Tap the bottle" },
+    { title: "Toasts", hint: "Tap a toast to fizz it away" },
+  ],
 };
 
 /* ---------- head glyph (mirrors web/icons.js) ---------- */
@@ -294,6 +368,25 @@ const FX: Record<string, (c: number, r: number) => GlyphPoint> = {
     return { x: 2 + dx * (1 + d * 0.22), y: 2 + dy * (1 + d * 0.22), o: 0.2 + 0.8 * ring };
   },
   morph: (c, r) => ({ x: c, y: r, o: c < 2 ? 1 : c === 2 ? 0.5 : Math.hypot(c - 3.5, r - 2) < 1.8 ? 1 : 0.1 }),
+  crumble: (c, r) => ({ x: c + (r - 2) * 0.28, y: r + (2 - c) * 0.5, o: 1 - r / 7, sq: true, rot: true }),
+  sweep: (c, r) => ({ x: c + (c / N) ** 1.6 * 2.4, y: r - Math.sin((c / N) * Math.PI) * 1.4, o: 1 - c / 7 }),
+  unravel: (c, r) => ({ x: c, y: r + (c % 2) * 0.8 + r * 0.12, o: 1 - r / 9, sq: true }),
+  evaporate: (c, r) => ({ x: c + (r - 2) * 0.3, y: r - (1 - r / 4) * 1.2, o: 1 - r / 8 }),
+  unfold: (c, r) => ({ x: c, y: 2.6 + (r / 4) * 1.5, o: 1, sq: true }),
+  bloom: (c, r) => {
+    const dx = c - 2, dy = r - 2, d = Math.hypot(dx, dy);
+    return { x: 2 + dx * 1.42, y: 2 + dy * 1.42, o: 1 - d / 5 };
+  },
+  iris: (c, r) => {
+    const dx = c - 2, dy = r - 2, d = Math.hypot(dx, dy), ang = Math.atan2(dy, dx);
+    return { x: 2 + Math.cos(ang) * d * 0.95, y: 2 + Math.sin(ang) * d * 0.95, o: 0.25 + 0.75 * Math.abs(Math.sin(d * 1.2)) };
+  },
+  blinds: (c, r) => ({ x: c, y: r, o: r % 2 === 0 ? 1 : 0.3, sq: true }),
+  confetti: (c, r) => ({
+    x: c + ((c * 7 + r) % 3) * 0.26 - 0.26, y: r + ((r * 5 + c) % 3) * 0.26 - 0.26,
+    o: (c * 3 + r * 5) % 4 === 0 ? 0.25 : 1, sq: true, rot: true, warm: (c + r) % 3 === 0,
+  }),
+  fizz: (c, r) => ({ x: c + Math.sin(c * 1.7) * 0.3, y: r - (1 - r / 4) * 1.1, o: (c + r) % 3 ? 1 : 0.4 }),
 };
 
 export type GlyphCell =
@@ -637,7 +730,7 @@ export type TileSpec =
   | { kind: "hold"; preset: string; label?: string; rows?: FxRow[]; empty?: string; holdMs: number }
   | { kind: "morph"; variant: "profile" | "product"; preset: string; a: [string, string]; b: [string, string]; pillA: [string, string]; pillB: [string, string] }
   | { kind: "peel"; variant: "sticker" | "lid"; preset: string; sticker?: TileArt; lid?: TileArt[] }
-  | { kind: "doc"; art: TileArt; preset: string; label: string; w: number; h: number; opts?: Record<string, unknown> }
+  | { kind: "doc"; art: TileArt; preset: string; label: string; w: number; h: number; opts?: Record<string, unknown>; dir?: "in" | "out" }
   | { kind: "stream"; row: FxRow; label: string; preset: string };
 
 export const TILE_SPECS: Record<string, [TileSpec, TileSpec]> = {
@@ -763,5 +856,51 @@ export const TILE_SPECS: Record<string, [TileSpec, TileSpec]> = {
   ripple: [
     { kind: "one", art: { k: "photo", name: "pond" }, preset: "ripple", back: 900, touch: true },
     { kind: "tags", items: FX_TAGS, preset: "ripple", opts: { duration: 1400 } },
+  ],
+  crumble: [
+    { kind: "one", art: { k: "note" }, preset: "crumble", back: 900 },
+    {
+      kind: "grid", cols: 3, cellH: 96, preset: "crumble", opts: { duration: 1400 },
+      art: ["aqueduct", "temple", "villa", "arch", "valley", "pond"].map((n) => ({ k: "photo", name: n }) as TileArt),
+    },
+  ],
+  sweep: [
+    { kind: "clear", rows: FX_NOTIFS, preset: "sweep", label: "Gust", empty: "Desk is clear" },
+    { kind: "list", rows: FX_MAIL.slice(0, 3), preset: "sweep", empty: "Inbox swept" },
+  ],
+  unravel: [
+    { kind: "one", art: { k: "note" }, preset: "unravel", back: 900 },
+    { kind: "list", rows: FX_DRAFTS, preset: "unravel", empty: "Shelf is empty" },
+  ],
+  evaporate: [
+    { kind: "one", art: { k: "photo", name: "valley" }, preset: "evaporate", back: 900 },
+    { kind: "tags", items: FX_TAGS, preset: "evaporate", opts: { duration: 1300 } },
+  ],
+  unfold: [
+    { kind: "doc", art: { k: "pass" }, preset: "unfold", label: "Unfold", w: 420, h: 168, opts: { duration: 1300 } },
+    { kind: "appear", art: "row", square: true, rows: FX_FEED, preset: "unfold", label: "Unfold", max: 3, batch: 3, stagger: 90, itemH: 46 },
+  ],
+  bloom: [
+    { kind: "doc", art: { k: "receipt" }, preset: "bloom", label: "Plant", w: 160, h: 196 },
+    { kind: "appear", art: "row", square: true, rows: FX_PRODUCTS.map(([n, t]) => ({ painting: n, title: t, square: true })), preset: "bloom", label: "Grow", max: 3, batch: 3, stagger: 90, itemH: 46 },
+  ],
+  iris: [
+    {
+      kind: "frames", preset: "iris",
+      items: ["temple", "pond", "cypress"].map((n) => ({ k: "frame", name: n }) as TileArt),
+    },
+    { kind: "one", art: { k: "photo", name: "pond" }, preset: "iris", back: 900, touch: true },
+  ],
+  blinds: [
+    { kind: "one", art: { k: "photo", name: "villa" }, preset: "blinds", back: 900 },
+    { kind: "list", rows: FX_TOASTS, preset: "blinds", opts: { duration: 1100 }, empty: "Nothing left" },
+  ],
+  confetti: [
+    { kind: "doc", art: { k: "receipt" }, preset: "confetti", label: "Ship", w: 160, h: 196, opts: { duration: 1100 }, dir: "out" },
+    { kind: "tags", items: FX_TAGS, preset: "confetti", opts: { duration: 1100 } },
+  ],
+  fizz: [
+    { kind: "one", art: { k: "photo", name: "lake" }, preset: "fizz", back: 700 },
+    { kind: "list", rows: FX_TOASTS, preset: "fizz", opts: { duration: 1000 }, empty: "Flat, nothing left" },
   ],
 };

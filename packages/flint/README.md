@@ -1,6 +1,6 @@
 # react-flint
 
-Flint provides twenty-three grain effects for React on one dependency-free Canvas2D engine. Dissolve an element into dust, pour it out as sand, blow it into embers, or assemble it with an entrance. The package has zero runtime dependencies; React and React DOM are peer dependencies.
+Flint provides thirty-three grain effects for React on one dependency-free Canvas2D engine. Dissolve an element into dust, pour it out as sand, blow it into embers, or assemble it with an entrance. The package has zero runtime dependencies; React and React DOM are peer dependencies.
 
 ```bash
 npm install react-flint    # or: pnpm add react-flint, bun add react-flint, deno add npm:react-flint
@@ -44,15 +44,15 @@ export function MailRow({ mail, onRemove }: MailRowProps) {
 
 `dissolve()` snapshots the element attached to `ref`, runs the effect on a fixed canvas overlay, and resolves when the burst finishes. Hide the original while `dissolving` is true, then update state after the `await`. With reduced motion enabled at playback time, the flight is skipped and the promise resolves without waiting for an animation.
 
-## The twenty-three effects
+## The thirty-three effects
 
 | Group | Presets | What they do |
 | --- | --- | --- |
-| Exits | `dust` `sand` `ember` `pixel` `vortex` `shatter` `stream` `puff` `shred` `crush` `ripple` | Drift, pour, rise, collapse, spiral, break, fly to a target, billow away, shred into strips, press flat, or ripple out from a point. |
-| Entrances | `gather` `rain` `print` `sparkle` `sink` | Assemble from a cloud, settle from above, print line by line, twinkle in, or float up from below. |
+| Exits | `dust` `sand` `ember` `pixel` `vortex` `shatter` `stream` `puff` `shred` `crush` `ripple` `crumble` `sweep` `unravel` `evaporate` | Drift, pour, rise, collapse, spiral, break, fly to a target, billow away, shred into strips, press flat, ripple out, tumble in chunks, gust away, unthread, or thin into mist. |
+| Entrances | `gather` `rain` `print` `sparkle` `sink` `unfold` `bloom` | Assemble from a cloud, settle from above, print line by line, twinkle in, float up, unfold from a crease, or swell from the centre. |
 | Gestures | `snap` `fling` `charge` | Burst from a point, follow swipe velocity, or build while held. |
-| Special | `morph` `zap` | Turn one captured view into another, or spark out in stepped scan lines. |
-| Casual | `peel` `melt` | Peel a paper-like corner or flow downward in wax-like drips. |
+| Special | `morph` `zap` `iris` `blinds` | Turn one captured view into another, spark out in stepped scan lines, close a ring from the touch point, or roll up slat by slat. |
+| Casual | `peel` `melt` `confetti` `fizz` | Peel a paper-like corner, flow downward in wax-like drips, burst into confetti, or fizz upward. |
 
 ## Public API
 

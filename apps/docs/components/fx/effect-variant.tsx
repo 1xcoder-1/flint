@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { useDissolve, type SwashPreset } from "react-flint";
+import { useDissolve, useDissolveMorph, type SwashOrigin, type SwashPreset } from "react-flint";
 import {
   FX_COPY, STAGE_HINTS, defaultsFor, fxFullSnippet, fxPrompt, fxSnippet,
 } from "@/lib/fx-data";
@@ -43,17 +43,60 @@ function CopyPromptBtn({ effect }: { effect: EffectExample }) {
 
 function VariantStage({ id }: { id: string }) {
   const gen = useDissolve<HTMLDivElement>();
+  const pair = useDissolveMorph();
   const s = defaultsFor(id);
   const [seen, setSeen] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const [onB, setOnB] = useState(false);
 
   const play = (e?: React.MouseEvent<HTMLDivElement>) => {
-    if (gen.dissolving) return;
+    if (gen.dissolving || busy) return;
     setSeen(false);
-    // Effects whose origin is the impact point break where the pointer landed.
+    // Effects whose origin is the impact point break where the pointer landed; the rest take
+    // whatever edge the defaults picked (confetti fires from the bottom).
     const r = e?.currentTarget.getBoundingClientRect();
-    const origin = s.origin === "touch" && r ? { x: e!.clientX - r.left, y: e!.clientY - r.top } : undefined;
+    const origin: SwashOrigin | undefined = s.origin === "touch" && r && e
+      ? { x: e.clientX - r.left, y: e.clientY - r.top }
+      : s.origin !== "auto" && s.origin !== "touch" ? (s.origin as SwashOrigin) : undefined;
     void gen.dissolve({ preset: id as SwashPreset, grain: s.grain, duration: s.duration, origin });
   };
+
+  // Morph is a custom variant: it needs two views, so the stage swaps a pair instead of bursting.
+  const morph = () => {
+    if (busy) return;
+    setBusy(true);
+    void pair.morph({ grain: 4, duration: 1100, reverse: onB }).then(() => {
+      setOnB((v) => !v);
+      setBusy(false);
+    });
+  };
+
+  if (id === "morph") {
+    const swap = (visible: boolean) => ({ opacity: busy ? 0 : visible ? 1 : 0 });
+    return (
+      <section className="stage" id="main-stage">
+        <div className="stage-slot">
+          <div
+            className="demo-pair"
+            role="button"
+            tabIndex={0}
+            aria-label={`Play ${id}`}
+            onClick={morph}
+            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); morph(); } }}
+            style={{ position: "relative", width: "fit-content", margin: "0 auto", cursor: "pointer" }}
+          >
+            <div ref={pair.refA} style={{ ...pair.styleA, ...swap(!onB) }}>
+              <NCard card={FX_COPY.morph} sm className="demo-card" style={{ pointerEvents: "none" }} />
+            </div>
+            <div ref={pair.refB} style={{ ...pair.styleB, ...swap(onB) }}>
+              <NCard card={FX_COPY.morphB} sm className="demo-card" style={{ pointerEvents: "none" }} />
+            </div>
+          </div>
+        </div>
+        <p className="stage-hint">{STAGE_HINTS[id]}</p>
+      </section>
+    );
+  }
 
   return (
     <section className="stage" id="main-stage">

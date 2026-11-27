@@ -104,7 +104,7 @@ const FAQ = [
   },
   {
     q: "How do I start an effect?",
-    a: "Attach the ref from useDissolve to any element and call dissolve() — pick one of the twenty-three presets: dust, gather, shatter, ember, melt.",
+    a: "Attach the ref from useDissolve to any element and call dissolve() — pick one of the thirty-three presets: dust, gather, shatter, ember, melt.",
   },
 ];
 
@@ -168,7 +168,7 @@ export default function Home() {
           <div className="pr-body">
             <div className="pr-file">npm i react-flint</div>
             <div className="pr-finding">
-              <span className="pr-rule">23 grain effects</span>
+              <span className="pr-rule">33 grain effects</span>
               <span className="pr-sev">&bull; one engine</span>
             </div>
             <div className="pr-fix">
@@ -224,7 +224,7 @@ export default function Home() {
       <section className="section wrap" id="effects">
         <div className="section-head">
           <p className="eyebrow">The catalogue</p>
-          <h2>Twenty-three effects, one grain engine</h2>
+          <h2>Thirty-three effects, one grain engine</h2>
           <p>
             Pick a name, open its docs — every page has a live playground,
             options and copy-paste code. One Canvas2D engine underneath: zero
@@ -274,7 +274,7 @@ export default function Home() {
 
       <section className="cta wrap">
         <h2>Ship the effect, not the yak shave</h2>
-        <p>One install, twenty-three effects, zero dependencies.</p>
+        <p>One install, thirty-three effects, zero dependencies.</p>
         <div className="hero-actions">
           <PromptButton href="/docs/quickstart">
             Start with the quickstart

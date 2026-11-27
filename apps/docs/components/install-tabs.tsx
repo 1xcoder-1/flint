@@ -75,7 +75,7 @@ Package summary:
 - "react-flint" provides zero-runtime-dependency React grain effects (React 18+) on one Canvas2D engine.
 - Fully compatible with Next.js App Router (SSR-safe, zero hydration mismatch, no "use client" wrapper needed).
 - Reduced motion (prefers-reduced-motion) skips the effect and resolves instantly.
-- 23 presets: dust, sand, ember, pixel, vortex, shatter, stream, puff, shred, crush, ripple, gather, rain, print, sparkle, sink, snap, fling, charge, morph, zap, peel, melt.
+- 33 presets: dust, sand, ember, pixel, vortex, shatter, stream, puff, shred, crush, ripple, gather, rain, print, sparkle, sink, snap, fling, charge, morph, zap, peel, melt, crumble, sweep, unravel, evaporate, unfold, bloom, iris, blinds, confetti, fizz.
 
 Import in client components:
 import { useDissolve, DissolveIn, useDissolveHold, useDissolveMorph, useDissolvePeel } from "react-flint";
@@ -107,7 +107,7 @@ ${cmd}
 
 Rules:
 - Library: "react-flint" (React grain effects on a Canvas2D engine, one useDissolve hook).
-- Presets: dust, sand, ember, pixel, vortex, shatter, stream, puff, shred, crush, gather, rain, print, sparkle, sink, snap, fling, charge, morph, zap, peel, melt.
+- Presets: dust, sand, ember, pixel, vortex, shatter, stream, puff, shred, crush, gather, rain, print, sparkle, sink, snap, fling, charge, morph, zap, peel, melt, crumble, sweep, unravel, evaporate, unfold, bloom, iris, blinds, confetti, fizz.
 - No Framer Motion or GSAP needed for dissolve motion.
 - SSR-safe, zero layout shift (CLS = 0).`;
   }
@@ -132,7 +132,7 @@ Dissolve any element on click with const { ref, dissolving, dissolve } = useDiss
   return `# Windsurf / Codeium instructions for Flint
 
 Install: ${cmd}
-Run any of the 23 grain effects on any element with useDissolve from "react-flint": dust, sand, ember, pixel, vortex, shatter, stream, puff, shred, crush, gather, rain, print, sparkle, sink, snap, fling, charge, morph, zap, peel, melt.`;
+Run any of the 33 grain effects on any element with useDissolve from "react-flint": dust, sand, ember, pixel, vortex, shatter, stream, puff, shred, crush, gather, rain, print, sparkle, sink, snap, fling, charge, morph, zap, peel, melt, crumble, sweep, unravel, evaporate, unfold, bloom, iris, blinds, confetti, fizz.`;
 }
 
 async function writeClipboard(text: string) {

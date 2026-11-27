@@ -1,4 +1,4 @@
-/* Grain engine hooks: run any of the 22 grain effects on any element. */
+/* Grain engine hooks: run any of the 33 grain effects on any element. */
 export { useDissolve } from "./effects/use-grain";
 export {
   DissolveIn, useDissolveHold, useDissolveMorph, useDissolvePeel,

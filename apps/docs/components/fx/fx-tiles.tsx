@@ -951,7 +951,7 @@ function DocScene({ spec, later }: SceneProps<Extract<TileSpec, { kind: "doc" }>
     setBusy(true);
     setSeen(true);
     void frames().then(() => {
-      item.current?.play({ direction: "in" });
+      item.current?.play({ direction: spec.dir ?? "in" });
     });
     later(() => setBusy(false), 1800);
   }, [later]);
@@ -963,7 +963,7 @@ function DocScene({ spec, later }: SceneProps<Extract<TileSpec, { kind: "doc" }>
       <FxItem
         ref={item}
         preset={spec.preset}
-        opts={{ ...(spec.opts as DissolveOptions), direction: "in" }}
+        opts={{ ...(spec.opts as DissolveOptions), direction: spec.dir ?? "in" }}
         style={{ width: spec.w, height: spec.h, opacity: seen ? undefined : 0, borderRadius: spec.art.k === "receipt" ? 0 : undefined }}
       >
         <ArtView art={spec.art} />

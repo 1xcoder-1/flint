@@ -6,15 +6,17 @@ import { VARIANTS } from "../src/grain/engine";
 const PRESETS = [
   "dust", "sand", "ember", "pixel", "vortex", "shatter", "stream",
   "puff", "shred", "crush", "zap", "ripple",
+  "crumble", "sweep", "unravel", "evaporate",
   "gather", "rain", "print", "sparkle", "sink",
+  "unfold", "bloom",
   "snap", "fling", "charge",
-  "morph",
-  "peel", "melt",
+  "morph", "iris", "blinds",
+  "peel", "melt", "confetti", "fizz",
 ];
 
 describe("grain effects", () => {
-  it("registers exactly the approved 23 presets", () => {
-    expect(PRESETS).toHaveLength(23);
+  it("registers exactly the approved 33 presets", () => {
+    expect(PRESETS).toHaveLength(33);
     expect(Object.keys(VARIANTS).sort()).toEqual([...PRESETS].sort());
   });
 

@@ -5,7 +5,6 @@
   "scripts": {
     "dev": "next dev",
     "build": "pnpm --filter react-flint build && next build",
-    "build": "pnpm --filter react-flint build && next build",
     "start": "next start",
     "serve": "next build && next start -p 3100",
     "typecheck": "tsc --noEmit"
