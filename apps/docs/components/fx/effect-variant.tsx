@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useDissolve, useDissolveMorph, type SwashOrigin, type SwashPreset } from "react-flint";
 import {
@@ -9,7 +8,7 @@ import {
 import type { EffectExample } from "@/lib/effect-examples";
 import { copyText } from "@/components/clipboard";
 import {
-  ArrowIcon, CopyIcon, DoIcon, DontIcon, FxCode, FxCmd, HeadGlyph, NCard,
+  CopyIcon, DoIcon, DontIcon, FxCode, FxCmd, HeadGlyph, NCard,
 } from "./fx-kit";
 import { FxTiles } from "./fx-tiles";
 import { FxPlayground } from "./fx-playground";
@@ -119,25 +118,6 @@ function VariantStage({ id }: { id: string }) {
   );
 }
 
-/* ---------- nav arrow circle (upstream pageHead) ---------- */
-
-function NavArrow({ href, title, dir, label }: { href?: string; title?: string; dir: "l" | "r"; label: string }) {
-  const cls = "round";
-  if (!href) {
-    return (
-      <span className={cls} aria-disabled="true" aria-label={label} role="link">
-        <ArrowIcon dir={dir} />
-      </span>
-    );
-  }
-  return (
-    <Link className={cls} href={href} title={title} aria-label={label}>
-      <ArrowIcon dir={dir} />
-    </Link>
-  );
-}
-
-/* ---------- the first example: stage plus tiles, shared with the examples page ---------- */
 
 export function FxPreview({ id, tiles = true }: { id: string; tiles?: boolean }) {
   return (
@@ -183,29 +163,18 @@ function InstallPanel({ title, id }: { title: string; id: string }) {
 
 /* ---------- the whole variant page (upstream variantPage) ---------- */
 
-export function EffectVariant({
-  effect, prev, next,
-}: {
-  effect: EffectExample;
-  prev: { slug: string; name: string } | null;
-  next: { slug: string; name: string } | null;
-}) {
+export function EffectVariant({ effect }: { effect: EffectExample }) {
   const [tab, setTab] = useState<"preview" | "install">("preview");
   const [plat, setPlat] = useState<"hook" | "full">("hook");
   const id = effect.slug;
-  const nav = (slug?: string) => (slug ? `/docs/effects/${slug}` : undefined);
 
   return (
     <div className="fx-view">
       <header className="head">
-        <div className="head-top">
-          <div className="head-icon"><HeadGlyph id={id} size={26} /></div>
-          <div className="head-nav">
-            <NavArrow href={nav(prev?.slug)} title={prev?.name} dir="l" label="Previous variant" />
-            <NavArrow href={nav(next?.slug)} title={next?.name} dir="r" label="Next variant" />
-          </div>
-        </div>
-        <h1>{effect.name}</h1>
+        <h1>
+          <span className="head-icon"><HeadGlyph id={id} size={20} /></span>
+          {effect.name}
+        </h1>
         <p className="sub">{effect.tagline}</p>
       </header>
 
