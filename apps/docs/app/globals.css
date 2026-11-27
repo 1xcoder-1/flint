@@ -4037,6 +4037,215 @@ pre.hl {
   justify-content: flex-start;
   margin: 14px 0 22px;
 }
+/* The card resets button chrome, so the install controls take their own padding,
+   size and leading back instead of running text into the border. */
+.fx-view .cmd-main-btn,
+.fx-view .prompt-main-btn {
+  padding: 0 13px;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.fx-view .cmd-chevron-btn,
+.fx-view .prompt-chevron-btn {
+  width: 30px;
+  padding: 0;
+  line-height: 1;
+}
+.fx-view .dropdown-item {
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+/* Short facts under a heading: numbers, not another paragraph. */
+.fx-view .facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+.fx-view .fact {
+  padding: 13px 15px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.fx-view .fact b {
+  display: block;
+  font-size: 19px;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  line-height: 1.2;
+}
+.fx-view .fact span {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* A small live bench: pick a preset, tap the card. */
+.fx-view .try {
+  margin: 4px 0 8px;
+  padding: 14px;
+  border-radius: var(--r-md);
+  background: radial-gradient(120% 90% at 50% 0%, var(--stage-glow), var(--surface) 70%);
+  box-shadow: inset 0 0 0 1px var(--line);
+  display: grid;
+  gap: 12px;
+}
+.fx-view .try-stage {
+  display: grid;
+  place-items: center;
+  min-height: 104px;
+  padding: 6px 0;
+}
+.fx-view .try-stage > div {
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+.fx-view .try-stage .ncard {
+  width: min(300px, calc(100% - 24px));
+}
+.fx-view .try-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.fx-view .try-chip {
+  height: 27px;
+  padding: 0 11px;
+  border-radius: var(--pill);
+  background: var(--wash);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 560;
+  line-height: 27px;
+  transition: background 0.18s, color 0.18s;
+}
+.fx-view .try-chip:hover {
+  background: var(--wash-2);
+  color: var(--text);
+}
+.fx-view .try-chip.on {
+  background: var(--accent-soft);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px rgba(138, 180, 255, 0.24);
+}
+.fx-view .try-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--faint);
+}
+
+/* Switched-off motion: the list that drops rows without grains. */
+.fx-view .mo {
+  margin: 6px 0 8px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  overflow: hidden;
+}
+.fx-view .mo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.fx-view .mo-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12.5px;
+  color: var(--text-2);
+  padding: 3px 4px 3px 2px;
+  border-radius: var(--pill);
+}
+.fx-view .mo-switch:hover {
+  color: var(--text);
+}
+.fx-view .mo-track {
+  width: 36px;
+  height: 20px;
+  padding: 2px;
+  border-radius: var(--pill);
+  background: var(--raised);
+  transition: background 0.2s;
+}
+.fx-view .mo-track.on {
+  background: var(--accent-deep);
+}
+.fx-view .mo-knob {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--text);
+  transition: transform 0.22s var(--spring);
+}
+.fx-view .mo-track.on .mo-knob {
+  transform: translateX(16px);
+}
+.fx-view .mo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--text-2);
+}
+.fx-view .mo-row:last-child {
+  border-bottom: 0;
+}
+.fx-view .mo-row:hover {
+  background: var(--wash);
+}
+.fx-view .mo-row em {
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--faint);
+}
+.fx-view .mo-empty {
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: var(--faint);
+}
+/* Three short property cards where a bulleted paragraph would wall up. */
+.fx-view .cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+.fx-view .cards > div {
+  padding: 13px 15px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.fx-view .cards b {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 13px;
+  font-weight: 620;
+  color: var(--text);
+}
+.fx-view .cards span {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.fx-view .cards code {
+  font-size: 11.5px;
+}
 /* On a card the controls take its surfaces: no cool-tinted gradient of their own. */
 .fx-view .install-command-bar,
 .fx-view .ai-prompt-bar {
