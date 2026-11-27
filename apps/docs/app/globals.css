@@ -1766,21 +1766,8 @@
 .sb-link.on .sb-idx {
   color: #8ab4ff;
 }
-.sb-link.on::before {
-  content: "";
-  position: absolute;
-  left: 3px;
-  top: 50%;
-  width: 4px;
-  height: 4px;
-  margin-top: -2px;
-  border-radius: 50%;
-  background: #8ab4ff;
-  box-shadow: 0 0 8px rgba(138, 180, 255, 0.7);
-}
-.sb-link.on {
-  padding-left: 18px;
-}
+/* The active row is a filled pill alone: no marker dot, so the label keeps the same
+   left edge as every other row. */
 
 .doc {
   grid-column: 2;
@@ -2360,7 +2347,6 @@
     color: #cdcdcd;
   }
   .sb-link.on {
-    padding-left: 12px;
     background: rgba(138, 180, 255, 0.14);
     color: #fbfbfb;
     box-shadow: inset 0 0 0 1px rgba(138, 180, 255, 0.2);
