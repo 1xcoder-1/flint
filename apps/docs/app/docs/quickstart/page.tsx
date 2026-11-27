@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { InstallTabs } from "@/components/install-tabs";
 import { FxCode } from "@/components/fx/fx-kit";
-import { FxTry } from "@/components/fx/fx-try";
 
 export const metadata = { title: "Quickstart" };
 
@@ -16,31 +15,19 @@ export default function Quickstart() {
         </p>
       </header>
 
-      <div className="facts">
-        <div className="fact"><b>33</b><span>effects, one engine</span></div>
-        <div className="fact"><b>1</b><span>peer: react 18+</span></div>
-        <div className="fact"><b>0</b><span>config or CSS needed</span></div>
-      </div>
-
-      <p className="dc-text">
-        Install the package, attach the ref to anything, call the function. No
-        provider and no setup step.
-      </p>
-
       <h2 className="section-title">1. Install</h2>
       <InstallTabs />
       <p className="dc-text">
-        A single ESM + CJS package. The surface tree-shakes to what you import —
-        pulling in <code>useDissolve</code> gets you the hook and the engine,
-        nothing else.
+        A single ESM + CJS package with React 18+ as its only peer. The surface
+        tree-shakes to what you import — pulling in <code>useDissolve</code> gets
+        you the hook and the engine, nothing else.
       </p>
 
       <h2 className="section-title">2. Dissolve anything</h2>
       <p className="dc-text">
         Hide the original with <code>dissolving</code>, do your state update
-        after the <code>await</code>. Try it here:
+        after the <code>await</code>.
       </p>
-      <FxTry />
       <FxCode
         title="inbox.tsx"
         code={`import { useDissolve } from "react-flint";\n\nexport function MailRow({ mail, onRemove }) {\n  const { ref, dissolving, dissolve } = useDissolve();\n\n  return (\n    <div\n      ref={ref}\n      style={{ opacity: dissolving ? 0 : 1 }}\n      onClick={async () => {\n        await dissolve({ preset: "dust", grain: 3, duration: 1500 });\n        onRemove(mail.id);\n      }}\n    >\n      {mail.subject}\n    </div>\n  );\n}`}
@@ -51,9 +38,7 @@ export default function Quickstart() {
       </p>
 
       <h2 className="section-title">3. Reach for a wrapper</h2>
-      <p className="dc-text">
-        For the common shapes, do not wire the gesture yourself:
-      </p>
+      <p className="dc-text">For the common shapes, do not wire the gesture yourself:</p>
       <FxCode
         code={`import { DissolveIn, useDissolveMorph, useDissolvePeel } from "react-flint";\n\n// Mount with a grain entrance\n<DissolveIn preset="gather">assembled</DissolveIn>\n\n// Cross-fade two views by brightness\nconst { refA, refB, morph } = useDissolveMorph();\n\n// Drag a sticker corner, it peels and flies\nconst { ref, gesture, style } = useDissolvePeel({ onCommit: drop });`}
       />
@@ -66,8 +51,7 @@ export default function Quickstart() {
       <p className="dc-text">
         Nothing to wire. The engine reads <code>prefers-reduced-motion</code> live
         and resolves at once, so the code after your <code>await</code> still
-        runs.{" "}
-        <Link href="/docs/accessibility">See the accessibility page</Link>.
+        runs. <Link href="/docs/accessibility">See the accessibility page</Link>.
       </p>
 
       <h2 className="section-title">Where to next</h2>
