@@ -568,7 +568,8 @@ export function PeelableSticker() {
 }`;
   }
   if (id === "morph") {
-    return `import { useDissolveMorph } from '${PKG}';
+    return `import { useState } from 'react';
+import { useDissolveMorph } from '${PKG}';
 
 export function FollowButton() {
   const { refA, refB, styleA, styleB, morph } = useDissolveMorph();
@@ -601,16 +602,16 @@ export function EntranceDemo() {
   );
 }`;
   }
-  const lines = entries.map(([k, v]) => `        ${k}: ${v},`);
+  const lines = entries.map(([k, v]) => `      ${k}: ${v},`);
   const touch = c.origin && s.origin === "touch";
   return `import { useDissolve } from '${PKG}';
 
 export function ${id[0].toUpperCase()}${id.slice(1)}Demo() {
   const { ref, dissolving, dissolve } = useDissolve();
 
-  const play${touch ? " = (e: React.MouseEvent)" : ""} = () =>
+  const play = ${touch ? "(e: React.MouseEvent) =>" : "() =>"}
     void dissolve({
-${entries.join("\n")}
+${lines.join("\n")}
     });
 
   return (
