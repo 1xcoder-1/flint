@@ -17,6 +17,11 @@ import {
 /** rAF twice: the browser has painted the new layout. */
 const frames = () => new Promise<void>((res) => requestAnimationFrame(() => requestAnimationFrame(() => res())));
 
+/** A tile shows two rows: enough to read the motion, few enough to stay a card. */
+function head2<T>(list: T[]): T[] {
+  return list.slice(0, 2);
+}
+
 /** Scene timeouts that must never fire after the scene unmounts. */
 function useTimers() {
   const set = useRef(new Set<ReturnType<typeof setTimeout>>());
@@ -157,7 +162,7 @@ function ListScene({ spec, later }: SceneProps<Extract<TileSpec, { kind: "list" 
       setBin((n) => n + 1);
       later(() => setBin(0), 400);
     }
-    if (next.length >= spec.rows.length) {
+    if (next.length >= head2(spec.rows).length) {
       setEmpty(true);
       later(() => { setEmpty(false); setGen((g) => g + 1); }, 1300);
     }
@@ -167,7 +172,7 @@ function ListScene({ spec, later }: SceneProps<Extract<TileSpec, { kind: "list" 
     <div className="tl-list" key={gen}>
       {empty
         ? <p className="tl-empty">{spec.empty}</p>
-        : spec.rows.map((row, i) => (
+        : head2(spec.rows).map((row, i) => (
             <Slot key={i} gone={removed.includes(i)}>
               <FxItem
                 ref={(n) => { items.current[i] = n; }}
@@ -428,8 +433,9 @@ function ClearScene({ spec, later }: SceneProps<Extract<TileSpec, { kind: "clear
   const clear = () => {
     if (busy) return;
     setBusy(true);
-    spec.rows.forEach((_, i) => later(() => items.current[i]?.play(), i * 140));
-    const total = spec.rows.length * 140;
+    const rows = head2(spec.rows);
+    rows.forEach((_, i) => later(() => items.current[i]?.play(), i * 140));
+    const total = rows.length * 140;
     later(() => { setEmpty(true); setBusy(false); }, total + 1100);
     later(() => { setEmpty(false); setGen((g) => g + 1); }, total + 2300);
   };
@@ -439,7 +445,7 @@ function ClearScene({ spec, later }: SceneProps<Extract<TileSpec, { kind: "clear
       <div className="tl-list" key={gen}>
         {empty
           ? <p className="tl-empty">{spec.empty}</p>
-          : spec.rows.map((row, i) => (
+          : head2(spec.rows).map((row, i) => (
               <FxItem key={i} tap ref={(n) => { items.current[i] = n; }} preset={spec.preset} opts={{ duration: 1100 }} style={{ height: 76 }}>
                 <RowCard row={row} />
               </FxItem>
@@ -787,7 +793,7 @@ function HoldScene({ spec, later, setHint }: SceneProps<Extract<TileSpec, { kind
     return <HoldPill key={`p${gen}`} label={spec.label ?? "Hold to delete account"} holdMs={spec.holdMs} setHint={setHint} />;
   }
   if (empty) return <p className="tl-empty">{spec.empty}</p>;
-  const rows = spec.rows;
+  const rows = head2(spec.rows);
   return (
     <div className="tl-list" key={`r${gen}`}>
       {rows.map((row, i) => (
