@@ -30,7 +30,7 @@ export default function Quickstart() {
       </p>
       <FxCode
         title="inbox.tsx"
-        code={`import { useFlint } from "@flintt/react-flint";\n\nexport function MailRow({ mail, onRemove }) {\n  const { ref, flinting, flint } = useFlint();\n\n  return (\n    <div\n      ref={ref}\n      style={{ opacity: flinting ? 0 : 1 }}\n      onClick={async () => {\n        await flint({ preset: "dust", grain: 3, duration: 1500 });\n        onRemove(mail.id);\n      }}\n    >\n      {mail.subject}\n    </div>\n  );\n}`}
+        code={`import { useFlint } from "@flintt/react-flint";\n\ntype MailRowProps = {\n  mail: { id: string; subject: string };\n  onRemove: (id: string) => void;\n};\n\nexport function MailRow({ mail, onRemove }: MailRowProps) {\n  const { ref, flinting, flint } = useFlint();\n\n  return (\n    <div\n      ref={ref}\n      style={{ opacity: flinting ? 0 : 1 }}\n      onClick={async () => {\n        await flint({ preset: "dust", grain: 3, duration: 1500 });\n        onRemove(mail.id);\n      }}\n    >\n      {mail.subject}\n    </div>\n  );\n}`}
       />
       <p className="dc-note">
         The hook is already a client boundary, so this drops straight into a Next
@@ -40,7 +40,7 @@ export default function Quickstart() {
       <h2 className="section-title">3. Reach for a wrapper</h2>
       <p className="dc-text">For the common shapes, do not wire the gesture yourself:</p>
       <FxCode
-        code={`import { FlintIn, useFlintMorph, useFlintPeel } from "@flintt/react-flint";\n\n// Mount with a grain entrance\n<FlintIn preset="gather">assembled</FlintIn>\n\n// Cross-fade two views by brightness\nconst { refA, refB, morph } = useFlintMorph();\n\n// Drag a sticker corner, it peels and flies\nconst { ref, gesture, style } = useFlintPeel({ onCommit: drop });`}
+        code={`import { FlintIn, useFlintMorph, useFlintPeel } from "@flintt/react-flint";\n\n// A child assembles from grain the frame it mounts\n<FlintIn preset="gather">assembled</FlintIn>\n\n// Inside a component: cross-fade two views by brightness\nconst { refA, refB, morph } = useFlintMorph();\n\n// Inside a component: drag a sticker corner, it peels and flies\nconst { ref, gesture, style } = useFlintPeel({ onCommit: () => remove(id) });`}
       />
       <p className="dc-note">
         <code>useFlintHold</code> is the same idea for press-and-hold: hold to
@@ -49,9 +49,7 @@ export default function Quickstart() {
 
       <h2 className="section-title">4. Motion off, logic on</h2>
       <p className="dc-text">
-        Nothing to wire. The engine reads <code>prefers-reduced-motion</code> live
-        and resolves at once, so the code after your <code>await</code> still
-        runs. <Link href="/docs/accessibility">See the accessibility page</Link>.
+        Nothing to wire. The engine checks <code>prefers-reduced-motion</code> again at the start of every burst and resolves at once, so the code after your <code>await</code> still runs. <Link href="/docs/accessibility">See the accessibility page</Link>.
       </p>
 
       <h2 className="section-title">Where to next</h2>

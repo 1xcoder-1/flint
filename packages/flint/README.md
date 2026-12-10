@@ -88,11 +88,17 @@ An exit has the opposite problem: the timeline of a preset is usually longer tha
 `onCommit` runs when a hold passes `holdMs` or a peel passes its distance threshold. It does not wait for the final fly-off animation. Peel input should spread both returned values onto the same element:
 
 ```tsx
-const peel = useFlintPeel({ onCommit: onRemove });
+import { useFlintPeel } from "@flintt/react-flint";
 
-<div ref={peel.ref} {...peel.gesture} style={{ ...peel.style }}>
-  <Sticker />
-</div>
+function StickerCard({ id, onGone }: { id: string; onGone: (id: string) => void }) {
+  const peel = useFlintPeel({ onCommit: () => onGone(id) });
+
+  return (
+    <div ref={peel.ref} {...peel.gesture} style={{ ...peel.style }}>
+      <Sticker />
+    </div>
+  );
+}
 ```
 
 ## `FlintOptions`

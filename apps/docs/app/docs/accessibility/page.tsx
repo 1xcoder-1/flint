@@ -26,10 +26,10 @@ export default function AccessibilityPage() {
 
       <h2 className="section-title">Reduced motion is a render mode</h2>
       <p className="dc-text">
-        The engine reads <code>prefers-reduced-motion</code> through a live{" "}
-        <code>matchMedia</code> subscription. Toggling the OS setting mid-page
-        switches every effect to its static path without a reload, and switching
-        back resumes the animated one. Flip the switch and dismiss a row:
+        The engine reads <code>prefers-reduced-motion</code> the moment a burst is
+        asked to start, so changing the OS setting applies to the next effect
+        without a reload. Nothing about your data path changes: only the flight
+        disappears. Flip the switch and dismiss a row:
       </p>
 
       <MotionDemo />
@@ -83,9 +83,9 @@ export default function AccessibilityPage() {
 
       <h2 className="section-title">Check it yourself</h2>
       <FxCode
-        lang="css"
-        title="reduced-motion.css"
-        code={`/* Force the static path locally, without touching OS settings: */\n@media (prefers-reduced-motion: reduce) {\n  /* every Flint effect skips the flight and resolves at once */\n}`}
+        lang="js"
+        title="force-static.js"
+        code={`// Report the static path to every reader, without touching OS settings:\nconst real = window.matchMedia.bind(window);\nwindow.matchMedia = (q) =>\n  /prefers-reduced-motion/.test(q) ? { ...real(q), matches: true } : real(q);\n\n// Flint reads prefers-reduced-motion when a burst starts, so the next effect is static.`}
       />
       <p className="dc-note">
         Or emulate the media feature in DevTools under Rendering → Emulate
