@@ -1,0 +1,22 @@
+/* ------------------------------------------------ terminal reveal animation */
+.reveal {
+  opacity: 0;
+  animation: reveal 0.5s var(--ease-out) forwards;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.score-bar .seg {
+  transform-origin: left;
+}
+
+.pr-x.ok {
+  background: #2ea043;
+}

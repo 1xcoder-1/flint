@@ -5,7 +5,7 @@
    data path changes — only the flight. */
 
 import { useState } from "react";
-import { useDissolve } from "react-flint";
+import { useFlint } from "react-flint";
 
 const ROWS = [
   { id: 1, from: "Lina", text: "Dinner at 8? I booked the terrace." },
@@ -14,14 +14,14 @@ const ROWS = [
 ];
 
 function Row({ row, still, onGone }: { row: (typeof ROWS)[number]; still: boolean; onGone: (id: number) => void }) {
-  const { ref, dissolving, dissolve } = useDissolve<HTMLButtonElement>();
+  const { ref, flinting, flint } = useFlint<HTMLButtonElement>();
   const [busy, setBusy] = useState(false);
 
   const clear = async () => {
     if (busy) return;
     setBusy(true);
     // Reduced motion: skip the call entirely, keep the code after it.
-    if (!still) await dissolve({ preset: "dust", grain: 3, duration: 900 });
+    if (!still) await flint({ preset: "dust", grain: 3, duration: 900 });
     onGone(row.id);
   };
 
@@ -30,7 +30,7 @@ function Row({ row, still, onGone }: { row: (typeof ROWS)[number]; still: boolea
       ref={ref}
       type="button"
       className="mo-row"
-      style={{ opacity: dissolving ? 0 : 1 }}
+      style={{ opacity: flinting ? 0 : 1 }}
       onClick={() => void clear()}
     >
       <span>

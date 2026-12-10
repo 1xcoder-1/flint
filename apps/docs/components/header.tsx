@@ -1,53 +1,284 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { LogoMark } from "@/components/logo-mark";
+import { IconGitHub } from "@/components/brand-icons";
+import { PromptButton } from "@/components/prompt-button";
+import { DirectionSelect, Word } from "@/components/direction-select";
+
+/* Two rows in one bar: on the home page the links are the page's sections and
+   the bar says which one you are reading; everywhere else they are the
+   product's pages and the bar says where you are. */
+const HOME_LINKS = [
+  { id: "install", label: "Install" },
+  { id: "features", label: "Features" },
+  { id: "effects", label: "Effects" },
+  { id: "faq", label: "FAQ" },
+];
+
+const PAGE_LINKS = [
+  { href: "/docs/examples", label: "Examples" },
+  { href: "/docs/accessibility", label: "Accessibility" },
+  { href: "/docs/quickstart", label: "Docs" },
+];
+
+/** The link that owns the current page. Exact match wins; otherwise the
+ *  longest matching prefix (so /docs/effects/dust still marks "Effects"). */
+function isCurrent(pathname: string, href: string) {
+  if (pathname === href) return true;
+  return pathname.startsWith(`${href}/`);
+}
+
+/**
+ * Scroll spy: the section crossing the middle band of the window is the one
+ * being read. An IntersectionObserver with a root margin leaves a thin band
+ * across the middle, so there is no scroll handler and no per-frame work.
+ */
+function useScrollSpy(ids: string[], enabled: boolean) {
+  const [active, setActive] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!enabled) {
+      /* Off the home page there are no sections to track; drop the stale
+         answer so returning home never re-parks the frame before the
+         observer has measured the new page. */
+      setActive(null);
+      return;
+    }
+    const nodes = ids
+      .map((id) => document.getElementById(id))
+      .filter((n): n is HTMLElement => Boolean(n));
+    if (!nodes.length) return;
+
+    const visible = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        }
+        const first = ids.find((id) => visible.has(id));
+        setActive(first ?? null);
+      },
+      { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
+    );
+
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, [ids, enabled]);
+
+  return active;
+}
 
 export function Header() {
+  const pathname = usePathname();
+  const onHome = pathname === "/";
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const navRef = useRef<HTMLElement | null>(null);
+  const toggleRef = useRef<HTMLButtonElement | null>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const firstLinkRef = useRef<HTMLAnchorElement | null>(null);
+
+  const home = onHome ? HOME_LINKS : [];
+  const page = onHome ? [] : PAGE_LINKS;
+  const ids = useRef(home.map((l) => l.id));
+  const activeSection = useScrollSpy(ids.current, onHome);
+
+  /* The bar earns a rule once the page moves: at the top it floats on the
+     sheet, scrolled it separates from the content under it. */
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  /* A route change closes the sheet — otherwise it hangs over the new page. */
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  /* Escape closes and returns focus to the control that opened it. */
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    const onDown = (e: PointerEvent) => {
+      if (!panelRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    /* Focus moves into the sheet so the keyboard lands where the eye does. */
+    const raf = requestAnimationFrame(() => firstLinkRef.current?.focus());
+    return () => {
+      cancelAnimationFrame(raf);
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [open]);
+
   return (
-    <header className="header">
+    <header
+      className="header"
+      data-scrolled={scrolled ? "true" : "false"}
+    >
       <div className="wrap-wide header-inner">
-        <Link href="/" className="logo">
-          <span className="logo-mark"><LogoMark /></span>
-          Flint
+        <Link href="/" className="logo" onClick={() => setOpen(false)}>
+          <DirectionSelect className="ds-logo">
+            <span className="logo-mark">
+              <Word id="logo-mark"><LogoMark size={20} /></Word>
+            </span>
+            <span className="logo-wordmark">
+              <Word id="logo-word">Flint</Word>
+            </span>
+          </DirectionSelect>
         </Link>
-        <nav className="nav">
-          <Link href="/docs/accessibility" className="hide-sm">
-            Accessibility
-          </Link>
-          <Link href="/docs/quickstart">Docs</Link>
-          <span className="nav-divider hide-sm" />
-          <span className="nav-icons">
-            <a
-              href="https://github.com/1xcoder-1/swash"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-            >
-              <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden>
-                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
-              </svg>
-            </a>
-            <a
-              href="https://x.com/1xcoder"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="X (Twitter)"
-            >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-              </svg>
-            </a>
-          </span>
-          <a
-            className="nav-star-btn hide-sm"
-            href="https://github.com/1xcoder-1/swash"
-            target="_blank"
-            rel="noreferrer"
+
+        <nav className="nav" aria-label="Main navigation" ref={navRef}>
+          <DirectionSelect
+            className="ds-nav"
+            activeId={
+              onHome
+                ? activeSection ?? undefined
+                : page.find((l) => isCurrent(pathname, l.href))?.href
+            }
           >
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden>
-              <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z" />
-            </svg>
-            <span>Star on GitHub</span>
-          </a>
+            {home.map((link) => (
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                className="nav-link"
+                aria-current={activeSection === link.id ? "page" : undefined}
+              >
+                <Word id={link.id} active={activeSection === link.id}>
+                  {link.label}
+                </Word>
+              </a>
+            ))}
+
+            {page.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="nav-link"
+                aria-current={isCurrent(pathname, link.href) ? "page" : undefined}
+              >
+                <Word id={link.href} active={isCurrent(pathname, link.href)}>
+                  {link.label}
+                </Word>
+              </Link>
+            ))}
+          </DirectionSelect>
+        </nav>
+
+        <div className="header-right">
+          <div className="header-actions">
+            <PromptButton
+              href="https://github.com/1xcoder-1/flint"
+              external
+              ariaLabel="GitHub repository"
+              className="nav-btn nav-github-btn"
+            >
+              <IconGitHub size={16} />
+            </PromptButton>
+
+            <PromptButton
+              href="/docs/quickstart"
+              className="nav-btn nav-cta-btn"
+            >
+              Get started
+              <svg
+                width="11"
+                height="11"
+                viewBox="0 0 12 12"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2.5 6h7M6.5 3l3 3-3 3"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </PromptButton>
+          </div>
+
+          <button
+            ref={toggleRef}
+            type="button"
+            className="nav-toggle"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span className="nav-toggle-bars" aria-hidden="true">
+              <span />
+              <span />
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="mobile-nav"
+        ref={panelRef}
+        className="mobile-nav"
+        data-open={open ? "true" : "false"}
+        hidden={!open}
+      >
+        <nav className="mobile-nav-list" aria-label="Mobile navigation">
+          {home.map((link, i) => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              ref={i === 0 ? firstLinkRef : undefined}
+              className="mobile-nav-link"
+              aria-current={activeSection === link.id ? "page" : undefined}
+            >
+              {link.label}
+            </a>
+          ))}
+          {page.map((link, i) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              ref={i === 0 ? firstLinkRef : undefined}
+              className="mobile-nav-link"
+              aria-current={isCurrent(pathname, link.href) ? "page" : undefined}
+            >
+              {link.label}
+            </Link>
+          ))}
+          {/* On the home page the bar lists sections, so the product's pages
+              live in the sheet too — the phone menu never strands a reader. */}
+          {onHome && (
+            <>
+              <span className="mobile-nav-sep">Docs</span>
+              {PAGE_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="mobile-nav-link"
+                  aria-current={isCurrent(pathname, link.href) ? "page" : undefined}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </>
+          )}
+          <Link href="/docs/quickstart" className="mobile-nav-cta">
+            Get started
+          </Link>
         </nav>
       </div>
     </header>

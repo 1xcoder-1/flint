@@ -1,0 +1,108 @@
+/* ------------------------------------------------------------------ tokens */
+@theme {
+  /* Surfaces, separated by steps you can actually see on a dark display. */
+  --color-page: #101010; /* behind the sheet */
+  --color-sheet: #101010; /* the framed column */
+  --color-surface: #151515; /* cards, bars, panels */
+  --color-raised: #1c1c1c; /* hover, selected, inset */
+  --color-line: #2b2b2b; /* borders and dividers */
+  --color-rule: #3a3a3a; /* the one rule that must read */
+
+  /* Text, four strengths only. */
+  --color-fg: #f2f2f3;
+  --color-ink: #c9c9cd;
+  --color-muted: #9b9ba3;
+  --color-faint: #6c6c74;
+
+  /* One accent. A muted sage, not a signal blue and not an ember: it reads as
+     ink on a spec sheet, which is what this page is. */
+  --color-accent: #a8bd76;
+  --color-accent-ink: #12160a;
+
+  /* The page grid, measured off the Aceternity studio template: 2px dots on
+     an 8px pitch. A rail is a 4px column of them, a rule a 4px band. */
+  --grid-dot: color-mix(in srgb, var(--color-fg) 26%, transparent);
+  --grid-rail: radial-gradient(circle at 2px 4px, var(--grid-dot) 1px, transparent 1.3px);
+  --grid-rule: radial-gradient(circle at 4px 2px, var(--grid-dot) 1px, transparent 1.3px);
+
+  /* Legacy names kept as aliases so the existing chrome resolves here. */
+  --color-inset: var(--color-surface);
+  --color-card: var(--color-surface);
+  --color-panel: var(--color-raised);
+
+  /* Type: Geist for text and UI, Geist Mono for code and labels, Cal Sans for
+     the hero headline only — the pairing layro.dev sets its page in. */
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: var(--font-sans);
+  --font-hero: var(--font-cal), var(--font-sans);
+  /* Handwriting, kept for the paper annotations (FAQ questions). */
+  --font-hand: var(--font-caveat), "Segoe Script", cursive;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+    Consolas, monospace;
+
+  /* Six steps. Every size on the site is one of these. */
+  --text-xs: 0.75rem; /* 12 — captions, meta, overlines */
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem; /* 14 — UI, nav, buttons */
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem; /* 16 — body copy */
+  --text-base--line-height: 1.65;
+  --text-lg: 1.25rem; /* 20 — h3 */
+  --text-lg--line-height: 1.35;
+  --text-xl: 1.625rem; /* 26 — h2 */
+  --text-xl--line-height: 1.2;
+  --text-2xl: 2.125rem; /* 34 — h1 */
+  --text-2xl--line-height: 1.1;
+  --text-3xl: 3.4rem; /* 54.4 — home hero, Cal Sans medium, one line at desktop */
+  --text-3xl--line-height: 1;
+  --text-lede: 1.125rem; /* 18 — the hero lede, still one line */
+  --text-lede--line-height: 1.5;
+
+  /* One section rhythm, stated once. */
+  --space-section: 5.5rem;
+  --space-section-tight: 4rem;
+  --space-gutter: 1.5rem;
+
+  /* Three radii: control, surface, panel. */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-panel: 28px;
+  --radius-pill: 999px;
+
+  /* One easing, two durations. */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 150ms;
+  --duration-enter: 300ms;
+
+  /* One entrance, and only on the hero. No blur, no staircase. */
+  --animate-enter: enter var(--duration-enter) var(--ease-out) backwards;
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes wire-flow {
+    0% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+    }
+    80% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(140px);
+      opacity: 0;
+    }
+  }
+}

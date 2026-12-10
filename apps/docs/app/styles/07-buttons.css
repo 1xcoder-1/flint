@@ -1,0 +1,87 @@
+/* --------------------------------------------------------------- buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  clip-path: polygon(
+    2% 4%, 22% 0%, 48% 5%, 74% 0%, 98% 4%,
+    100% 35%, 97% 68%, 99% 96%,
+    76% 100%, 50% 95%, 24% 100%, 2% 96%,
+    0% 66%, 3% 34%
+  );
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+.btn-primary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--color-accent-ink);
+  background: var(--color-accent);
+  box-shadow: 0 1px 2px color-mix(in srgb, #000 40%, transparent);
+}
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    color-mix(in srgb, #fff 14%, transparent),
+    transparent 60%
+  );
+}
+.btn-primary canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.btn-primary:focus-visible {
+  outline: 2px solid var(--color-fg);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .btn-primary:hover {
+    background: color-mix(in srgb, var(--color-accent) 88%, #fff);
+    box-shadow: 0 3px 14px -4px
+      color-mix(in srgb, var(--color-accent) 55%, transparent);
+    transform: translateY(-1px);
+  }
+}
+.btn-primary:active {
+  background: color-mix(in srgb, var(--color-accent) 92%, #000);
+  transform: translateY(0) scale(0.96);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary:hover,
+  .btn-primary:active {
+    transform: none;
+  }
+}
+.btn-ghost {
+  color: var(--color-fg);
+  background: var(--color-inset);
+  border-color: var(--color-rule);
+}
+@media (hover: hover) {
+  .btn-ghost:hover {
+    background: var(--color-panel);
+    border-color: var(--color-line);
+  }
+}
+.btn:active {
+  transform: scale(0.96);
+}

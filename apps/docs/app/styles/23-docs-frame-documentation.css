@@ -1,0 +1,294 @@
+/* --------------------------------------------------------- docs frame
+   Documentation pages drop the footer so the column runs clean to the
+   bottom rule. The side rails keep the home page's tight 8px lattice: the
+   header's rail and the sheet's rail then share one pitch and one phase, so
+   the vertical dotted line runs straight out of the header's under-rule
+   instead of breaking at the seam. */
+/* The right rail is the sheet's own edge rail — one line, flush to the page
+   side. (The old .doc::after overlay drew a second rail over the content with
+   a restarted dot phase, which read as a doubled, crooked line on the text.) */
+/* Some docs surfaces paint over the sheet's background layer, which swallowed
+   the edge rail entirely. This draws the rail once, on the layout box (not on
+   the content column), at the sheet's own x and the home page's 8px lattice,
+   so the line is always there and runs straight out of the header's rail. */
+.docs-layout {
+  position: relative;
+}
+.docs-layout::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 2px;
+  width: 4px;
+  background-image: var(--grid-rail);
+  background-size: 4px 8px;
+  background-repeat: repeat-y;
+  pointer-events: none;
+}
+/* Docs pages carry no bottom rule: the sheet's horizontal dotted rule ran
+   under the sidebar and content, which read as a stray x-axis line. Keep the
+   side rails, drop the bottom edge. */
+.sheet:has(.docs-layout) {
+  background-image: var(--grid-rail), var(--grid-rail);
+  background-size: 4px 8px, 4px 8px;
+  background-position: 2px 0, calc(100% - 6px) 0;
+  background-repeat: repeat-y, repeat-y;
+}
+.sheet:has(.docs-layout) .footer {
+  display: none;
+}
+.doc h1 {
+  font-size: var(--text-2xl);
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
+  color: var(--color-fg);
+}
+.doc h2 {
+  font-size: 1.35rem;
+  margin: 40px 0 14px;
+  color: var(--color-fg);
+  scroll-margin-top: 91px;
+}
+/* Docs headings carry the same handwriting as the home page FAQ questions —
+   the section titles ("2. Flint anything", "3. Reach for a wrapper") read as
+   ink annotations on the sheet, not plain Geist. Same family, weight and
+   size as .faq-stamp .faq-q. */
+.doc h1,
+.doc h2,
+.doc h3 {
+  font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 1.2;
+}
+.doc h3 {
+  font-size: 1.2rem;
+}
+.doc p {
+  margin: 0 0 16px;
+}
+.doc .lead {
+  font-size: var(--text-base);
+  color: var(--color-muted);
+  margin-bottom: 28px;
+}
+.doc ul {
+  margin: 0 0 16px;
+  padding-left: 20px;
+}
+.doc li {
+  margin-bottom: 8px;
+}
+.doc .inline {
+  color: var(--color-accent);
+}
+.doc .inline:hover {
+  text-decoration: underline;
+}
+.doc .inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 2px 5px;
+  border-radius: var(--radius-sm);
+  background: var(--color-inset);
+  border: 1px solid var(--color-line);
+  color: var(--color-fg);
+}
+
+/* code block */
+/* The same drafting card the home page's install tabs sit on: torn edges on
+   a raised surface. A plain inset ring cannot work here — the clip-path
+   cuts the outer ~1% off, which is exactly where the ring lives, so the
+   card reads as a borderless smudge. The outline is drawn with two layers
+   instead: the box paints the rule colour, and a 1px-inset ::before repeats
+   the same torn silhouette in the card surface, leaving a visible edge. */
+.code {
+  position: relative;
+  margin: 0 0 22px;
+  background: var(--color-rule);
+  clip-path: polygon(
+    1% 0.8%, 16% 0%, 34% 1.2%, 52% 0.2%, 70% 1.3%, 86% 0.2%, 99% 0.6%,
+    100% 16%, 98.6% 36%, 99.8% 58%, 98.5% 78%, 99.6% 98%,
+    84% 100%, 66% 98.8%, 48% 99.8%, 30% 98.7%, 14% 99.8%, 1% 99.4%,
+    0% 80%, 1.4% 60%, 0.2% 40%, 1.5% 20%
+  );
+  overflow: hidden;
+}
+.code::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: var(--color-raised);
+  clip-path: polygon(
+    1% 0.8%, 16% 0%, 34% 1.2%, 52% 0.2%, 70% 1.3%, 86% 0.2%, 99% 0.6%,
+    100% 16%, 98.6% 36%, 99.8% 58%, 98.5% 78%, 99.6% 98%,
+    84% 100%, 66% 98.8%, 48% 99.8%, 30% 98.7%, 14% 99.8%, 1% 99.4%,
+    0% 80%, 1.4% 60%, 0.2% 40%, 1.5% 20%
+  );
+  pointer-events: none;
+}
+.code > * {
+  position: relative;
+  z-index: 1;
+}
+
+.code-tab[aria-selected="true"] {
+  color: var(--color-fg);
+  background: var(--color-panel);
+}
+.code:has(.code-tabbar) .copy {
+  top: 10px;
+  right: 12px;
+}
+.code pre {
+  margin: 0;
+  padding: 18px 18px 20px;
+  overflow-x: auto;
+}
+.code code {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  color: var(--color-ink);
+  white-space: pre;
+}
+.code .copy {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+}
+.tok-k {
+  color: #ff7b72;
+}
+.tok-s {
+  color: #9ecbff;
+}
+.tok-t {
+  color: #79c0ff;
+}
+.tok-a {
+  color: #d2a8ff;
+}
+
+/* props table */
+.props {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 24px;
+  font-size: var(--text-sm);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.props th {
+  text-align: left;
+  padding: 10px 14px;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-faint);
+  background: var(--color-inset);
+  border-bottom: 1px solid var(--color-line);
+}
+.props td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--color-line);
+  vertical-align: top;
+}
+.props tr:last-child td {
+  border-bottom: none;
+}
+.props td:first-child {
+  font-family: var(--font-mono);
+  color: var(--color-fg);
+}
+.props td:nth-child(2) {
+  font-family: var(--font-mono);
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+}
+
+/* preview panel */
+.preview {
+  margin: 0 0 22px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-line);
+  background: var(--color-card);
+  overflow: hidden;
+}
+
+/* pixel button: a pill built from tiny lit pixels */
+.pixel-button {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  place-items: center;
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: var(--color-panel);
+  color: var(--color-fg);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  cursor: pointer;
+  --pixel-glow: var(--color-accent);
+}
+.pixel-button canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.pixel-button-label {
+  position: relative;
+  z-index: 1;
+}
+.pixel-button:hover {
+  background: color-mix(in srgb, var(--color-accent) 6%, var(--color-panel));
+}
+.pixel-button:active {
+  transform: translateY(1px);
+}
+.pixel-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+/* While a board is still flipping, the flip button is disabled until onDone
+   lands it: dim the pill and hold the resting surface so it reads as busy
+   without a separate status label next to it. */
+.pixel-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.pixel-button:disabled:hover {
+  background: var(--color-panel);
+}
+/* Selected toggle state (e.g. Ticker direction pills): a lit fill so the
+   chosen option reads as pressed-in without leaving the pixel design. */
+.pixel-button.is-active {
+  background: color-mix(in srgb, var(--color-accent) 16%, var(--color-panel));
+  color: var(--color-fg);
+}
+
+/* copy button */
+.copy-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  color: var(--color-faint);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+.copy-btn:hover {
+  color: var(--color-fg);
+  background: var(--color-panel);
+}

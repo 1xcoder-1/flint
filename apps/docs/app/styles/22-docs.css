@@ -1,0 +1,167 @@
+/* --------------------------------------------------------------- docs */
+/* The rail is built from the same parts as a variant page: the var(--color-surface) card, its 24px
+   corner, the Allo face, 6% hairlines and the var(--color-accent) accent. It is pinned to the viewport
+   with its own fixed height; it scrolls inside, with the bar hidden. */
+/* Two rules, one rail, one full-width document between them: the content owns every pixel
+   between the lines, no dead gutters. */
+.docs-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  max-width: none;
+  justify-content: stretch;
+  column-gap: 0;
+  align-items: stretch;
+  /* Flush with the sheet: the rail starts on the sheet's left border and the document ends on
+     its right border, so both rules run edge to edge and nothing sits beside them. */
+  padding: 0;
+}
+.sidebar {
+  grid-column: 1;
+  position: sticky;
+  top: 67px;
+  max-height: calc(100vh - 67px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  /* Left inset keeps the rows clear of the sheet's dotted left rail. */
+  padding: 30px 20px 40px 16px;
+  border: 0;
+  background: transparent;
+  color: #cdcdcd;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  -webkit-font-smoothing: antialiased;
+}
+.sidebar::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+.sidebar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.sidebar-group + .sidebar-group {
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.sidebar-group h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  padding: 0 9px 0 8px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: #5e5e5e;
+}
+.sidebar-group h4::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.1), transparent);
+}
+.sb-count {
+  order: 3;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+.sb-link {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 5px 9px;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-muted);
+  transition: background 0.18s, color 0.18s;
+}
+.sb-idx {
+  flex: none;
+  min-width: 17px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: #5e5e5e;
+  transition: color 0.18s;
+}
+.sb-link:hover {
+  background: var(--color-line);
+  color: var(--color-fg);
+}
+.sb-link:hover .sb-idx {
+  color: var(--color-muted);
+}
+.sb-link.on {
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  color: var(--color-fg);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--color-accent) 22%, transparent);
+}
+.sb-link.on .sb-idx {
+  color: var(--color-accent);
+}
+/* The active row is a filled pill alone: no marker dot, so the label keeps the same
+   left edge as every other row. */
+
+.doc {
+  grid-column: 2;
+  min-width: 0;
+  width: 100%;
+  min-height: calc(100vh - 67px);
+  /* Right gutter keeps the text off the side rail, so the dotted line reads
+     as the page edge, not as content. */
+  padding: 24px 16px 64px 0;
+  /* Transparent so the sheet's dotted frame (right rail + bottom rule)
+     reads beside the column instead of being painted over by an opaque
+     fill; the solid backdrop still comes from the sheet's own colour. */
+  background: transparent;
+  /* The divider lives on the column, not the sticky rail: the column spans
+     the whole document height, so the rule stays put at every scroll offset. */
+  border-left: 1px solid var(--color-rule);
+  position: relative;
+  font-size: var(--text-base);
+  line-height: 1.7;
+  color: var(--color-ink);
+}
+/* The card and its panels carry their own inner padding, so the column itself can sit flush
+   against both rules; only bare text blocks need the inset. */
+.doc > :not(.fx-view) {
+  margin-inline: 26px;
+}
+/* An effect page is the card itself: it starts on the rule under the header instead of floating
+   24px below it, and its top corners square off against that rule, so the column between the two
+   side rules is covered edge to edge with no backdrop strip above it. */
+.doc:has(> .fx-view) {
+  /* A short gutter keeps the panel off the two rules, and the column keeps the panel's colour
+     so the space above and below reads as part of it. The right margin stops the opaque
+     fill before the sheet's edge rail, so the rail is never painted over. */
+  padding: 14px 16px 18px 0;
+  margin-right: 8px;
+  background: var(--color-surface);
+}
+.doc > .fx-view {
+  border-radius: var(--r-lg);
+}
+/* The footer's own 40px margin would leave a sheet-coloured band under the card. */
+.sheet:has(.fx-view) footer {
+  margin-top: 0;
+}
+.doc > br {
+  display: none;
+}

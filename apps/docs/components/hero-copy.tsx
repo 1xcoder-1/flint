@@ -7,22 +7,16 @@ import { DirectionSelect, Word } from "./direction-select";
  * selection context reaches every Word. */
 export function HeroCopy() {
   return (
-    <>
+    <div className="hero-copy">
       <h1>
         <DirectionSelect>
-          <Word>Text</Word> <Word>that</Word> <Word>moves</Word>{" "}
-          <Word>the</Word> <Word>way</Word> <Word>readers</Word>{" "}
-          <Word>already</Word> <Word>do</Word>.
+          <Word>Turn</Word> <Word>any</Word> <Word>element</Word>{" "}
+          <Word>into</Word> <Word>particles.</Word>
         </DirectionSelect>
       </h1>
       <p className="sub">
-        <DirectionSelect>
-          <Word>No</Word> <Word>animation</Word> <Word>library</Word>.{" "}
-          <Word>No</Word> <Word>layout</Word> <Word>shift</Word>.{" "}
-          <Word>Motion</Word> <Word>that</Word> <Word>always</Word>{" "}
-          <Word>has</Word> <Word>a</Word> <Word>fallback</Word>.
-        </DirectionSelect>
+        42 canvas dissolve presets for React, with no dependencies.
       </p>
-    </>
+    </div>
   );
 }

@@ -1,0 +1,160 @@
+/* ------------------------------------------- direction-aware selection */
+/* Aceternity's Direction Aware Selection, values measured from the live
+   demo: frame border rgb(48,116,254) 2px, four 8px corner handles at -5px
+   filled with the page background, a var(--color-accent) size tag with rolling odometer
+   digits, and the word filling bright from the edge the pointer enters. */
+.ds {
+  position: relative;
+  display: block;
+}
+.ds-word {
+  position: relative;
+  display: inline-block;
+  /* Base text keeps the surrounding color (bright hero copy); the hover
+     fill sweeps in pure white so the direction-aware reveal still reads. */
+  color: inherit;
+  outline: none;
+  border-radius: var(--radius-sm);
+}
+.ds-word-fill {
+  position: absolute;
+  inset: 0;
+  display: inline-block;
+  color: #fff;
+  clip-path: inset(0 100% 0 0);
+  pointer-events: none;
+  transition: clip-path 0.28s var(--ease-out);
+}
+.ds-frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  border: 2px solid var(--color-accent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s var(--ease-out);
+  z-index: 3;
+}
+.ds-handle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  box-sizing: border-box;
+  border: 2px solid var(--color-accent);
+  background: var(--color-sheet);
+}
+.ds-handle-tl {
+  top: -5px;
+  left: -5px;
+}
+.ds-handle-tr {
+  top: -5px;
+  right: -5px;
+}
+.ds-handle-br {
+  bottom: -5px;
+  right: -5px;
+}
+.ds-handle-bl {
+  bottom: -5px;
+  left: -5px;
+}
+.ds-tag {
+  position: absolute;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ds-digit-col {
+  display: inline-block;
+  height: 12px;
+  width: 1ch;
+  overflow: hidden;
+  vertical-align: top;
+}
+.ds-digit-roll {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s var(--ease-out);
+}
+.ds-digit {
+  height: 12px;
+  line-height: 12px;
+  text-align: center;
+}
+.ds-times {
+  padding: 0 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-word-fill,
+  .ds-digit-roll {
+    transition: none;
+  }
+}
+/* In the navbar the selection frame must cover the whole link, not just the
+   glyphs: the words grow with padding (the negative margin keeps the bar's
+   layout unchanged), so the frame and its W×H tag read longer and wider on
+   hover and on the parked active link alike. */
+.nav .ds {
+  /* Kill the literal whitespace between anchors; the words carry their own. */
+  font-size: 0;
+}
+.nav .ds-word {
+  font-size: var(--text-sm);
+  padding: 6px 10px;
+  margin: -6px -10px;
+}
+/* The word's padding box sits above the glyph box, so the fill layer's
+   inset: 0 text lands a few px lower than the base text — the navbar reads
+   doubled instead of swept. The bar's links never re-colour, so the fill
+   layer is dropped here entirely; the frame + tag carry the hover. */
+.header .ds-word-fill {
+  display: none;
+}
+.logo .ds {
+  /* The frame anchors on .logo (position: relative), so the host itself must
+     not be a containing block; flex keeps mark + wordmark in one row. */
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.logo .ds-word {
+  /* Same growth as the nav links: the frame reads longer and wider than the
+     glyphs, and the negative margin keeps the bar's layout untouched. */
+  padding: 6px 8px;
+  margin: -6px -8px;
+}
+.logo-mark .ds-word-fill,
+.logo-wordmark .ds-word-fill {
+  /* Covered by the header-wide rule above; kept as a guard outside the bar. */
+  display: none;
+}
+.install {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 8px 0 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-rule);
+  background: var(--color-inset);
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  color: #dadada;
+}
+.install .cmd::before {
+  content: "$ ";
+  color: var(--color-faint);
+}

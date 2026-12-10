@@ -1,0 +1,168 @@
+/* ---------- install & AI agent prompt action controls (42px unified height) */
+.install-actions-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Professional documentation layout alignment: strictly left-aligned under headings */
+.doc .install-actions-group {
+  justify-content: flex-start;
+  margin: 14px 0 22px;
+}
+
+.install-command-bar,
+.ai-prompt-bar {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  height: 42px;
+  border: 1px solid var(--color-rule);
+  background: var(--color-raised);
+  clip-path: polygon(
+    2% 4%, 22% 0%, 48% 5%, 74% 0%, 98% 4%,
+    100% 35%, 97% 68%, 99% 96%,
+    76% 100%, 50% 95%, 24% 100%, 2% 96%,
+    0% 66%, 3% 34%
+  );
+  box-shadow: none;
+  transition: border-color 0.15s var(--ease-out),
+    background 0.15s var(--ease-out);
+}
+
+.install-command-bar:hover,
+.ai-prompt-bar:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* In the hero, the blue pixel-prompt button is the only "lit" element.
+   The install/prompt bars sit beside it as quiet ghost controls — a bright
+   bordered box next to the button kills the pixel-button feeling. */
+.hero-actions .install-command-bar,
+.hero-actions .ai-prompt-bar {
+  border-color: var(--color-line);
+  background: var(--color-surface);
+  box-shadow: none;
+}
+
+.hero-actions .install-command-bar:hover,
+.hero-actions .ai-prompt-bar:hover {
+  border-color: var(--color-rule);
+  background: var(--color-raised);
+  box-shadow: none;
+}
+
+.cmd-main-btn,
+.prompt-main-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px 0 13px;
+  border: none;
+  border-radius: calc(var(--radius-sm) - 1px) 0 0 calc(var(--radius-sm) - 1px);
+  background: transparent;
+  color: var(--color-fg);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+}
+
+.cmd-main-btn:focus-visible,
+.prompt-main-btn:focus-visible,
+.cmd-chevron-btn:focus-visible,
+.prompt-chevron-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.brand-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cmd-text {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.3;
+  color: var(--color-ink);
+  letter-spacing: -0.01em;
+}
+
+.prompt-label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: #eeeeee;
+  white-space: nowrap;
+}
+
+.cmd-copy-icon,
+.prompt-copy-icon {
+  display: inline-grid;
+  place-items: center;
+  margin-left: 2px;
+  color: var(--color-muted);
+  transition: color 0.15s ease, transform 0.12s ease;
+}
+
+@media (hover: hover) {
+  .cmd-main-btn:hover .cmd-copy-icon,
+  .prompt-main-btn:hover .prompt-copy-icon {
+    color: #ffffff;
+    transform: scale(1.08);
+  }
+}
+
+.cmd-chevron-btn,
+.prompt-chevron-btn {
+  appearance: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 0 calc(var(--radius-sm) - 1px) calc(var(--radius-sm) - 1px) 0;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  outline: none;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.cmd-chevron-btn::before,
+.prompt-chevron-btn::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  bottom: 9px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+@media (hover: hover) {
+  .cmd-chevron-btn:hover,
+  .prompt-chevron-btn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+  }
+}
+
+.cmd-chevron-btn[aria-expanded="true"] svg,
+.prompt-chevron-btn[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+  color: #ffffff;
+}
+
+.cmd-chevron-btn svg,
+.prompt-chevron-btn svg {
+  transition: transform 0.15s var(--ease-out);
+}

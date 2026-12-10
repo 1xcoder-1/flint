@@ -1,0 +1,129 @@
+/* --------------------------------------------------------------- header */
+/* The bar belongs to the same family as a variant page: var(--color-surface) glass, Geist,
+   6% hairlines and the var(--color-accent) accent on anything interactive. */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 67px;
+  background-color: color-mix(in srgb, var(--color-sheet) 82%, transparent);
+  background-image: var(--grid-rail), var(--grid-rail), var(--grid-rule);
+  background-size: 4px 8px, 4px 8px, 8px 4px;
+  background-position: 2px 0, calc(100% - 6px) 0, left bottom;
+  background-repeat: repeat-y, repeat-y, repeat-x;
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+/* Scrolled, the bar separates from the sheet with one hairline. */
+.header[data-scrolled="true"] {
+  border-bottom-color: var(--color-line);
+}
+.header-inner {
+  height: 67px;
+  max-width: none;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.logo {
+  justify-self: start;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  /* The inner .ds host owns the mark-to-wordmark gap now. */
+  gap: 0;
+  font-size: var(--text-base);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--color-fg);
+}
+.logo-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  color: var(--color-accent);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+/* Quiet links with one hairline of accent under the pointer: the bar is a
+   layout, never a row of buttons. */
+.nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-muted);
+  transition: color 0.15s var(--ease-out);
+}
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  bottom: 5px;
+  height: 1px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s var(--ease-out);
+}
+/* Hover only on hover-capable pointers: on touch, :hover latches and the
+   underline reads as a stuck selection. */
+@media (hover: hover) {
+  .nav a:hover {
+    color: var(--color-fg);
+  }
+}
+/* The page you are on keeps its rule — a static cue, not a motion-only one. */
+.nav a[aria-current="page"] {
+  color: var(--color-fg);
+  font-weight: 600;
+}
+/* One filled pill, at the end, like Linear's header: nothing else competes
+   with it, and every other link stays quiet text. */
+.nav a.nav-cta {
+  margin-left: 12px;
+  padding: 0 14px;
+  gap: 6px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-weight: 600;
+  transition: background 0.15s var(--ease-out);
+}
+.nav a.nav-cta::after {
+  content: none;
+}
+@media (hover: hover) {
+  .nav a.nav-cta:hover {
+    background: color-mix(in srgb, var(--color-accent) 86%, #fff);
+    color: var(--color-accent-ink);
+  }
+  .nav a.nav-cta:hover svg {
+    transform: translateX(2px);
+  }
+}
+.nav a.nav-cta:active {
+  background: color-mix(in srgb, var(--color-accent) 92%, #000);
+  transform: scale(0.96);
+}
+.nav-cta svg {
+  display: block;
+  transition: transform 0.2s var(--ease-out);
+}
+.logo-wordmark {
+  letter-spacing: -0.02em;
+}

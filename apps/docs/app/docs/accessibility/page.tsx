@@ -4,9 +4,9 @@ import { MotionDemo } from "@/components/fx/motion-demo";
 export const metadata = { title: "Accessibility" };
 
 const ROWS = [
-  ["Grain flights (all 16)", "Particle flight is skipped and the promise resolves at once — the element arrives in its final state."],
+  ["Grain flights (all 42)", "Particle flight is skipped and the promise resolves at once — the element arrives in its final state."],
   ["Exits (dust, sand, ember…)", "The code after the await still runs, so the removal, archive or dismiss happens."],
-  ["Entrances (gather, rain, print)", "DissolveIn mounts its child already assembled: no coarse-to-fine pass, no stagger."],
+  ["Entrances (gather, rain, print)", "FlintIn mounts its child already assembled: no coarse-to-fine pass, no stagger."],
   ["Gestures (snap, fling, charge)", "The gesture still commits — hold-to-charge fires onCommit on release, it just never builds grain."],
   ["Morph", "Both views swap instantly; the cross-fade is dropped."],
   ["Peel", "A pass over the threshold still commits and calls onCommit — the sticker disappears instead of flying."],
@@ -35,7 +35,7 @@ export default function AccessibilityPage() {
       <MotionDemo />
 
       <p className="dc-note">
-        Because <code>dissolve()</code> resolves immediately on that path, the
+        Because <code>flint()</code> resolves immediately on that path, the
         state update you keep after the <code>await</code> always runs. The
         effect is optional, your logic is not.
       </p>
@@ -61,11 +61,11 @@ export default function AccessibilityPage() {
       <div className="cards">
         <div>
           <b>Canvas over DOM</b>
-          <span>The original hides with <code>opacity: dissolving ? 0 : 1</code> and stays until your own update removes it.</span>
+          <span>The original hides with <code>opacity: flinting ? 0 : 1</code> and stays until your own update removes it.</span>
         </div>
         <div>
           <b>Always a plain path</b>
-          <span>Whatever <code>useDissolvePeel</code> or <code>useDissolveHold</code> commits to, a click can commit to too.</span>
+          <span>Whatever <code>useFlintPeel</code> or <code>useFlintHold</code> commits to, a click can commit to too.</span>
         </div>
         <div>
           <b>Haptics are optional</b>

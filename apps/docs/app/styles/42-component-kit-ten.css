@@ -1,0 +1,666 @@
+/* ------------------------------------------------------------ component kit
+   Ten interface pieces on the component page. Each cell is one surface, the
+   specimen sits on it, and the name and note sit on the page below it — no
+   card inside a card, no chrome around a demo. The kit resets the document
+   typography it is dropped into, so a specimen never inherits prose spacing. */
+
+.kit {
+  container-type: inline-size;
+}
+.kit ul,
+.kit ol,
+.kit dl,
+.kit dd,
+.kit dt {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kit p {
+  margin: 0;
+}
+.kit li {
+  margin: 0;
+}
+.kit h2 {
+  margin: 0;
+}
+.kit table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.kit .kit-name {
+  margin: 12px 0 2px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: normal;
+  color: var(--color-fg);
+}
+.kit .kit-note {
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+/* 01 — segmented control */
+.kit .kit-seg {
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+  max-width: 300px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background: var(--color-sheet);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+.kit .kit-seg-thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / 3);
+  border-radius: var(--radius-sm);
+  background: var(--color-raised);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-fg) 10%, transparent),
+    0 2px 4px rgb(0 0 0 / 0.4);
+  transition: transform 220ms var(--ease-out);
+}
+.kit .kit-seg-btn {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 30px;
+  padding: 0 8px;
+  white-space: nowrap;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-muted);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+.kit .kit-seg-btn:hover {
+  color: var(--color-ink);
+}
+.kit .kit-seg-btn[data-on] {
+  color: var(--color-fg);
+}
+
+/* 02 — dissolving row */
+.kit .kit-pay {
+  width: 100%;
+  max-width: 380px;
+}
+.kit .kit-pay-slot {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 260ms var(--ease-out);
+}
+.kit .kit-pay-slot[data-gone] {
+  grid-template-rows: 0fr;
+}
+.kit .kit-pay-clip {
+  overflow: hidden;
+  min-height: 0;
+}
+.kit .kit-pay-row {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-md);
+  background: var(--color-raised);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+.kit .kit-pay-row:not(:disabled):hover {
+  border-color: color-mix(in srgb, var(--color-fg) 26%, transparent);
+}
+.kit .kit-pay-row:not(:disabled):active {
+  transform: scale(0.96);
+}
+.kit .kit-pay-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-fg) 6%, transparent);
+  color: var(--color-ink);
+}
+.kit .kit-pay-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.kit .kit-pay-title {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-fg);
+}
+.kit .kit-pay-meta {
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  color: var(--color-muted);
+}
+.kit .kit-pay-action {
+  padding-left: 6px;
+  font-size: var(--text-xs);
+  color: var(--color-faint);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+.kit .kit-pay-row:not(:disabled):hover .kit-pay-action {
+  color: var(--color-ink);
+}
+.kit .kit-pay-note {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--color-faint);
+}
+.kit .kit-undo {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--text-xs);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.kit .kit-undo:disabled {
+  color: var(--color-faint);
+  text-decoration: none;
+  cursor: default;
+}
+
+/* 03 — metric strip */
+.kit .kit-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  max-width: 400px;
+  border-radius: var(--radius-md);
+  background: var(--color-sheet);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  overflow: hidden;
+}
+.kit .kit-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+  padding: 18px 16px;
+}
+.kit .kit-stat + .kit-stat {
+  border-left: 1px solid var(--color-line);
+}
+.kit .kit-stat-value {
+  font-size: var(--text-xl);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-fg);
+  font-variant-numeric: tabular-nums;
+}
+.kit .kit-stat-label {
+  font-size: var(--text-xs);
+  line-height: 1.3;
+  color: var(--color-faint);
+}
+
+/* 04 — usage meter */
+.kit .kit-meter {
+  width: 100%;
+  max-width: 400px;
+}
+.kit .kit-meter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.kit .kit-meter-title {
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+}
+.kit .kit-meter-value {
+  font-size: var(--text-xs);
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+.kit .kit-meter-value span {
+  color: var(--color-faint);
+}
+.kit .kit-meter-track {
+  height: 6px;
+  margin-top: 14px;
+  border-radius: 999px;
+  background: var(--color-line);
+  overflow: hidden;
+}
+.kit .kit-meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--color-fg) 78%, transparent);
+}
+.kit .kit-meter-foot {
+  margin-top: 10px;
+  font-size: var(--text-xs);
+  color: var(--color-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 05 — invoice table */
+.kit .kit-bill {
+  width: 100%;
+  max-width: 460px;
+}
+.kit .kit-bill th {
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-faint);
+}
+.kit .kit-bill th:nth-child(2),
+.kit .kit-bill th:nth-child(3) {
+  text-align: right;
+}
+.kit .kit-bill th:nth-child(3) {
+  width: 82px;
+}
+.kit .kit-bill td {
+  padding: 11px 0;
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--color-line) 65%, transparent);
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+}
+.kit .kit-bill tbody tr:last-child td {
+  border-bottom: 0;
+}
+.kit .kit-bill-amount {
+  text-align: right;
+  color: var(--color-fg);
+  font-variant-numeric: tabular-nums;
+}
+.kit .kit-bill td:last-child {
+  text-align: right;
+}
+.kit .kit-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1;
+}
+.kit .kit-pill[data-state="paid"] {
+  background: color-mix(in srgb, var(--color-fg) 6%, transparent);
+  color: var(--color-ink);
+}
+.kit .kit-pill[data-state="pending"] {
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  color: var(--color-muted);
+}
+.kit .kit-pill[data-state="failed"] {
+  background: color-mix(in srgb, var(--color-fg) 12%, transparent);
+  color: var(--color-fg);
+}
+
+/* 06 — effect finder */
+.kit .kit-find {
+  width: 100%;
+  max-width: 380px;
+}
+.kit .kit-find-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background: var(--color-sheet);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  color: var(--color-faint);
+  transition: box-shadow var(--duration-fast) var(--ease-out);
+}
+.kit .kit-find-box:focus-within {
+  box-shadow: inset 0 0 0 2px
+    color-mix(in srgb, var(--color-accent) 65%, transparent);
+}
+.kit .kit-find-box input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-fg);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  outline: none;
+}
+.kit .kit-find-box input::placeholder {
+  color: var(--color-faint);
+}
+.kit .kit-find-box kbd {
+  flex: none;
+  padding: 2px 5px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.3;
+  color: var(--color-faint);
+}
+.kit .kit-find-list {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+}
+.kit .kit-find-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+}
+.kit .kit-find-list li svg {
+  color: var(--color-faint);
+}
+.kit .kit-find-list .kit-find-more {
+  padding-top: 2px;
+  padding-bottom: 0;
+  font-size: var(--text-xs);
+  color: var(--color-faint);
+}
+.kit .kit-find-empty {
+  margin-top: 12px;
+  padding: 0 10px;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+/* 07 — install command */
+.kit .kit-cmd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: 400px;
+  height: 46px;
+  padding: 0 6px 0 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-sheet);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+.kit .kit-cmd code {
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kit .kit-cmd-prompt {
+  color: var(--color-faint);
+}
+.kit .kit-cmd-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-muted);
+  font-family: inherit;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out);
+}
+.kit .kit-cmd-btn:hover {
+  background: var(--color-raised);
+  color: var(--color-fg);
+}
+
+/* 08 — settings switches */
+.kit .kit-set {
+  width: 100%;
+  max-width: 400px;
+}
+.kit .kit-set-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 0;
+}
+.kit .kit-set-row + .kit-set-row {
+  border-top: 1px solid var(--color-line);
+}
+.kit .kit-set-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.kit .kit-set-label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-fg);
+}
+.kit .kit-set-desc {
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  color: var(--color-muted);
+}
+.kit .kit-switch {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-line);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+.kit .kit-switch[data-on] {
+  background: var(--color-accent);
+}
+.kit .kit-switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--color-faint);
+  transition: transform var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out);
+}
+.kit .kit-switch[data-on] .kit-switch-knob {
+  transform: translateX(16px);
+  background: var(--color-accent-ink);
+}
+
+/* 09 — toast */
+.kit .kit-toast {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 380px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-raised);
+  box-shadow: inset 0 0 0 1px var(--color-line),
+    0 12px 28px -24px rgb(0 0 0 / 0.95);
+}
+.kit .kit-toast-icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  color: var(--color-accent);
+}
+.kit .kit-toast-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.kit .kit-toast-title {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-fg);
+}
+.kit .kit-toast-desc {
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  color: var(--color-muted);
+}
+.kit .kit-toast-x {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-faint);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out);
+}
+.kit .kit-toast-x:hover {
+  background: var(--color-line);
+  color: var(--color-fg);
+}
+.kit .kit-toast-again {
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-fg);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+.kit .kit-toast-again:hover {
+  background: var(--color-raised);
+}
+
+/* 10 — shortcut sheet */
+.kit .kit-keys {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+}
+.kit .kit-key-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+}
+.kit .kit-key-row + .kit-key-row {
+  border-top: 1px solid var(--color-line);
+}
+.kit .kit-key-row dd {
+  display: flex;
+  gap: 4px;
+}
+.kit .kit-key-row kbd {
+  min-width: 22px;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--color-sheet);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+/* Three figures side by side stop fitting a phone. They become a stat list:
+   label left, value right, one hairline between rows. */
+@media (max-width: 560px) {
+  .kit .kit-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kit .kit-stat {
+    flex-direction: row-reverse;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 16px;
+  }
+  .kit .kit-stat + .kit-stat {
+    border-left: 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .kit .kit-stat-value {
+    font-size: var(--text-lg);
+  }
+  .kit .kit-pay-action {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kit .kit-seg-thumb,
+  .kit .kit-pay-slot,
+  .kit .kit-pay-row,
+  .kit .kit-pay-action,
+  .kit .kit-switch,
+  .kit .kit-switch-knob,
+  .kit .kit-toast-x,
+  .kit .kit-toast-again {
+    transition: none;
+  }
+  .kit .kit-pay-row:not(:disabled):active {
+    transform: none;
+  }
+}

@@ -1,0 +1,243 @@
+/* ------------------------------------------- stamped number card grid */
+.stamped-grid {
+  /* One duration for the whole chain — connector, orbit, handoff all beat
+     at the same speed. Tune here, nowhere else. */
+  --fx-dur: 1.2s;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 36px;
+  margin-top: 36px;
+}
+@media (max-width: 960px) {
+  .stamped-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+@media (max-width: 600px) {
+  .stamped-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.stamped-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  filter: drop-shadow(0 0 1px color-mix(in srgb, var(--color-fg) 24%, transparent))
+    drop-shadow(0 12px 24px rgba(0, 0, 0, 0.75));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.24s var(--ease-out);
+}
+.stamped-card-paper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 24px;
+  background: var(--color-surface);
+  --torn-clip: polygon(
+    1% 0.8%, 14% 0%, 28% 1.2%, 42% 0.2%, 58% 1.3%, 72% 0.1%, 86% 1.1%, 99% 0.3%,
+    100% 12%, 98.6% 26%, 99.8% 41%, 98.5% 56%, 100% 71%, 98.7% 86%, 99.6% 99%,
+    86% 100%, 72% 98.8%, 58% 99.8%, 42% 98.7%, 28% 99.9%, 14% 98.8%, 1% 99.6%,
+    0% 86%, 1.4% 71%, 0.2% 56%, 1.5% 41%, 0.1% 26%, 1.3% 12%
+  );
+  clip-path: var(--torn-clip);
+  transition: background 0.45s var(--ease-out);
+}
+/* Light that orbits the torn border itself, not a straight box ring. */
+@property --flint-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.stamped-card-paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 3px;
+  clip-path: var(--torn-clip);
+  /* Tight comet: short bright head, even tail — same linear pace as the
+     connector lights (--fx-dur covers the whole lap). */
+  background: conic-gradient(
+    from var(--flint-angle),
+    transparent 0deg 295deg,
+    color-mix(in srgb, var(--color-accent) 35%, transparent) 340deg,
+    color-mix(in srgb, var(--color-accent) 60%, white) 354deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.25s var(--ease-out);
+  pointer-events: none;
+}
+.stamped-card[data-lit="true"] .stamped-card-paper::before {
+  opacity: 1;
+  animation: stamped-border-orbit var(--fx-dur) linear;
+}
+.stamped-card:nth-child(4)[data-lit="true"] .stamped-card-paper::before,
+.stamped-card:nth-child(5)[data-lit="true"] .stamped-card-paper::before,
+.stamped-card:nth-child(6)[data-lit="true"] .stamped-card-paper::before {
+  animation-name: stamped-border-orbit-rev;
+}
+@keyframes stamped-border-orbit {
+  from { --flint-angle: 0deg; }
+  to { --flint-angle: 360deg; }
+}
+@keyframes stamped-border-orbit-rev {
+  from { --flint-angle: 360deg; }
+  to { --flint-angle: 0deg; }
+}
+@media (hover: hover) {
+  .stamped-card:hover {
+    transform: translateY(-8px) rotate(-0.6deg);
+    filter: drop-shadow(0 0 1px color-mix(in srgb, var(--color-accent) 55%, transparent))
+      drop-shadow(0 20px 36px rgba(0, 0, 0, 0.9));
+  }
+}
+
+@media (min-width: 961px) {
+  .stamped-card:nth-child(1) { grid-column: span 5; }
+  .stamped-card:nth-child(2) { grid-column: span 4; }
+  .stamped-card:nth-child(3) { grid-column: span 3; }
+  .stamped-card:nth-child(4) { grid-column: span 3; }
+  .stamped-card:nth-child(5) { grid-column: span 5; }
+  .stamped-card:nth-child(6) { grid-column: span 4; }
+
+  .stamped-card[data-lit="true"] {
+    /* No box-shadow / background sweep on the card box — those render as a
+       straight rectangle around the torn paper. The glow is a drop-shadow
+       filter (follows the torn silhouette) plus the orbiting edge light. */
+    filter: drop-shadow(0 0 7px color-mix(in srgb, var(--color-accent) 42%, transparent))
+      drop-shadow(0 12px 24px rgba(0, 0, 0, 0.75));
+  }
+  .stamped-card[data-lit="true"] .stamped-card-paper {
+    background: color-mix(in srgb, var(--color-accent) 7%, var(--color-surface));
+  }
+
+  /* Horizontal dashed connector: 01 -> 02 -> 03 and 04 -> 05 -> 06 */
+  .stamped-card:not(:nth-child(3n))::after {
+    content: "";
+    position: absolute;
+    top: 42px;
+    left: 100%;
+    width: 36px;
+    height: 1px;
+    border-top: 1px dashed var(--color-rule);
+    pointer-events: none;
+  }
+
+  /* Single light traveling along the active connector */
+  .stamped-card:not(:nth-child(3n))::before {
+    content: "";
+    position: absolute;
+    top: 40.5px;
+    left: 100%;
+    width: 18px;
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, var(--color-accent));
+    box-shadow: 0 0 12px color-mix(in srgb, var(--color-accent) 90%, transparent);
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+  }
+  .stamped-card:not(:nth-child(3n))[data-edge="true"]::before {
+    animation: stamped-edge-ltr var(--fx-dur) linear forwards;
+  }
+
+  /* Row 2 travels right-to-left: 04 -> 05 -> 06 */
+  .stamped-card:nth-child(4)::before,
+  .stamped-card:nth-child(5)::before {
+    background: linear-gradient(270deg, transparent, var(--color-accent));
+  }
+  .stamped-card:nth-child(4)[data-edge="true"]::before,
+  .stamped-card:nth-child(5)[data-edge="true"]::before {
+    animation: stamped-edge-rtl var(--fx-dur) linear forwards;
+  }
+
+  /* Connect 03 -> 04 vertically across the row gap */
+  .stamped-card:nth-child(3)::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 1px;
+    height: 36px;
+    border-left: 1px dashed var(--color-rule);
+    pointer-events: none;
+  }
+  .stamped-card:nth-child(3)::before {
+    content: "";
+    position: absolute;
+    left: calc(50% - 2px);
+    top: 100%;
+    width: 4px;
+    height: 18px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, transparent, var(--color-accent));
+    box-shadow: 0 0 12px color-mix(in srgb, var(--color-accent) 90%, transparent);
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+  }
+  .stamped-card:nth-child(3)[data-edge="true"]::before {
+    animation: stamped-edge-v var(--fx-dur) linear forwards;
+  }
+}
+
+@keyframes stamped-edge-ltr {
+  0% { transform: translateX(0); opacity: 0; }
+  20%, 80% { opacity: 1; }
+  100% { transform: translateX(18px); opacity: 0; }
+}
+
+@keyframes stamped-edge-rtl {
+  0% { transform: translateX(18px); opacity: 0; }
+  20%, 80% { opacity: 1; }
+  100% { transform: translateX(0); opacity: 0; }
+}
+
+@keyframes stamped-edge-v {
+  0% { transform: translateY(0); opacity: 0; }
+  20%, 80% { opacity: 1; }
+  100% { transform: translateY(18px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stamped-card[data-lit="true"] .stamped-card-paper::before {
+    animation: none;
+    opacity: 0;
+  }
+}
+/* No background/border on the outer .stamped-card box even on hover — it is a
+   straight rectangle behind the torn paper and would square off the edges.
+   The hover lift + accent drop-shadow (above) carries the effect instead. */
+
+.stamped-number {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  color: var(--color-faint);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 24px;
+}
+
+.stamped-title {
+  font-size: var(--text-base);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--color-fg);
+  margin: 0 0 8px;
+}
+
+.stamped-desc {
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--color-muted);
+  margin: 0;
+}

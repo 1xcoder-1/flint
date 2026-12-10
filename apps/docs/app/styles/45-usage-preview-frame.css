@@ -1,0 +1,9 @@
+/* ------------------------------------------------ usage: preview frame */
+
+@media (max-width: 560px) {
+
+  .usage-frame-head > .font-mono {
+    display: none;
+  }
+
+}

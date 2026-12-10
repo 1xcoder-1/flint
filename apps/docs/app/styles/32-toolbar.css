@@ -1,0 +1,75 @@
+/* ---------- Toolbar ---------- */
+.fx-view .toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.fx-view .toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.fx-view .seg {
+  display: flex;
+  gap: 2px;
+}
+.fx-view .seg-btn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--pill);
+  font-size: var(--text-sm);
+  font-weight: 560;
+  color: var(--muted);
+  background: var(--wash);
+  transition: color 0.2s, background 0.2s;
+}
+.fx-view .seg-btn:not(.on):hover {
+  background: var(--wash-2);
+  color: var(--text-2);
+}
+.fx-view .seg-btn.on {
+  background: var(--raised);
+  color: var(--text);
+}
+.fx-view .btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--wash);
+  font-size: var(--text-sm);
+  font-weight: 580;
+  letter-spacing: 0.003em;
+  transition: background 0.2s, transform 0.3s var(--spring);
+}
+.fx-view .btn:hover {
+  background: var(--wash-2);
+}
+.fx-view .btn:active {
+  transform: scale(0.96);
+}
+.fx-view .btn-accent {
+  background: linear-gradient(var(--surface-2), var(--surface-2)) padding-box,
+    linear-gradient(110deg, var(--accent-deep), var(--accent) 50%, var(--line-2))
+      border-box;
+  border: 1px solid transparent;
+}
+.fx-view .btn-accent:hover {
+  background: linear-gradient(var(--raised), var(--raised)) padding-box,
+    linear-gradient(110deg, var(--accent-deep), var(--accent) 50%, var(--line-2))
+      border-box;
+}
+.fx-view .btn-sm {
+  height: 28px;
+  font-size: var(--text-xs);
+}
+.fx-view .btn.done,
+.fx-view .icon-btn.done {
+  color: var(--accent);
+}

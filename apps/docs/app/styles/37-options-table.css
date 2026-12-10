@@ -1,0 +1,275 @@
+/* ---------- Options table ---------- */
+.fx-view .dc-table-wrap {
+  overflow-x: auto;
+  margin-top: var(--gap);
+  /* the torn silhouette eats ~1% of each edge — without inner padding the
+     row separator lines run straight into the tear and read as "cut off" */
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.fx-view .dc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-ui);
+}
+.fx-view .dc-table th {
+  text-align: left;
+  color: var(--faint);
+  padding: 18px 26px 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-xs);
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  background: none;
+  text-transform: uppercase;
+}
+.fx-view .dc-table td {
+  padding: 14px 26px;
+  color: var(--text-2);
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  font-family: var(--sans);
+  font-size: var(--fs-ui);
+}
+.fx-view .dc-table tr:last-child td {
+  border-bottom: 0;
+  padding-bottom: 18px;
+}
+.fx-view .dc-table td:first-child {
+  white-space: nowrap;
+}
+.fx-view .opt-table td:first-child code {
+  color: var(--text);
+}
+.fx-view .dc-table td code,
+.fx-view .bp li code,
+.fx-view .dc-text code,
+.fx-view .dc-note code {
+  font: 12.5px var(--dmono);
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+  background: var(--wash);
+  color: var(--text);
+  border: 0;
+}
+.fx-view .opt-table td:nth-child(2),
+.fx-view .opt-table td:nth-child(3) {
+  white-space: nowrap;
+}
+.fx-view .opt-table td:nth-child(2) code,
+.fx-view .opt-table td:nth-child(3) code {
+  font: 12px var(--dmono);
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+  background: var(--wash);
+  color: var(--text-2);
+}
+.fx-view .opt-type {
+  white-space: normal;
+}
+.fx-view .opt-table td:nth-child(2) {
+  white-space: normal;
+  min-width: 120px;
+  max-width: 220px;
+}
+.fx-view .dc-text {
+  margin: 0 0 12px;
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  text-wrap: pretty;
+  color: var(--text-2);
+  max-width: 680px;
+}
+.fx-view .dc-note {
+  margin: 12px 0 0;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 680px;
+}
+/* Prose blocks inside a card: lists keep the body rhythm, links keep the accent. */
+.fx-view ul.dc-text,
+.fx-view ul.dc-note {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.fx-view ul.dc-text li,
+.fx-view ul.dc-note li {
+  position: relative;
+  padding-left: 15px;
+}
+.fx-view ul.dc-text li::before,
+.fx-view ul.dc-note li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.7em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--faint);
+}
+.fx-view .dc-text a,
+.fx-view .dc-note a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.fx-view .dc-text a:hover,
+.fx-view .dc-note a:hover {
+  text-decoration: underline;
+}
+/* The install bar is left-aligned under its heading, on the card's own spacing. */
+.fx-view .install-actions-group {
+  justify-content: flex-start;
+  margin: 14px 0 22px;
+}
+/* The card resets button chrome, so the install controls take their own padding,
+   size and leading back instead of running text into the border. */
+.fx-view .cmd-main-btn,
+.fx-view .prompt-main-btn {
+  padding: 0 13px;
+  font-size: var(--text-sm);
+  line-height: 1;
+  white-space: nowrap;
+}
+.fx-view .cmd-chevron-btn,
+.fx-view .prompt-chevron-btn {
+  width: 30px;
+  padding: 0;
+  line-height: 1;
+}
+.fx-view .dropdown-item {
+  font-size: var(--text-sm);
+  line-height: 1.25;
+}
+
+/* Switched-off motion: the list that drops rows without grains. */
+.fx-view .mo {
+  margin: 6px 0 8px;
+  padding: 8px 12px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  overflow: hidden;
+}
+.fx-view .mo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.fx-view .mo-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: var(--text-xs);
+  color: var(--text-2);
+  padding: 3px 4px 3px 2px;
+  border-radius: var(--pill);
+}
+.fx-view .mo-switch:hover {
+  color: var(--text);
+}
+.fx-view .mo-track {
+  width: 36px;
+  height: 20px;
+  padding: 2px;
+  border-radius: var(--pill);
+  background: var(--raised);
+  transition: background 0.2s;
+}
+.fx-view .mo-track.on {
+  background: var(--accent-deep);
+}
+.fx-view .mo-knob {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--text);
+  transition: transform 0.22s var(--spring);
+}
+.fx-view .mo-track.on .mo-knob {
+  transform: translateX(16px);
+}
+.fx-view .mo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 15px 24px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-sm);
+  color: var(--text-2);
+}
+.fx-view .mo-row:last-child {
+  border-bottom: 0;
+}
+.fx-view .mo-row:hover {
+  background: var(--wash);
+}
+.fx-view .mo-row em {
+  font-style: normal;
+  font-size: var(--text-xs);
+  color: var(--faint);
+}
+.fx-view .mo-empty {
+  padding: 18px 24px;
+  font-size: var(--text-xs);
+  color: var(--faint);
+}
+/* Three short property cards where a bulleted paragraph would wall up. */
+.fx-view .cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+.fx-view .cards > div {
+  padding: 18px 22px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.fx-view .cards b {
+  display: block;
+  margin-bottom: 3px;
+  font-size: var(--text-sm);
+  font-weight: 620;
+  color: var(--text);
+}
+.fx-view .cards span {
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--muted);
+}
+.fx-view .cards code {
+  font-size: var(--text-xs);
+}
+/* On a card the controls take its surfaces: no cool-tinted gradient of their own. */
+.fx-view .install-command-bar,
+.fx-view .ai-prompt-bar {
+  border-color: var(--line-2);
+  background: var(--surface);
+  box-shadow: none;
+}
+.fx-view .install-command-bar:hover,
+.fx-view .ai-prompt-bar:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: var(--surface-2);
+  box-shadow: none;
+}
+.fx-view .custom-dropdown-menu {
+  background: var(--surface-2);
+  border-color: var(--line-2);
+}

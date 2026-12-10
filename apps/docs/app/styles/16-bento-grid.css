@@ -1,0 +1,98 @@
+/* --------------------------------------------------------------- bento grid */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.bento-card {
+  --bento-border: var(--color-line);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 28px;
+  min-height: 220px;
+  border: 1px solid var(--bento-border);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 38%),
+    var(--color-card);
+  transition:
+    border-color 0.25s var(--ease-out),
+    background-color 0.25s var(--ease-out);
+}
+
+.bento-card:hover {
+  --bento-border: #343434;
+}
+
+.bento-card.span-2 {
+  grid-column: span 2;
+}
+
+.bento-card.span-3 {
+  grid-column: span 3;
+}
+
+.bento-card > *:not(.bento-glow):not(.bento-card-border) {
+  position: relative;
+  z-index: 1;
+}
+
+.bento-card:hover .bento-glow {
+  opacity: 1;
+}
+
+.bento-title {
+  margin: 0;
+  max-width: 18ch;
+  font-size: clamp(20px, 2.2vw, 26px);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--color-fg);
+  text-wrap: balance;
+}
+
+.bento-card.span-2 .bento-title {
+  max-width: 16ch;
+  font-size: clamp(24px, 2.8vw, 32px);
+}
+
+.bento-card.span-2 .bento-desc {
+  max-width: 46ch;
+  font-size: var(--text-base);
+}
+
+.tst {
+  margin: 0 0 16px;
+  break-inside: avoid;
+  padding: 24px 24px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  position: relative;
+  transition: border-color 0.16s var(--ease-out);
+}
+.tst:hover {
+  border-color: var(--color-line);
+}
+.tst blockquote {
+  margin: 0 0 18px;
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+.tst figcaption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tst figcaption::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: var(--color-rule);
+}

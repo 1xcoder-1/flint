@@ -1,0 +1,104 @@
+/* ------------------------------------------------------------------ hero */
+.hero {
+  padding: calc(var(--space-section) + 0.5rem) var(--space-gutter) 3.5rem;
+  text-align: center;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+@media (max-width: 1020px) {
+  .hero {
+    padding-top: var(--space-section);
+  }
+}
+.hero-copy {
+  margin: 0 auto;
+}
+/* One promise, then one factual line. No badge above the headline: Linear,
+   Vercel, Resend and Bun all open with the claim itself, not a spec row. */
+/* Cal Sans, the heading face on layro.dev: one weight, set large with open
+   leading. No negative tracking — the family is tight by design. */
+.hero h1 {
+  /* Handwriting stack, same as the docs headings and FAQ questions. */
+  font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+  font-size: var(--text-3xl);
+  line-height: 1.14;
+  font-weight: 400;
+  letter-spacing: normal;
+  color: var(--color-fg);
+  margin: 0 auto 18px;
+  max-width: none;
+}
+@media (max-width: 1020px) {
+  .hero h1 {
+    font-size: clamp(2.1rem, 5.2vw, 3rem);
+  }
+}
+
+.hero .sub {
+  /* Same handwriting stack as the hero headline above it. */
+  font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+  margin: 0 auto 32px;
+  font-size: var(--text-lede);
+  font-weight: 400;
+  color: var(--color-muted);
+  line-height: 1.5;
+  letter-spacing: -0.011em;
+  max-width: none;
+  text-wrap: pretty;
+}
+
+.hero-section {
+  position: relative;
+}
+
+/* Horizontal rules are the same dot lattice turned 90deg: 2px dots every
+   8px in a 4px band, fading over the last 2% at each end — the reference
+   masks its rule at 98%. */
+.hero-section::after,
+.home .section::after,
+.faq-list::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 2;
+  pointer-events: none;
+  background-image: var(--grid-rule);
+  background-size: 8px 4px;
+  background-position: left center;
+  background-repeat: repeat-x;
+  mask-image: linear-gradient(90deg, transparent, #000 2%, #000 98%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 2%, #000 98%, transparent);
+}
+.hero-section::after,
+.home .section::after {
+  bottom: 0;
+}
+
+.stage-cta {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+/* Home sections run the full sheet so the dotted rules read as a grid;
+   the content inside stays on the 1032px column. */
+.home .section {
+  position: relative;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: max(var(--space-gutter), calc((100% - 1032px) / 2));
+}
+section.section--tight {
+  padding-block: var(--space-section-tight);
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 40px;
+}

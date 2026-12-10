@@ -19,18 +19,18 @@ export default function Quickstart() {
       <InstallTabs />
       <p className="dc-text">
         A single ESM + CJS package with React 18+ as its only peer. The surface
-        tree-shakes to what you import — pulling in <code>useDissolve</code> gets
+        tree-shakes to what you import — pulling in <code>useFlint</code> gets
         you the hook and the engine, nothing else.
       </p>
 
-      <h2 className="section-title">2. Dissolve anything</h2>
+      <h2 className="section-title">2. Flint anything</h2>
       <p className="dc-text">
-        Hide the original with <code>dissolving</code>, do your state update
+        Hide the original with <code>flinting</code>, do your state update
         after the <code>await</code>.
       </p>
       <FxCode
         title="inbox.tsx"
-        code={`import { useDissolve } from "react-flint";\n\nexport function MailRow({ mail, onRemove }) {\n  const { ref, dissolving, dissolve } = useDissolve();\n\n  return (\n    <div\n      ref={ref}\n      style={{ opacity: dissolving ? 0 : 1 }}\n      onClick={async () => {\n        await dissolve({ preset: "dust", grain: 3, duration: 1500 });\n        onRemove(mail.id);\n      }}\n    >\n      {mail.subject}\n    </div>\n  );\n}`}
+        code={`import { useFlint } from "react-flint";\n\nexport function MailRow({ mail, onRemove }) {\n  const { ref, flinting, flint } = useFlint();\n\n  return (\n    <div\n      ref={ref}\n      style={{ opacity: flinting ? 0 : 1 }}\n      onClick={async () => {\n        await flint({ preset: "dust", grain: 3, duration: 1500 });\n        onRemove(mail.id);\n      }}\n    >\n      {mail.subject}\n    </div>\n  );\n}`}
       />
       <p className="dc-note">
         The hook is already a client boundary, so this drops straight into a Next
@@ -40,10 +40,10 @@ export default function Quickstart() {
       <h2 className="section-title">3. Reach for a wrapper</h2>
       <p className="dc-text">For the common shapes, do not wire the gesture yourself:</p>
       <FxCode
-        code={`import { DissolveIn, useDissolveMorph, useDissolvePeel } from "react-flint";\n\n// Mount with a grain entrance\n<DissolveIn preset="gather">assembled</DissolveIn>\n\n// Cross-fade two views by brightness\nconst { refA, refB, morph } = useDissolveMorph();\n\n// Drag a sticker corner, it peels and flies\nconst { ref, gesture, style } = useDissolvePeel({ onCommit: drop });`}
+        code={`import { FlintIn, useFlintMorph, useFlintPeel } from "react-flint";\n\n// Mount with a grain entrance\n<FlintIn preset="gather">assembled</FlintIn>\n\n// Cross-fade two views by brightness\nconst { refA, refB, morph } = useFlintMorph();\n\n// Drag a sticker corner, it peels and flies\nconst { ref, gesture, style } = useFlintPeel({ onCommit: drop });`}
       />
       <p className="dc-note">
-        <code>useDissolveHold</code> is the same idea for press-and-hold: hold to
+        <code>useFlintHold</code> is the same idea for press-and-hold: hold to
         charge, release to commit.
       </p>
 
@@ -56,9 +56,9 @@ export default function Quickstart() {
 
       <h2 className="section-title">Where to next</h2>
       <ul className="dc-note">
-        <li><Link href="/docs/effects">All effects</Link> — each with a playground and copyable code</li>
         <li><Link href="/docs/examples">Examples</Link> — every effect running on one page</li>
         <li><Link href="/docs/effects/dust">Dust</Link> — if you just want something to blow away</li>
+        <li><Link href="/docs/migration">Migration</Link> — if your code still says <code>useDissolve</code></li>
       </ul>
 
       <h2 className="section-title">The presets</h2>
@@ -66,11 +66,11 @@ export default function Quickstart() {
         <table className="dc-table">
           <thead><tr><th>Group</th><th>Presets</th></tr></thead>
           <tbody>
-            <tr><td>Exits</td><td><code>dust sand ember pixel vortex shatter stream puff shred crush ripple crumble sweep unravel evaporate</code></td></tr>
-            <tr><td>Entrances</td><td><code>gather rain print sparkle sink unfold bloom</code></td></tr>
+            <tr><td>Exits</td><td><code>dust sand ember pixel vortex shatter stream puff shred crush ripple crumble sweep evaporate ash glitch frost scatter</code></td></tr>
+            <tr><td>Entrances</td><td><code>gather rain print sparkle sink unfold bloom dew weave tide</code></td></tr>
             <tr><td>Gestures</td><td><code>snap fling charge</code></td></tr>
-            <tr><td>Special</td><td><code>morph zap iris blinds</code></td></tr>
-            <tr><td>Casual</td><td><code>peel melt confetti fizz</code></td></tr>
+            <tr><td>Special</td><td><code>morph zap iris blinds tunnel phosphor</code></td></tr>
+            <tr><td>Casual</td><td><code>peel melt confetti fizz popcorn</code></td></tr>
           </tbody>
         </table>
       </div>

@@ -1,0 +1,44 @@
+/* ---------- Page head ---------- */
+.fx-view .head {
+  margin-bottom: 20px;
+}
+/* The glyph sits on the title line, not above it. */
+.fx-view .head-icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  margin-right: 11px;
+  border-radius: var(--radius-md);
+  display: inline-grid;
+  place-items: center;
+  vertical-align: -7px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--text-2);
+}
+.fx-view .glyph-lg {
+  display: grid;
+  place-items: center;
+}
+.fx-view h1 {
+  margin: 0 0 10px;
+  font-size: var(--fs-h1);
+  line-height: 1.08;
+  /* Open tracking and a medium cut: the name reads as a title, not as a shout. */
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  font-variation-settings: var(--round);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+}
+.fx-view .sub {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--text-base);
+  line-height: 1.55;
+  max-width: 640px;
+  text-wrap: pretty;
+}

@@ -1,0 +1,13 @@
+/* ------------------------------------------------------- effect gallery
+   The examples page is the effect page's card: one `.fx-view` around every effect's
+   first example. Nothing here restyles a surface or a type scale, it only stacks the
+   heads and stages that the effect pages already define. */
+.doc > .fx-view {
+  scroll-margin-top: 67px;
+}
+.fx-view .g-item {
+  margin-bottom: 44px;
+}
+.fx-view .g-item:last-child {
+  margin-bottom: 0;
+}
