@@ -13,8 +13,8 @@ export type {
   UseFlintResult,
 } from "./effects/types";
 
-/* Names from 0.1.0, kept so existing imports keep working. Same functions, only the names
-   changed: prefer the Flint names and see docs/migration in the docs site. */
+/* Old dissolve names, kept so existing imports keep working. Same functions, only the names
+   changed: prefer the Flint names, and see the "Old dissolve names" table in the README. */
 /** @deprecated Renamed to `useFlint`. Same hook, same return value. */
 export { useFlint as useDissolve } from "./effects/use-grain";
 /** @deprecated Renamed to `FlintIn`, `useFlintHold`, `useFlintMorph` and `useFlintPeel`. */

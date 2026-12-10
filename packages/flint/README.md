@@ -115,11 +115,11 @@ const peel = useFlintPeel({ onCommit: onRemove });
 | `fixed` | `boolean` | `false` | Keeps grains stationary when the page scrolls. |
 | `onDone` | `() => void` | none | Called when the burst is over and the overlay canvas is clear. |
 
-## Names from 0.1.0
+## Old dissolve names
 
-The effects were called dissolve effects until the library was named Flint. Every 0.1.0 export is still available and behaves identically, so upgrading needs no code change. New code should use the Flint names: the old ones carry `@deprecated`, which puts a strikethrough and a hint in the editor.
+The effects were called dissolve effects until the library was named Flint. Every old export is still available and behaves identically, so code written against those names keeps working. New code should use the Flint names: the old ones carry `@deprecated`, which puts a strikethrough and a hint in the editor.
 
-| 0.1.0 name | Current name |
+| Old name | Current name |
 | --- | --- |
 | `useDissolve` | `useFlint` |
 | `DissolveIn`, `DissolveInProps` | `FlintIn`, `FlintInProps` |

@@ -1,6 +1,6 @@
 {
   "name": "react-flint",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "42 tactile Canvas2D grain effects for React, with no runtime dependencies.",
   "license": "MIT",
   "homepage": "https://github.com/1xcoder-1/flint#readme",

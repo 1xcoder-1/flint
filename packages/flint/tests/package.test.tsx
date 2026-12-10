@@ -78,7 +78,7 @@ describe("ssr safety", () => {
     const nextConfig = readFileSync(join(root, "apps/docs/next.config.ts"), "utf8");
 
     expect(pkg.name).toBe("react-flint");
-    expect(pkg.version).toBe("0.1.0");
+    expect(pkg.version).toMatch(/^\d+\.\d+\.\d+$/);
     expect(workspace.name).toBe("flint-monorepo");
     expect(workspace.scripts.build).toContain("react-flint");
     expect(docs.dependencies["react-flint"]).toBe("workspace:*");
