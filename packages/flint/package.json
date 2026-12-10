@@ -1,13 +1,22 @@
 {
   "name": "react-flint",
   "version": "0.1.0",
-  "description": "Flint: twenty-two tactile grain effects for React on one dependency-free Canvas2D engine.",
+  "description": "42 tactile Canvas2D grain effects for React, with no runtime dependencies.",
   "license": "MIT",
+  "homepage": "https://github.com/1xcoder-1/flint#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1xcoder-1/flint.git",
+    "directory": "packages/flint"
+  },
+  "bugs": {
+    "url": "https://github.com/1xcoder-1/flint/issues"
+  },
   "keywords": [
     "react",
     "animation",
     "particles",
-    "dissolve",
+    "disintegrate",
     "grain",
     "morph",
     "shatter",
