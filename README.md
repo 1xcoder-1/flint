@@ -6,7 +6,7 @@
 
 Turn real React elements into dust, embers, shards, flowing sand, and more — then bring them back together with a library of 42 Canvas2D effects.
 
-[Get started](#quick-start) · [Effects](#42-effects) · [API](#api-at-a-glance) · [Documentation source](apps/docs/README.md) · [npm package](https://www.npmjs.com/package/react-flint)
+[Get started](#quick-start) · [Effects](#42-effects) · [API](#api-at-a-glance) · [Documentation source](apps/docs/README.md) · [npm package](https://www.npmjs.com/package/@flintt/react-flint)
 
 </div>
 
@@ -17,13 +17,13 @@ Flint snapshots an element, animates its pixels on a shared canvas, and leaves t
 ## Quick start
 
 ```bash
-npm install react-flint
+npm install @flintt/react-flint
 ```
 
 ```tsx
 "use client";
 
-import { useFlint } from "react-flint";
+import { useFlint } from "@flintt/react-flint";
 
 export function Notice({ onDismiss }: { onDismiss: () => void }) {
   const { ref, flinting, flint } = useFlint<HTMLDivElement>();
@@ -54,9 +54,9 @@ Attach the returned `ref` to the element to animate. Hide the original while gra
 | --- | --- |
 | **Exits** | `dust` · `sand` · `ember` · `pixel` · `vortex` · `shatter` · `stream` · `puff` · `shred` · `crush` · `ripple` · `crumble` · `sweep` · `evaporate` · `ash` · `glitch` · `frost` · `scatter` |
 | **Entrances** | `gather` · `rain` · `print` · `sparkle` · `sink` · `unfold` · `bloom` · `dew` · `weave` · `tide` |
-| **Gestures** | `snap` · `fling` · `charge` · `peel` |
+| **Gestures** | `snap` · `fling` · `charge` |
 | **Special** | `morph` · `zap` · `iris` · `blinds` · `tunnel` · `phosphor` |
-| **Casual** | `melt` · `confetti` · `fizz` · `popcorn` |
+| **Casual** | `peel` · `melt` · `confetti` · `fizz` · `popcorn` |
 
 Most presets can play in either direction. `morph` transforms between two captured views and uses `useFlintMorph`; the other presets run through `useFlint` or `FlintIn`.
 
@@ -69,7 +69,7 @@ import {
   useFlintHold,
   useFlintMorph,
   useFlintPeel,
-} from "react-flint";
+} from "@flintt/react-flint";
 ```
 
 - **`useFlint()`** — returns `ref`, `flinting`, and `flint(options)`. Runs any supported preset on the attached element.
@@ -93,7 +93,7 @@ Common `flint()` options include `preset`, `direction`, `duration`, `grain`, `or
 This pnpm workspace contains the published library and its documentation app:
 
 ```text
-packages/flint/   react-flint package, tests, build and package README
+packages/flint/   @flintt/react-flint package, tests, build and package README
 apps/docs/        Next.js documentation site and interactive effect playgrounds
 ```
 
@@ -103,9 +103,9 @@ Requirements: Node.js 22 or later and pnpm (see the `packageManager` field in th
 
 ```bash
 pnpm install
-pnpm --filter react-flint test
-pnpm --filter react-flint typecheck
-pnpm --filter react-flint build
+pnpm --filter @flintt/react-flint test
+pnpm --filter @flintt/react-flint typecheck
+pnpm --filter @flintt/react-flint build
 pnpm --filter docs typecheck
 pnpm --filter docs dev
 ```
