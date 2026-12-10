@@ -35,7 +35,7 @@
   min-height: 100vh;
   padding: 0 16px;
 }
-/* the paper inside the sheet: a dot lattice that dissolves under the pointer.
+/* the paper inside the sheet: a dot lattice that thins under the pointer.
    Fixed to the sheet's own box so the dotted frame still reads, and painted
    under the content (see .home > * below) so nothing loses a hover. */
 .sheet {

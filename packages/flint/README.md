@@ -1,6 +1,6 @@
 # @flintt/react-flint
 
-Flint provides 42 tactile grain effects for React on a shared Canvas2D engine. Dissolve an element into dust, pour it out as sand, blow it into embers, or assemble it with an entrance. The package has no runtime dependencies; React and React DOM are peer dependencies.
+Flint provides 42 tactile grain effects for React on a shared Canvas2D engine. Break an element into dust, pour it out as sand, blow it into embers, or assemble it with an entrance. The package has no runtime dependencies; React and React DOM are peer dependencies.
 
 ```bash
 npm install @flintt/react-flint    # or: pnpm add @flintt/react-flint, bun add @flintt/react-flint, deno add npm:@flintt/react-flint
@@ -114,31 +114,6 @@ const peel = useFlintPeel({ onCommit: onRemove });
 | `hold` | `boolean` | `false` | Holds progress for gesture-driven presets. `useFlint` does not expose the release handle; the gesture wrappers manage it. |
 | `fixed` | `boolean` | `false` | Keeps grains stationary when the page scrolls. |
 | `onDone` | `() => void` | none | Called when the burst is over and the overlay canvas is clear. |
-
-## Old dissolve names
-
-The effects were called dissolve effects until the library was named Flint. Every old export is still available and behaves identically, so code written against those names keeps working. New code should use the Flint names: the old ones carry `@deprecated`, which puts a strikethrough and a hint in the editor.
-
-| Old name | Current name |
-| --- | --- |
-| `useDissolve` | `useFlint` |
-| `DissolveIn`, `DissolveInProps` | `FlintIn`, `FlintInProps` |
-| `useDissolveHold` | `useFlintHold` |
-| `useDissolveMorph` | `useFlintMorph` |
-| `useDissolvePeel` | `useFlintPeel` |
-| `DissolveOptions` | `FlintOptions` |
-| `UseDissolveResult` | `UseFlintResult` |
-| `dissolve(options?)` | `flint(options?)` |
-| `dissolving` | `flinting` |
-
-`dissolve` and `dissolving` are the two names that come off a hook result rather than an import:
-
-```diff
-- const { ref, dissolving, dissolve } = useDissolve();
-+ const { ref, flinting, flint } = useFlint();
-```
-
-The prose words dissolve, sand and ember are still what the effects do, so they stay in the docs as descriptions. Only the identifiers changed.
 
 ## Accessibility and rendering
 

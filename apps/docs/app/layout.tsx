@@ -36,16 +36,16 @@ const hand = Caveat({
 });
 
 const DESCRIPTION =
-  "Forty-two ready-made, dependency-free Canvas2D grain and dissolve effects for React. Reduced-motion aware and SSR friendly.";
+  "Forty-two ready-made, dependency-free Canvas2D grain effects for React. Reduced-motion aware and SSR friendly.";
 
 export const metadata: Metadata = {
   title: {
-    default: "Flint | React Grain & Dissolve Effects",
+    default: "Flint | React Grain Effects",
     template: "%s | Flint",
   },
   description: DESCRIPTION,
   keywords: [
-    "React dissolve animation",
+    "React grain animation",
     "grain effects React",
     "Canvas2D particle effects",
     "UI transition React",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Flint", url: "https://github.com/1xcoder-1/flint" }],
   creator: "Flint",
   openGraph: {
-    title: "Flint | React Grain & Dissolve Effects",
+    title: "Flint | React Grain Effects",
     description: DESCRIPTION,
     type: "website",
     siteName: "Flint",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Flint | React Grain & Dissolve Effects",
+    title: "Flint | React Grain Effects",
     description: DESCRIPTION,
     creator: "@1xcoder",
   },

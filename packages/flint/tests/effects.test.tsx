@@ -26,7 +26,7 @@ describe("grain effects", () => {
     expect(result.current.ref).toBeDefined();
     expect(result.current.flinting).toBe(false);
     expect(result.current.flint).toBeTypeOf("function");
-    expect(result.current.dissolve).toBe(result.current.flint);
+    expect(Object.keys(result.current).sort()).toEqual(["flint", "flinting", "ref"]);
   });
 
   it("is a no-op when no element is attached", async () => {

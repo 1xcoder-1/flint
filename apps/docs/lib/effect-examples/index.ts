@@ -44,8 +44,8 @@ import { effectPopcorn } from "./popcorn";
 
 /**
  * The 42 effects, in the same groups and with the same usage examples as the
- * upstream dissolve docs (MIT, © 2026 Rayan Selmi). Adapted to Flint's web
- * React API: package name, DOM elements and pointer events.
+ * upstream docs this was adapted from (MIT, © 2026 Rayan Selmi). Adapted to
+ * Flint's web React API: package name, DOM elements and pointer events.
  * One data file per effect lives next to this index.
  */
 export type { EffectExample };

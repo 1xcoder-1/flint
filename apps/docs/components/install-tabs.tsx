@@ -107,15 +107,15 @@ ${cmd}
 
 Rules:
 - Library: "@flintt/react-flint" (React grain effects on a Canvas2D engine, one useFlint hook).
-- Presets: dust, sand, ember, pixel, vortex, shatter, stream, puff, shred, crush, gather, rain, print, sparkle, sink, snap, fling, charge, morph, zap, peel, melt, crumble, sweep, evaporate, unfold, bloom, iris, blinds, confetti, fizz.
-- No Framer Motion or GSAP needed for dissolve motion.
+- Presets: dust, sand, ember, pixel, vortex, shatter, stream, puff, shred, crush, ripple, gather, rain, print, sparkle, sink, snap, fling, charge, morph, zap, peel, melt, crumble, sweep, evaporate, unfold, bloom, iris, blinds, confetti, fizz, ash, glitch, frost, scatter, dew, weave, tide, tunnel, phosphor, popcorn.
+- No Framer Motion or GSAP needed for grain motion.
 - SSR-safe, zero layout shift (CLS = 0).`;
   }
 
   if (agentId === "chatgpt") {
     return `# OpenAI ChatGPT Custom Prompt for Flint
 
-To add dissolve motion, install:
+To add grain motion, install:
 ${cmd}
 
 Use Flint effects:
@@ -126,7 +126,7 @@ Use Flint effects:
 
   if (agentId === "v0") {
     return `Install Flint via "${cmd}".
-Dissolve any element on click with const { ref, flinting, flint } = useFlint(); and await flint({ preset: "dust" });`;
+Burst any element on click with const { ref, flinting, flint } = useFlint(); and await flint({ preset: "dust" });`;
   }
 
   return `# Windsurf / Codeium instructions for Flint

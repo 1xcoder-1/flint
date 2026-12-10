@@ -15,7 +15,7 @@ export function HeroCopy() {
         </DirectionSelect>
       </h1>
       <p className="sub">
-        42 canvas dissolve presets for React, with no dependencies.
+        42 canvas grain presets for React, with no dependencies.
       </p>
     </div>
   );

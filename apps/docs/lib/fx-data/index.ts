@@ -1,6 +1,6 @@
 /**
  * Facts and generators for the effect variant pages: the same control model,
- * demo copy and code-as-you-tune snippets as the upstream dissolve web docs
+ * demo copy and code-as-you-tune snippets as the upstream web docs
  * (MIT, © 2026 Rayan Selmi), retargeted at the @flintt/react-flint API.
  * The implementation lives split across this folder — one module per concern:
  * types, tables, controls, stage-hints, glyph, snippets, prompt.
