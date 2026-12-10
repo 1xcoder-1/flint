@@ -3,6 +3,9 @@ import { defineConfig } from "tsup";
 export default defineConfig({
   entry: ["src/index.ts"],
   format: ["esm", "cjs"],
+  // tsup cannot bundle declarations here: its rollup-plugin-dts pass needs the
+  // TypeScript compiler API, which typescript@7 does not ship. The declarations
+  // come from tsc instead, and scripts/fix-dts.mjs makes their specifiers valid.
   dts: false,
   external: ["react", "react-dom"],
   // Bundling the client modules into one file drops their per-file
