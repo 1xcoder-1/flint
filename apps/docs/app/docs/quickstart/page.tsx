@@ -58,7 +58,6 @@ export default function Quickstart() {
       <ul className="dc-note">
         <li><Link href="/docs/examples">Examples</Link> — every effect running on one page</li>
         <li><Link href="/docs/effects/dust">Dust</Link> — if you just want something to blow away</li>
-        <li><Link href="/docs/migration">Migration</Link> — if your code still says <code>useDissolve</code></li>
       </ul>
 
       <h2 className="section-title">The presets</h2>

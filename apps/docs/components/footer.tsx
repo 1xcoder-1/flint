@@ -11,7 +11,6 @@ export function Footer() {
         <nav className="footer-col" aria-label="Documentation">
           <Link href="/docs/quickstart">Quickstart</Link>
           <Link href="/docs/accessibility">Accessibility</Link>
-          <Link href="/docs/migration">Migration</Link>
           <Link href="/docs/examples">Examples</Link>
         </nav>
         <nav className="footer-col" aria-label="Effects">

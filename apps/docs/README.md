@@ -1,6 +1,6 @@
 # Flint documentation site
 
-The Flint docs are a Next.js application in the root pnpm workspace. They include the landing page, getting-started guides, accessibility and migration documentation, the effect catalogue, and interactive playgrounds.
+The Flint docs are a Next.js application in the root pnpm workspace. They include the landing page, getting-started and accessibility guides, the effect catalogue, and interactive playgrounds.
 
 ## Run locally
 
@@ -28,7 +28,6 @@ The docs build script builds `react-flint` before running `next build`. The root
 - `/` — Flint introduction and install options
 - `/docs/quickstart` — first effect setup
 - `/docs/accessibility` — reduced-motion and accessible interaction guidance
-- `/docs/migration` — migration notes for the current Flint API
 - `/docs/examples` — effect gallery
 - `/docs/effects/[name]` — effect details, options, examples and live playground
 

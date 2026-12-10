@@ -8,7 +8,6 @@ import { EFFECTS } from "@/lib/effect-examples";
 const ORDER = [
   { href: "/docs/quickstart", title: "Quickstart" },
   { href: "/docs/accessibility", title: "Accessibility" },
-  { href: "/docs/migration", title: "Migration" },
   { href: "/docs/examples", title: "Examples" },
   ...EFFECTS.map((e) => ({ href: `/docs/effects/${e.slug}`, title: e.name })),
 ];
