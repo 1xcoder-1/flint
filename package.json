@@ -3,12 +3,12 @@
   "private": true,
   "packageManager": "pnpm@12.18.0",
   "scripts": {
-    "build": "pnpm -r --filter react-flint build",
+    "build": "pnpm -r --filter @flintt/react-flint build",
     "docs:dev": "pnpm --filter docs dev",
     "docs:build": "pnpm build && pnpm --filter docs build",
     "docs:serve": "pnpm --filter docs serve",
-    "test": "pnpm -r --filter react-flint test",
-    "typecheck": "pnpm -r --filter react-flint typecheck"
+    "test": "pnpm -r --filter @flintt/react-flint test",
+    "typecheck": "pnpm -r --filter @flintt/react-flint typecheck"
   },
   "devDependencies": {
     "@testing-library/react": "^16.3.3",

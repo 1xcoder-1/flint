@@ -77,13 +77,13 @@ describe("ssr safety", () => {
     const docs = JSON.parse(readFileSync(join(root, "apps/docs/package.json"), "utf8"));
     const nextConfig = readFileSync(join(root, "apps/docs/next.config.ts"), "utf8");
 
-    expect(pkg.name).toBe("react-flint");
+    expect(pkg.name).toBe("@flintt/react-flint");
     expect(pkg.version).toMatch(/^\d+\.\d+\.\d+$/);
     expect(workspace.name).toBe("flint-monorepo");
-    expect(workspace.scripts.build).toContain("react-flint");
-    expect(docs.dependencies["react-flint"]).toBe("workspace:*");
+    expect(workspace.scripts.build).toContain("@flintt/react-flint");
+    expect(docs.dependencies["@flintt/react-flint"]).toBe("workspace:*");
     expect(docs.dependencies["react-" + "swash"]).toBeUndefined();
-    expect(nextConfig).toContain('"react-flint"');
+    expect(nextConfig).toContain('"@flintt/react-flint"');
     expect(nextConfig).not.toContain('"react-' + 'swash"');
   });
 

@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "pnpm --filter react-flint build && next build",
+    "build": "pnpm --filter @flintt/react-flint build && next build",
     "start": "next start",
     "serve": "next build && next start -p 3100",
     "typecheck": "tsc --noEmit"
@@ -14,7 +14,7 @@
     "next": "^16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-flint": "workspace:*",
+    "@flintt/react-flint": "workspace:*",
     "shiki": "^4.6.0"
   },
   "devDependencies": {

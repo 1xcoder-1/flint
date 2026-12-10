@@ -1,9 +1,9 @@
-# react-flint
+# @flintt/react-flint
 
 Flint provides 42 tactile grain effects for React on a shared Canvas2D engine. Dissolve an element into dust, pour it out as sand, blow it into embers, or assemble it with an entrance. The package has no runtime dependencies; React and React DOM are peer dependencies.
 
 ```bash
-npm install react-flint    # or: pnpm add react-flint, bun add react-flint, deno add npm:react-flint
+npm install @flintt/react-flint    # or: pnpm add @flintt/react-flint, bun add @flintt/react-flint, deno add npm:@flintt/react-flint
 ```
 
 Flint supports React and React DOM `>=18.0.0`. The ESM and CJS bundles include a `"use client"` boundary. Use the hooks in client components.
@@ -11,14 +11,14 @@ Flint supports React and React DOM `>=18.0.0`. The ESM and CJS bundles include a
 - Documentation and interactive playgrounds: [flint repository](https://github.com/1xcoder-1/flint/tree/main/apps/docs)
 - Source code: [github.com/1xcoder-1/flint](https://github.com/1xcoder-1/flint)
 - Issues and feature requests: [GitHub Issues](https://github.com/1xcoder-1/flint/issues)
-- Package: [npmjs.com/package/react-flint](https://www.npmjs.com/package/react-flint)
+- Package: [npmjs.com/package/@flintt/react-flint](https://www.npmjs.com/package/@flintt/react-flint)
 
 ## Quickstart
 
 ```tsx
 "use client";
 
-import { useFlint } from "react-flint";
+import { useFlint } from "@flintt/react-flint";
 
 type MailRowProps = {
   mail: { id: string; subject: string };

@@ -5,7 +5,7 @@
    data path changes — only the flight. */
 
 import { useState } from "react";
-import { useFlint } from "react-flint";
+import { useFlint } from "@flintt/react-flint";
 
 const ROWS = [
   { id: 1, from: "Lina", text: "Dinner at 8? I booked the terrace." },

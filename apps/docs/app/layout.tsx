@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     "useFlint hook",
     "dependency-free React animations",
   ],
-  applicationName: "react-flint",
+  applicationName: "@flintt/react-flint",
   authors: [{ name: "Flint", url: "https://github.com/1xcoder-1/flint" }],
   creator: "Flint",
   openGraph: {
@@ -81,7 +81,7 @@ export const viewport: Viewport = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
-  name: "react-flint",
+  name: "@flintt/react-flint",
   description: DESCRIPTION,
   codeRepository: "https://github.com/1xcoder-1/flint",
   programmingLanguage: "TypeScript",

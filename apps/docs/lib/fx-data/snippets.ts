@@ -24,7 +24,7 @@ function optionEntries(id: string, s: FxSettings): [string, string][] {
   return entries;
 }
 
-/** Hook snippet for the current settings, in the react-flint API. */
+/** Hook snippet for the current settings, in the @flintt/react-flint API. */
 export function fxSnippet(id: string, s: FxSettings): string {
   if (id === "charge") {
     return `import { useFlintHold } from '${PKG}';
