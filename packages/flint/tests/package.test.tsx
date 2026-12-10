@@ -116,4 +116,15 @@ describe("ssr safety", () => {
     expect(existsSync(join(pkg, "scripts/gates.mjs"))).toBe(false);
     expect(existsSync(join(pkg, "scripts/smoke.mjs"))).toBe(false);
   });
+
+  it("ships declarations a node16 consumer can resolve", () => {
+    const entry = join(fileURLToPath(new URL("../", import.meta.url)), "dist", "index.d.ts");
+    // Written by the build, so a bare `vitest run` on a clean checkout skips it.
+    if (!existsSync(entry)) return;
+    const code = readFileSync(entry, "utf8");
+    const relative = [...code.matchAll(/from\s*["'](\.[^"']+)["']/g)].map((m) => m[1]);
+
+    expect(relative.length).toBeGreaterThan(0);
+    for (const spec of relative) expect(spec, spec).toMatch(/\.js$/);
+  });
 });

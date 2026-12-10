@@ -1,6 +1,6 @@
 {
   "name": "@flintt/react-flint",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "42 tactile Canvas2D grain effects for React, with no runtime dependencies.",
   "license": "MIT",
   "homepage": "https://github.com/1xcoder-1/flint#readme",
@@ -28,6 +28,9 @@
     "prefers-reduced-motion"
   ],
   "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "sideEffects": false,
   "exports": {
     ".": {
@@ -41,7 +44,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsup && tsc -p tsconfig.build.json",
+    "build": "tsup && tsc -p tsconfig.build.json && node scripts/fix-dts.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
