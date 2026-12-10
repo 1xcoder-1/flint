@@ -4,15 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
 
 const MANAGERS = [
-  { id: "npm", label: "npm", cmd: "npm install react-flint" },
-  { id: "pnpm", label: "pnpm", cmd: "pnpm add react-flint" },
-  { id: "yarn", label: "yarn", cmd: "yarn add react-flint" },
-  { id: "bun", label: "bun", cmd: "bun add react-flint" },
+  { id: "npm", label: "npm", cmd: "npm install @flintt/react-flint" },
+  { id: "pnpm", label: "pnpm", cmd: "pnpm add @flintt/react-flint" },
+  { id: "yarn", label: "yarn", cmd: "yarn add @flintt/react-flint" },
+  { id: "bun", label: "bun", cmd: "bun add @flintt/react-flint" },
 ] as const;
 
 type ManagerId = (typeof MANAGERS)[number]["id"];
 
-const TREE = `node_modules/react-flint/
+const TREE = `node_modules/@flintt/react-flint/
   dist/
     index.js
     index.d.ts
@@ -187,7 +187,7 @@ export function InstallSection() {
               </button>
             </div>
             <pre className="install-tree">
-              <span className="hl-dir">node_modules/react-flint/</span>
+              <span className="hl-dir">node_modules/@flintt/react-flint/</span>
               {"\n"}
               {"  "}
               <span className="hl-dir">dist/</span>

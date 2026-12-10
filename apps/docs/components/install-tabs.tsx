@@ -20,11 +20,11 @@ import {
 import { copyText } from "./clipboard";
 
 export const MANAGERS = [
-  { id: "pnpm", label: "pnpm", cmd: "pnpm add react-flint", icon: IconPnpm },
-  { id: "npm", label: "npm", cmd: "npm i react-flint", icon: IconNpm },
-  { id: "bun", label: "bun", cmd: "bun add react-flint", icon: IconBun },
-  { id: "yarn", label: "yarn", cmd: "yarn add react-flint", icon: IconYarn },
-  { id: "deno", label: "deno", cmd: "deno add npm:react-flint", icon: IconDeno },
+  { id: "pnpm", label: "pnpm", cmd: "pnpm add @flintt/react-flint", icon: IconPnpm },
+  { id: "npm", label: "npm", cmd: "npm i @flintt/react-flint", icon: IconNpm },
+  { id: "bun", label: "bun", cmd: "bun add @flintt/react-flint", icon: IconBun },
+  { id: "yarn", label: "yarn", cmd: "yarn add @flintt/react-flint", icon: IconYarn },
+  { id: "deno", label: "deno", cmd: "deno add npm:@flintt/react-flint", icon: IconDeno },
 ] as const;
 
 export type ManagerId = (typeof MANAGERS)[number]["id"];
@@ -72,13 +72,13 @@ Install package:
 ${cmd}
 
 Package summary:
-- "react-flint" provides zero-runtime-dependency React grain effects (React 18+) on one Canvas2D engine.
+- "@flintt/react-flint" provides zero-runtime-dependency React grain effects (React 18+) on one Canvas2D engine.
 - Fully compatible with Next.js App Router (SSR-safe, zero hydration mismatch, no "use client" wrapper needed).
 - Reduced motion (prefers-reduced-motion) skips the effect and resolves instantly.
 - 42 presets: dust, sand, ember, pixel, vortex, shatter, stream, puff, shred, crush, ripple, gather, rain, print, sparkle, sink, snap, fling, charge, morph, zap, peel, melt, crumble, sweep, evaporate, unfold, bloom, iris, blinds, confetti, fizz, ash, glitch, frost, scatter, dew, weave, tide, tunnel, phosphor, popcorn.
 
 Import in client components:
-import { useFlint, FlintIn, useFlintHold, useFlintMorph, useFlintPeel } from "react-flint";
+import { useFlint, FlintIn, useFlintHold, useFlintMorph, useFlintPeel } from "@flintt/react-flint";
 
 Usage example:
 const { ref, flinting, flint } = useFlint();
@@ -93,7 +93,7 @@ Add dependency:
 ${cmd}
 
 Guidelines:
-1. Import useFlint (and FlintIn / useFlintHold / useFlintMorph / useFlintPeel) directly from "react-flint".
+1. Import useFlint (and FlintIn / useFlintHold / useFlintMorph / useFlintPeel) directly from "@flintt/react-flint".
 2. Zero external dependencies; one hand-written Canvas2D grain engine underneath.
 3. SSR-safe with Next.js 14/15/16 App Router.
 4. Every effect honours prefers-reduced-motion: the promise resolves at once, so keep state updates after the await.`;
@@ -106,16 +106,16 @@ Install:
 ${cmd}
 
 Rules:
-- Library: "react-flint" (React grain effects on a Canvas2D engine, one useFlint hook).
-- Presets: dust, sand, ember, pixel, vortex, shatter, stream, puff, shred, crush, gather, rain, print, sparkle, sink, snap, fling, charge, morph, zap, peel, melt, crumble, sweep, evaporate, unfold, bloom, iris, blinds, confetti, fizz.
-- No Framer Motion or GSAP needed for dissolve motion.
+- Library: "@flintt/react-flint" (React grain effects on a Canvas2D engine, one useFlint hook).
+- Presets: dust, sand, ember, pixel, vortex, shatter, stream, puff, shred, crush, ripple, gather, rain, print, sparkle, sink, snap, fling, charge, morph, zap, peel, melt, crumble, sweep, evaporate, unfold, bloom, iris, blinds, confetti, fizz, ash, glitch, frost, scatter, dew, weave, tide, tunnel, phosphor, popcorn.
+- No Framer Motion or GSAP needed for grain motion.
 - SSR-safe, zero layout shift (CLS = 0).`;
   }
 
   if (agentId === "chatgpt") {
     return `# OpenAI ChatGPT Custom Prompt for Flint
 
-To add dissolve motion, install:
+To add grain motion, install:
 ${cmd}
 
 Use Flint effects:
@@ -126,13 +126,13 @@ Use Flint effects:
 
   if (agentId === "v0") {
     return `Install Flint via "${cmd}".
-Dissolve any element on click with const { ref, flinting, flint } = useFlint(); and await flint({ preset: "dust" });`;
+Burst any element on click with const { ref, flinting, flint } = useFlint(); and await flint({ preset: "dust" });`;
   }
 
   return `# Windsurf / Codeium instructions for Flint
 
 Install: ${cmd}
-Run any of the 42 grain effects on any element with useFlint from "react-flint": dust, sand, ember, pixel, vortex, shatter, stream, puff, shred, crush, gather, rain, print, sparkle, sink, snap, fling, charge, morph, zap, peel, melt, crumble, sweep, evaporate, unfold, bloom, iris, blinds, confetti, fizz, ash, glitch, frost, scatter, dew, weave, tide, tunnel, phosphor, popcorn.`;
+Run any of the 42 grain effects on any element with useFlint from "@flintt/react-flint": dust, sand, ember, pixel, vortex, shatter, stream, puff, shred, crush, gather, rain, print, sparkle, sink, snap, fling, charge, morph, zap, peel, melt, crumble, sweep, evaporate, unfold, bloom, iris, blinds, confetti, fizz, ash, glitch, frost, scatter, dew, weave, tide, tunnel, phosphor, popcorn.`;
 }
 
 async function writeClipboard(text: string) {

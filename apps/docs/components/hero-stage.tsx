@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { IconCheck, IconCopy } from "./brand-icons";
 import { copyText } from "./clipboard";
 
-const CMD = "npm i react-flint";
+const CMD = "npm i @flintt/react-flint";
 
-const SNIPPET = `import { useFlint } from "react-flint";
+const SNIPPET = `import { useFlint } from "@flintt/react-flint";
 
 export default function Card() {
   const { ref, flinting, flint } = useFlint();
@@ -37,7 +37,7 @@ const CODE: React.ReactNode[] = [
     <span className="tok-t">useFlint</span>
     {" } "}
     <span className="tok-k">from</span>{" "}
-    <span className="tok-s">&quot;react-flint&quot;</span>;
+    <span className="tok-s">&quot;@flintt/react-flint&quot;</span>;
   </>,
   <>&nbsp;</>,
   <>

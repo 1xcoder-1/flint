@@ -27,7 +27,7 @@ export function Footer() {
             GitHub
           </a>
           <a
-            href="https://www.npmjs.com/package/react-flint"
+            href="https://www.npmjs.com/package/@flintt/react-flint"
             target="_blank"
             rel="noreferrer"
           >

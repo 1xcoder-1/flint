@@ -30,7 +30,7 @@ export default function Quickstart() {
       </p>
       <FxCode
         title="inbox.tsx"
-        code={`import { useFlint } from "react-flint";\n\nexport function MailRow({ mail, onRemove }) {\n  const { ref, flinting, flint } = useFlint();\n\n  return (\n    <div\n      ref={ref}\n      style={{ opacity: flinting ? 0 : 1 }}\n      onClick={async () => {\n        await flint({ preset: "dust", grain: 3, duration: 1500 });\n        onRemove(mail.id);\n      }}\n    >\n      {mail.subject}\n    </div>\n  );\n}`}
+        code={`import { useFlint } from "@flintt/react-flint";\n\nexport function MailRow({ mail, onRemove }) {\n  const { ref, flinting, flint } = useFlint();\n\n  return (\n    <div\n      ref={ref}\n      style={{ opacity: flinting ? 0 : 1 }}\n      onClick={async () => {\n        await flint({ preset: "dust", grain: 3, duration: 1500 });\n        onRemove(mail.id);\n      }}\n    >\n      {mail.subject}\n    </div>\n  );\n}`}
       />
       <p className="dc-note">
         The hook is already a client boundary, so this drops straight into a Next
@@ -40,7 +40,7 @@ export default function Quickstart() {
       <h2 className="section-title">3. Reach for a wrapper</h2>
       <p className="dc-text">For the common shapes, do not wire the gesture yourself:</p>
       <FxCode
-        code={`import { FlintIn, useFlintMorph, useFlintPeel } from "react-flint";\n\n// Mount with a grain entrance\n<FlintIn preset="gather">assembled</FlintIn>\n\n// Cross-fade two views by brightness\nconst { refA, refB, morph } = useFlintMorph();\n\n// Drag a sticker corner, it peels and flies\nconst { ref, gesture, style } = useFlintPeel({ onCommit: drop });`}
+        code={`import { FlintIn, useFlintMorph, useFlintPeel } from "@flintt/react-flint";\n\n// Mount with a grain entrance\n<FlintIn preset="gather">assembled</FlintIn>\n\n// Cross-fade two views by brightness\nconst { refA, refB, morph } = useFlintMorph();\n\n// Drag a sticker corner, it peels and flies\nconst { ref, gesture, style } = useFlintPeel({ onCommit: drop });`}
       />
       <p className="dc-note">
         <code>useFlintHold</code> is the same idea for press-and-hold: hold to

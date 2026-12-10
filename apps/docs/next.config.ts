@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const config: NextConfig = {
-  transpilePackages: ["react-flint"],
+  transpilePackages: ["@flintt/react-flint"],
 };
 
 export default config;

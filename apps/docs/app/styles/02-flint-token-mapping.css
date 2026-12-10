@@ -1,0 +1,21 @@
+/* ------------------------------------------------------- Flint token mapping
+   The grain components read --flint-* tokens (kit.ts → token()).
+   The upstream system palette has a light/dark pair. The docs site is always
+   dark, so every token resolves to a site token. Product API, not chrome. */
+:root {
+  --flint-background: var(--color-page);
+  --flint-surface: var(--color-surface);
+  --flint-surface-2: var(--color-line);
+  --flint-foreground: var(--color-fg);
+  --flint-muted: var(--color-muted);
+  --flint-primary: var(--color-accent);
+  --flint-primary-foreground: var(--color-accent-ink);
+  --flint-success: rgb(74 222 128);
+  --flint-danger: rgb(255 92 92);
+  --flint-danger-foreground: #ffffff;
+  --flint-accent: var(--color-accent);
+  --flint-border: color-mix(in srgb, var(--color-fg) 12%, transparent);
+  --flint-chart-1: rgb(168 189 118);
+  --flint-chart-2: rgb(201 201 205);
+  --flint-chart-3: rgb(108 108 116);
+}

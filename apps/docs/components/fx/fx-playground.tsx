@@ -3,7 +3,7 @@
 import { useCallback, useDeferredValue, useEffect, useRef, useState } from "react";
 import {
   FlintIn, useFlint, useFlintHold, useFlintMorph, type SwashPreset,
-} from "react-flint";
+} from "@flintt/react-flint";
 import {
   FLINGS, ORIGINS,
   caps, defaultsFor, durationDef, fxSnippet, hintFor, type FxSettings,

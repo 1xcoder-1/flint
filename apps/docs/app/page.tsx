@@ -63,9 +63,9 @@ export default function Home() {
           <span className="cta-sheet-n" aria-hidden="true">
             06
           </span>
-          <h2>Install and dissolve one element.</h2>
+          <h2>Install and burst one element.</h2>
           <p>
-            Add <code>react-flint</code>, pick a preset, leave the rest of your
+            Add <code>@flintt/react-flint</code>, pick a preset, leave the rest of your
             UI alone.
           </p>
           <div className="hero-actions">

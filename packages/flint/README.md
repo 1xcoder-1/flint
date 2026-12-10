@@ -1,9 +1,9 @@
-# react-flint
+# @flintt/react-flint
 
-Flint provides 42 tactile grain effects for React on a shared Canvas2D engine. Dissolve an element into dust, pour it out as sand, blow it into embers, or assemble it with an entrance. The package has no runtime dependencies; React and React DOM are peer dependencies.
+Flint provides 42 tactile grain effects for React on a shared Canvas2D engine. Break an element into dust, pour it out as sand, blow it into embers, or assemble it with an entrance. The package has no runtime dependencies; React and React DOM are peer dependencies.
 
 ```bash
-npm install react-flint    # or: pnpm add react-flint, bun add react-flint, deno add npm:react-flint
+npm install @flintt/react-flint    # or: pnpm add @flintt/react-flint, bun add @flintt/react-flint, deno add npm:@flintt/react-flint
 ```
 
 Flint supports React and React DOM `>=18.0.0`. The ESM and CJS bundles include a `"use client"` boundary. Use the hooks in client components.
@@ -11,14 +11,14 @@ Flint supports React and React DOM `>=18.0.0`. The ESM and CJS bundles include a
 - Documentation and interactive playgrounds: [flint repository](https://github.com/1xcoder-1/flint/tree/main/apps/docs)
 - Source code: [github.com/1xcoder-1/flint](https://github.com/1xcoder-1/flint)
 - Issues and feature requests: [GitHub Issues](https://github.com/1xcoder-1/flint/issues)
-- Package: [npmjs.com/package/react-flint](https://www.npmjs.com/package/react-flint)
+- Package: [npmjs.com/package/@flintt/react-flint](https://www.npmjs.com/package/@flintt/react-flint)
 
 ## Quickstart
 
 ```tsx
 "use client";
 
-import { useFlint } from "react-flint";
+import { useFlint } from "@flintt/react-flint";
 
 type MailRowProps = {
   mail: { id: string; subject: string };
@@ -114,31 +114,6 @@ const peel = useFlintPeel({ onCommit: onRemove });
 | `hold` | `boolean` | `false` | Holds progress for gesture-driven presets. `useFlint` does not expose the release handle; the gesture wrappers manage it. |
 | `fixed` | `boolean` | `false` | Keeps grains stationary when the page scrolls. |
 | `onDone` | `() => void` | none | Called when the burst is over and the overlay canvas is clear. |
-
-## Names from 0.1.0
-
-The effects were called dissolve effects until the library was named Flint. Every 0.1.0 export is still available and behaves identically, so upgrading needs no code change. New code should use the Flint names: the old ones carry `@deprecated`, which puts a strikethrough and a hint in the editor.
-
-| 0.1.0 name | Current name |
-| --- | --- |
-| `useDissolve` | `useFlint` |
-| `DissolveIn`, `DissolveInProps` | `FlintIn`, `FlintInProps` |
-| `useDissolveHold` | `useFlintHold` |
-| `useDissolveMorph` | `useFlintMorph` |
-| `useDissolvePeel` | `useFlintPeel` |
-| `DissolveOptions` | `FlintOptions` |
-| `UseDissolveResult` | `UseFlintResult` |
-| `dissolve(options?)` | `flint(options?)` |
-| `dissolving` | `flinting` |
-
-`dissolve` and `dissolving` are the two names that come off a hook result rather than an import:
-
-```diff
-- const { ref, dissolving, dissolve } = useDissolve();
-+ const { ref, flinting, flint } = useFlint();
-```
-
-The prose words dissolve, sand and ember are still what the effects do, so they stay in the docs as descriptions. Only the identifiers changed.
 
 ## Accessibility and rendering
 

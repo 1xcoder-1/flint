@@ -1,9 +1,9 @@
 /* Site-wide stylesheet — split into per-section files under ./styles/.
-   Import order below == original cascade order; rules were never reordered. */
+   Import order below == original cascade order; rules are never reordered. */
 @import "tailwindcss";
 @import "./styles/00-base.css";
 @import "./styles/01-tokens.css";
-@import "./styles/02-dissolve-token-mapping.css";
+@import "./styles/02-flint-token-mapping.css";
 @import "./styles/03-base.css";
 @import "./styles/04-layout.css";
 @import "./styles/05-header.css";

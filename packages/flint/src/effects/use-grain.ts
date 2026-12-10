@@ -92,7 +92,5 @@ export function useFlint<T extends HTMLElement = HTMLDivElement>(): UseFlintResu
     ref,
     flinting,
     flint,
-    dissolving: flinting,
-    dissolve: flint,
   };
 }

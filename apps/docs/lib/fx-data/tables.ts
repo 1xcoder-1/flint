@@ -53,4 +53,4 @@ export const MODES: Record<string, { title: string; opts: [string, string][]; de
 export const naturalOf = (id: string) => (ENTRANCES.includes(id) ? "in" : "out");
 
 /** Package name used in every generated snippet. */
-export const PKG = "react-flint";
+export const PKG = "@flintt/react-flint";

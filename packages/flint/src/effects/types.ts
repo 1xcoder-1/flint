@@ -59,13 +59,4 @@ export interface UseFlintResult<T extends HTMLElement = HTMLDivElement> {
   flint: (options?: FlintOptions) => Promise<void>;
   /** True while the grains are flying. */
   flinting: boolean;
-  /** @deprecated Use `flint`. */
-  dissolve: (options?: FlintOptions) => Promise<void>;
-  /** @deprecated Use `flinting`. */
-  dissolving: boolean;
 }
-
-/** @deprecated Renamed to `FlintOptions`. */
-export type DissolveOptions = FlintOptions;
-/** @deprecated Renamed to `UseFlintResult`. */
-export type UseDissolveResult<T extends HTMLElement = HTMLDivElement> = UseFlintResult<T>;

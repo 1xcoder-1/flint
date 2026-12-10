@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useFlint, useFlintMorph, type SwashOrigin, type SwashPreset } from "react-flint";
+import { useFlint, useFlintMorph, type SwashOrigin, type SwashPreset } from "@flintt/react-flint";
 import {
   STAGE_HINTS, defaultsFor, fxFullSnippet, fxPrompt, fxSnippet,
 } from "@/lib/fx-data";
@@ -132,7 +132,7 @@ function InstallPanel({ title, id }: { title: string; id: string }) {
   return (
     <>
       <p className="dc-text">Install the package and its peers. {title} needs nothing more than that.</p>
-      <FxCmd command="pnpm add react-flint" />
+      <FxCmd command="pnpm add @flintt/react-flint" />
       <div className="dc-table-wrap">
         <table className="dc-table">
           <thead><tr><th>Peer</th><th>Tested</th><th>Used for</th></tr></thead>

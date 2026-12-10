@@ -77,26 +77,37 @@ describe("ssr safety", () => {
     const docs = JSON.parse(readFileSync(join(root, "apps/docs/package.json"), "utf8"));
     const nextConfig = readFileSync(join(root, "apps/docs/next.config.ts"), "utf8");
 
-    expect(pkg.name).toBe("react-flint");
-    expect(pkg.version).toBe("0.1.0");
+    expect(pkg.name).toBe("@flintt/react-flint");
+    expect(pkg.version).toMatch(/^\d+\.\d+\.\d+$/);
     expect(workspace.name).toBe("flint-monorepo");
-    expect(workspace.scripts.build).toContain("react-flint");
-    expect(docs.dependencies["react-flint"]).toBe("workspace:*");
+    expect(workspace.scripts.build).toContain("@flintt/react-flint");
+    expect(docs.dependencies["@flintt/react-flint"]).toBe("workspace:*");
     expect(docs.dependencies["react-" + "swash"]).toBeUndefined();
-    expect(nextConfig).toContain('"react-flint"');
+    expect(nextConfig).toContain('"@flintt/react-flint"');
     expect(nextConfig).not.toContain('"react-' + 'swash"');
   });
 
-  it("keeps the compatibility export names", () => {
+  it("keeps the dissolve names out of the public surface", () => {
     const entry = readFileSync(new URL("../src/index.ts", import.meta.url), "utf8");
-    const exports = [
+    const types = readFileSync(new URL("../src/effects/types.ts", import.meta.url), "utf8");
+    const grain = readFileSync(new URL("../src/effects/use-grain.ts", import.meta.url), "utf8");
+    const exported = [
       "useFlint", "FlintIn", "useFlintHold", "useFlintMorph", "useFlintPeel",
+      "FlintInProps", "FlintOptions", "UseFlintResult", "SwashBox",
+      "SwashOrigin", "SwashPoint", "SwashPreset",
+    ];
+    const retired = [
       "useDissolve", "DissolveIn", "useDissolveHold", "useDissolveMorph",
-      "useDissolvePeel", "DissolveInProps", "DissolveOptions", "SwashBox",
-      "SwashOrigin", "SwashPoint", "SwashPreset", "UseDissolveResult",
+      "useDissolvePeel", "DissolveInProps", "DissolveOptions", "UseDissolveResult",
+      "dissolve", "dissolving",
     ];
 
-    for (const name of exports) expect(entry).toContain(name);
+    for (const name of exported) expect(entry).toContain(name);
+    for (const name of retired) {
+      expect(entry).not.toContain(name);
+      expect(types).not.toContain(name);
+      expect(grain).not.toContain(name);
+    }
     expect(entry).not.toContain("react-" + "swash");
   });
 
