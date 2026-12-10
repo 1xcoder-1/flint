@@ -58,7 +58,9 @@ await morph({ grain: ${s.grain}, duration: ${s.duration}, reverse: true });  // 
   const entries = optionEntries(id, s);
   const touch = caps(id, s).origin && s.origin === "touch";
 
-  if (s.driver === "component" && ENTRANCES.includes(id)) {
+  // A touch origin only exists inside an event, and FlintIn has no event to read it from, so the
+  // component driver cannot show this combination. Same rule as the full snippet.
+  if (s.driver === "component" && ENTRANCES.includes(id) && !(caps(id, s).origin && s.origin === "touch")) {
     // Entrances on the component driver: the code pane shows the same mount-time play the demo runs.
     const attr = ([k, v]: [string, string]) =>
       (v.startsWith("'") ? `${k}="${v.slice(1, -1)}"` : `${k}={${v}}`);
@@ -79,15 +81,17 @@ ${lines.join("\n")}
     : `const play = () => flint({
 ${lines.join("\n")}
 });`;
+  // Declared above the markup that hands it to onClick: a const below the element sits in the
+  // temporal dead zone the moment someone pastes the block into a component body.
   return `import { useFlint } from '${PKG}';
 
 const { ref, flinting, flint } = useFlint();
 
+${call}
+
 <div ref={ref} style={{ opacity: flinting ? 0 : 1 }} onClick={play}>
   <Card />
-</div>
-
-${call}`;
+</div>`;
 }
 
 /** The same settings as one copy-paste component. */

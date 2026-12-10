@@ -19,7 +19,9 @@ const TREE = `node_modules/@flintt/react-flint/
   package.json
 app/globals.css  + theme`;
 
-const CUSTOMIZE_SNIPPET = `const { ref, flint } = useFlint();
+const CUSTOMIZE_SNIPPET = `import { useFlint } from "@flintt/react-flint";
+
+const { ref, flint } = useFlint();
 
 await flint({
   preset: "ember",
@@ -241,6 +243,14 @@ export function InstallSection() {
               </button>
             </div>
             <pre className="install-tree">
+              <span className="hl-kw">import</span>{" "}
+              <span className="hl-punct">{"{"}</span>{" "}
+              <span className="hl-fn">useFlint</span>{" "}
+              <span className="hl-punct">{"}"}</span>{" "}
+              <span className="hl-kw">from</span>{" "}
+              <span className="hl-str">&quot;@flintt/react-flint&quot;</span>
+              <span className="hl-punct">;</span>
+              {"\n\n"}
               <span className="hl-kw">const</span>{" "}
               <span className="hl-punct">{"{"}</span>{" "}
               <span className="hl-var">ref</span>
