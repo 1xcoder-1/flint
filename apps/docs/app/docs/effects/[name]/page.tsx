@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { EffectVariant } from "@/components/fx/effect-variant";
-import { EFFECTS, effectBySlug, nextEffect, prevEffect } from "@/lib/effect-examples";
+import { EFFECTS, effectBySlug } from "@/lib/effect-examples";
 
 type Props = { params: Promise<{ name: string }> };
 
@@ -16,14 +16,6 @@ export async function generateMetadata({ params }: Props) {
 export default async function EffectPage({ params }: Props) {
   const effect = effectBySlug((await params).name);
   if (!effect) notFound();
-  const prev = prevEffect(effect.slug);
-  const next = nextEffect(effect.slug);
 
-  return (
-    <EffectVariant
-      effect={effect}
-      prev={prev ? { slug: prev.slug, name: prev.name } : null}
-      next={next ? { slug: next.slug, name: next.name } : null}
-    />
-  );
+  return <EffectVariant effect={effect} />;
 }

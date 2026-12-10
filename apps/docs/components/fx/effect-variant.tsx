@@ -1,17 +1,15 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { useDissolve, type SwashPreset } from "react-flint";
+import { useFlint, useFlintMorph, type SwashOrigin, type SwashPreset } from "react-flint";
 import {
-  FX_COPY, STAGE_HINTS, defaultsFor, fxFullSnippet, fxPrompt, fxSnippet,
+  STAGE_HINTS, defaultsFor, fxFullSnippet, fxPrompt, fxSnippet,
 } from "@/lib/fx-data";
 import type { EffectExample } from "@/lib/effect-examples";
 import { copyText } from "@/components/clipboard";
 import {
-  ArrowIcon, CopyIcon, DoIcon, DontIcon, FxCode, FxCmd, HeadGlyph, NCard,
+  CopyIcon, CreditCard, DoIcon, DontIcon, FxCode, FxCmd, HeadGlyph,
 } from "./fx-kit";
-import { FxTiles } from "./fx-tiles";
 import { FxPlayground } from "./fx-playground";
 
 /* ---------- the two buttons the upstream toolbar opens ---------- */
@@ -39,59 +37,88 @@ function CopyPromptBtn({ effect }: { effect: EffectExample }) {
   );
 }
 
-/* ---------- the mini stage under the toolbar ---------- */
+/* ---------- the mini stage under the toolbar ----------
+   One example across every effect: a credit card. No tiles, no replay control — tap the
+   card and the burst runs; the card is back the moment the grains land. */
 
 function VariantStage({ id }: { id: string }) {
-  const gen = useDissolve<HTMLDivElement>();
+  const gen = useFlint<HTMLDivElement>();
+  const pair = useFlintMorph();
   const s = defaultsFor(id);
-  const [seen, setSeen] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const [onB, setOnB] = useState(false);
 
   const play = (e?: React.MouseEvent<HTMLDivElement>) => {
-    if (gen.dissolving) return;
-    setSeen(false);
-    // Effects whose origin is the impact point break where the pointer landed.
+    if (gen.flinting || busy) return;
+    // Effects whose origin is the impact point break where the pointer landed; the rest take
+    // whatever edge the defaults picked (confetti fires from the bottom).
     const r = e?.currentTarget.getBoundingClientRect();
-    const origin = s.origin === "touch" && r ? { x: e!.clientX - r.left, y: e!.clientY - r.top } : undefined;
-    void gen.dissolve({ preset: id as SwashPreset, grain: s.grain, duration: s.duration, origin });
+    const origin: SwashOrigin | undefined = s.origin === "touch" && r && e
+      ? { x: e.clientX - r.left, y: e.clientY - r.top }
+      : s.origin !== "auto" && s.origin !== "touch" ? (s.origin as SwashOrigin) : undefined;
+    void gen.flint({ preset: id as SwashPreset, grain: s.grain, duration: s.duration, origin });
   };
+
+  // Morph is a custom variant: it needs two views, so the stage swaps a pair instead of bursting.
+  const morph = () => {
+    if (busy) return;
+    setBusy(true);
+    void pair.morph({ grain: 4, duration: 1100, reverse: onB }).then(() => {
+      setOnB((v) => !v);
+      setBusy(false);
+    });
+  };
+
+  const running = busy || gen.flinting;
 
   return (
     <section className="stage" id="main-stage">
       <div className="stage-slot">
-        <div
-          ref={gen.ref}
-          role="button"
-          tabIndex={0}
-          aria-label={`Play ${id}`}
-          onClick={(e) => play(e)}
-          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(); } }}
-          style={{ opacity: gen.dissolving || !seen ? 0 : 1 }}
-        >
-          <NCard card={FX_COPY[id]} sm className="demo-card" style={{ pointerEvents: "none" }} />
-        </div>
+        {id === "morph"
+          ? (
+              <div
+                className="demo-pair"
+                role="button"
+                tabIndex={0}
+                aria-label={`Play ${id}`}
+                onClick={morph}
+                /* The grains carry the view, so the real pair goes away for the flight. capture()
+                   reads each ref through its own subtree, so this fade does not blank a snapshot. */
+                style={{ opacity: busy ? 0 : 1 }}
+                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); morph(); } }}
+              >
+                <div ref={pair.refA} style={{ gridArea: "1 / 1", ...pair.styleA, opacity: onB ? 0 : 1 }}>
+                  <CreditCard variant="a" style={{ pointerEvents: "none" }} />
+                </div>
+                <div ref={pair.refB} style={{ gridArea: "1 / 1", ...pair.styleB, opacity: onB ? 1 : 0 }}>
+                  <CreditCard variant="b" style={{ pointerEvents: "none" }} />
+                </div>
+              </div>
+            )
+          : (
+              <div
+                ref={gen.ref}
+                role="button"
+                tabIndex={0}
+                aria-label={`Play ${id}`}
+                onClick={(e) => play(e)}
+                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(); } }}
+                style={{ opacity: gen.flinting ? 0 : 1 }}
+              >
+                <CreditCard style={{ pointerEvents: "none" }} />
+              </div>
+            )}
       </div>
-      <p className="stage-hint">{!seen && !gen.dissolving ? "Gone — press Replay" : STAGE_HINTS[id]}</p>
-      <button type="button" className="btn btn-sm stage-replay" onClick={() => setSeen(true)}>Replay</button>
+      <p className="stage-hint" aria-live="polite">
+        {running ? "Playing…" : STAGE_HINTS[id]}
+      </p>
     </section>
   );
 }
 
-/* ---------- nav arrow circle (upstream pageHead) ---------- */
 
-function NavArrow({ href, title, dir, label }: { href?: string; title?: string; dir: "l" | "r"; label: string }) {
-  const cls = "round";
-  if (!href) {
-    return (
-      <span className={cls} aria-disabled="true" aria-label={label} role="link">
-        <ArrowIcon dir={dir} />
-      </span>
-    );
-  }
-  return (
-    <Link className={cls} href={href} title={title} aria-label={label}>
-      <ArrowIcon dir={dir} />
-    </Link>
-  );
+export function FxPreview({ id }: { id: string }) {
+  return <VariantStage id={id} />;
 }
 
 /* ---------- install panel (upstream installPanel, web edition) ---------- */
@@ -117,11 +144,11 @@ function InstallPanel({ title, id }: { title: string; id: string }) {
         </table>
       </div>
       <p className="dc-note">
-        No provider and no Babel plugin: <code>useDissolve</code> draws its grains in a fixed overlay
+        No provider and no Babel plugin: <code>useFlint</code> draws its grains in a fixed overlay
         it appends once, and the overlay ignores pointer events.
       </p>
       <h2 className="section-title">First burst</h2>
-      <p className="dc-text">Grab a ref on anything, call dissolve, keep the promise as your source of truth.</p>
+      <p className="dc-text">Grab a ref on anything, call flint, keep the promise as your source of truth.</p>
       <FxCode code={fxSnippet(id, defaultsFor(id))} title="App.tsx" />
     </>
   );
@@ -129,55 +156,57 @@ function InstallPanel({ title, id }: { title: string; id: string }) {
 
 /* ---------- the whole variant page (upstream variantPage) ---------- */
 
-export function EffectVariant({
-  effect, prev, next,
-}: {
-  effect: EffectExample;
-  prev: { slug: string; name: string } | null;
-  next: { slug: string; name: string } | null;
-}) {
+export function EffectVariant({ effect }: { effect: EffectExample }) {
   const [tab, setTab] = useState<"preview" | "install">("preview");
-  const [plat, setPlat] = useState<"hook" | "full">("hook");
   const id = effect.slug;
-  const nav = (slug?: string) => (slug ? `/docs/effects/${slug}` : undefined);
 
   return (
     <div className="fx-view">
       <header className="head">
-        <div className="head-top">
-          <div className="head-icon"><HeadGlyph id={id} size={26} /></div>
-          <div className="head-nav">
-            <NavArrow href={nav(prev?.slug)} title={prev?.name} dir="l" label="Previous variant" />
-            <NavArrow href={nav(next?.slug)} title={next?.name} dir="r" label="Next variant" />
-          </div>
-        </div>
-        <h1>{effect.name}</h1>
+        <h1>
+          <span className="head-icon"><HeadGlyph id={id} size={20} /></span>
+          {effect.name}
+        </h1>
         <p className="sub">{effect.tagline}</p>
       </header>
 
       <div className="toolbar">
-        <div className="seg" role="tablist">
-          <button type="button" className={`seg-btn${tab === "preview" ? " on" : ""}`} aria-selected={tab === "preview"} role="tab" onClick={() => setTab("preview")}>Preview</button>
-          <button type="button" className={`seg-btn${tab === "install" ? " on" : ""}`} aria-selected={tab === "install"} role="tab" onClick={() => setTab("install")}>Install</button>
+        <div className="seg" role="tablist" aria-label="Page view">
+          {(["preview", "install"] as const).map((name) => (
+            <button
+              key={name}
+              type="button"
+              role="tab"
+              id={`tab-${name}`}
+              aria-controls={`panel-${name}`}
+              aria-selected={tab === name}
+              /* Roving tabindex: one stop for the tablist, arrows move within it. */
+              tabIndex={tab === name ? 0 : -1}
+              className={`seg-btn${tab === name ? " on" : ""}`}
+              onClick={() => setTab(name)}
+              onKeyDown={(e) => {
+                if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+                e.preventDefault();
+                const next = name === "preview" ? "install" : "preview";
+                setTab(next);
+                requestAnimationFrame(() => document.getElementById(`tab-${next}`)?.focus());
+              }}
+            >
+              {name === "preview" ? "Preview" : "Install"}
+            </button>
+          ))}
         </div>
         <div className="toolbar-right">
-          <div className="platforms" role="radiogroup" aria-label="API surface">
-            <button type="button" className={`plat${plat === "hook" ? " on" : ""}`} role="radio" aria-checked={plat === "hook"} onClick={() => setPlat("hook")}>Hook</button>
-            <button type="button" className={`plat${plat === "full" ? " on" : ""}`} role="radio" aria-checked={plat === "full"} onClick={() => setPlat("full")}>
-              Component<span className="plat-tag">Full</span>
-            </button>
-          </div>
           <CopyPromptBtn effect={effect} />
         </div>
       </div>
 
       {tab === "preview"
         ? (
-            <>
-              <VariantStage id={id} />
-              <FxTiles id={id} />
+            <div role="tabpanel" id="panel-preview" aria-labelledby="tab-preview">
+              <FxPreview id={id} />
               <h2 className="section-title" id="playground">Playground</h2>
-              <FxPlayground id={id} title={effect.name} plat={plat} />
+              <FxPlayground id={id} title={effect.name} />
               <h2 className="section-title">Options</h2>
               <div className="dc-table-wrap">
                 <table className="dc-table opt-table">
@@ -203,9 +232,13 @@ export function EffectVariant({
                   </li>
                 ))}
               </ul>
-            </>
+            </div>
           )
-        : <InstallPanel title={effect.name} id={id} />}
+        : (
+            <div role="tabpanel" id="panel-install" aria-labelledby="tab-install">
+              <InstallPanel title={effect.name} id={id} />
+            </div>
+          )}
     </div>
   );
 }

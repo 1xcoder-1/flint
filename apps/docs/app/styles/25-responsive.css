@@ -1,0 +1,137 @@
+/* ---------------------------------------------------------------- responsive */
+@media (max-width: 900px) {
+  .bento {
+    grid-template-columns: 1fr;
+  }
+  .bento-card,
+  .bento-card.span-2,
+  .bento-card.span-3 {
+    grid-column: auto;
+    min-height: 0;
+  }
+  .bento-title,
+  .bento-card.span-2 .bento-title {
+    max-width: 100%;
+  }
+  .bento-desc,
+  .bento-card.span-2 .bento-desc {
+    max-width: 100%;
+  }
+
+  .docs-pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-card.is-next {
+    text-align: left;
+  }
+  .pager-card.is-next .pager-title {
+    justify-content: flex-start;
+  }
+  .docs-layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-top: 0;
+  }
+  .sidebar,
+  .doc {
+    grid-column: auto;
+  }
+  .sidebar {
+    justify-self: stretch;
+    width: auto;
+  }
+  /* On a narrow screen the groups collapse into one sticky strip of pills
+     that scrolls sideways, instead of a wrapped column that pushes the
+     whole document below a wall of links. */
+  .sidebar {
+    position: sticky;
+    top: 67px;
+    z-index: 40;
+    max-height: none;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    padding: 10px 16px;
+    background: color-mix(in srgb, var(--color-sheet) 94%, transparent);
+    backdrop-filter: blur(10px);
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .sidebar::-webkit-scrollbar {
+    display: none;
+  }
+  .sidebar-group {
+    display: contents;
+  }
+  .sidebar-group h4,
+  .sb-idx,
+  .sb-count {
+    display: none;
+  }
+  .sb-link {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    font-size: var(--text-xs);
+    color: #cdcdcd;
+  }
+  .sb-link.on {
+    background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+    color: var(--color-fg);
+    box-shadow: inset 0 0 0 1px
+      color-mix(in srgb, var(--color-accent) 24%, transparent);
+  }
+  .sb-link.on::before {
+    display: none;
+  }
+  .doc {
+    padding: 24px 16px 48px;
+    background: transparent;
+    min-height: 0;
+    border-right: 0;
+  }
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 24px;
+    padding: 56px 16px 0;
+  }
+  .footer-logo {
+    grid-column: 1 / -1;
+    width: 48px;
+    height: 48px;
+  }
+  .footer-logo svg {
+    width: 48px;
+    height: 48px;
+  }
+}
+@media (max-width: 600px) {
+  /* Below the phone breakpoint the nav row becomes one sheet behind a toggle:
+     every destination stays reachable, including the ones the row used to
+     drop. */
+  .nav {
+    display: none;
+  }
+  .nav-toggle {
+    display: grid;
+  }
+  /* .nav a sets display, so the bare .hide-sm would lose on specificity and
+     the bar would overflow the sheet. */
+  .hide-sm,
+  .nav a.hide-sm {
+    display: none;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 48px 16px 0;
+  }
+  .footer-mark {
+    font-size: clamp(80px, 24vw, 160px);
+  }
+}

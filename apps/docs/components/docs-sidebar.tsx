@@ -3,10 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { EFFECTS } from "@/lib/effect-examples";
+import { EFFECT_GROUPS, EFFECTS } from "@/lib/effect-examples";
 
 type Group = { title: string; links: { href: string; label: string }[]; count?: number };
 
+/* The one truth for the rail is lib/effect-examples: the Effects groups below are
+   derived from the registry, in its order, so a new effect can never exist here
+   and be missing there. Getting-started and Explore stay hand-written. */
 const GROUPS: Group[] = [
   {
     title: "Getting started",
@@ -19,59 +22,13 @@ const GROUPS: Group[] = [
     title: "Explore",
     links: [{ href: "/docs/examples", label: "Examples" }],
   },
-  {
-    title: "Effects",
-    count: EFFECTS.length,
-    links: [{ href: "/docs/effects", label: "All effects" }],
-  },
-  {
-    title: "Exits",
-    links: [
-      { href: "/docs/effects/dust", label: "Dust" },
-      { href: "/docs/effects/sand", label: "Sand" },
-      { href: "/docs/effects/ember", label: "Ember" },
-      { href: "/docs/effects/pixel", label: "Pixel" },
-      { href: "/docs/effects/vortex", label: "Vortex" },
-      { href: "/docs/effects/shatter", label: "Shatter" },
-      { href: "/docs/effects/stream", label: "Stream" },
-      { href: "/docs/effects/puff", label: "Puff" },
-      { href: "/docs/effects/shred", label: "Shred" },
-      { href: "/docs/effects/crush", label: "Crush" },
-      { href: "/docs/effects/ripple", label: "Ripple" },
-    ],
-  },
-  {
-    title: "Entrances",
-    links: [
-      { href: "/docs/effects/gather", label: "Gather" },
-      { href: "/docs/effects/rain", label: "Rain" },
-      { href: "/docs/effects/print", label: "Print" },
-      { href: "/docs/effects/sparkle", label: "Sparkle" },
-      { href: "/docs/effects/sink", label: "Sink" },
-    ],
-  },
-  {
-    title: "Gestures",
-    links: [
-      { href: "/docs/effects/snap", label: "Snap" },
-      { href: "/docs/effects/fling", label: "Fling" },
-      { href: "/docs/effects/charge", label: "Charge" },
-    ],
-  },
-  {
-    title: "Special",
-    links: [
-      { href: "/docs/effects/morph", label: "Morph" },
-      { href: "/docs/effects/zap", label: "Zap" },
-    ],
-  },
-  {
-    title: "Casual",
-    links: [
-      { href: "/docs/effects/peel", label: "Peel" },
-      { href: "/docs/effects/melt", label: "Melt" },
-    ],
-  },
+  ...EFFECT_GROUPS.map((title) => ({
+    title,
+    links: EFFECTS.filter((e) => e.group === title).map((e) => ({
+      href: `/docs/effects/${e.slug}`,
+      label: e.name,
+    })),
+  })),
 ];
 
 /** The docs rail: hairline groups, index numbers, one accent rail on the open page. */

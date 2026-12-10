@@ -1,43 +1,77 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { IconCheck, IconCopy } from "./brand-icons";
+import { copyText } from "./clipboard";
 
 const CMD = "npm i react-flint";
 
+const SNIPPET = `import { useFlint } from "react-flint";
+
+export default function Card() {
+  const { ref, flinting, flint } = useFlint();
+  return (
+    <div ref={ref} onClick={() => flint({
+      preset: "ember",
+      grain: 3,
+      duration: 1500,
+    })}>
+      {/* card content */}
+    </div>
+  );
+}`;
+
 const TL = {
-  cmdStart: 200,
-  cmdEnd: 1000,
-  install: 1200,
-  codeStart: 1700,
-  codeStep: 240,
-  preview: 4200,
-  stats: 4700,
-  cycle: 10500,
+  cmdStart: 120,
+  cmdEnd: 700,
+  install: 850,
+  codeStart: 1150,
+  codeStep: 120,
+  preview: 2400,
+  cycle: 9000,
 };
 
 const CODE: React.ReactNode[] = [
   <>
     <span className="tok-k">import</span> {"{ "}
-    <span className="tok-t">useDissolve</span>
+    <span className="tok-t">useFlint</span>
     {" } "}
-    <span className="tok-k">from</span> <span className="tok-s">"react-flint"</span>;
+    <span className="tok-k">from</span>{" "}
+    <span className="tok-s">&quot;react-flint&quot;</span>;
   </>,
   <>&nbsp;</>,
   <>
     <span className="tok-k">export default function</span>{" "}
     <span className="tok-t">Card</span>() {"{"}
   </>,
-  <>{"  const { ref, dissolving, dissolve } = useDissolve();"}</>,
-  <>{"  return ("}</>,
   <>
-    {'    <div '}
+    {"  "}
+    <span className="tok-k">const</span>{" "}
+    {"{ ref, flinting, flint } = "}
+    <span className="tok-t">useFlint</span>();
+  </>,
+  <>
+    {"  "}
+    <span className="tok-k">return</span> (
+  </>,
+  <>
+    {"    <div "}
     <span className="tok-a">ref</span>
-    {"="}
-    {"{ref}"} <span className="tok-a">onClick</span>
-    {"="}
-    {"{() => dissolve({"}</>,
-  <>{"      preset: \"ember\", grain: 3, duration: 1500,"}</>,
-  <>{"    })}"}{">"}</>,
+    {"={ref} "}
+    <span className="tok-a">onClick</span>
+    {"={() => "}
+    <span className="tok-t">flint</span>({`{`}
+  </>,
+  <>
+    {"      "}
+    <span className="tok-a">preset</span>:{" "}
+    <span className="tok-s">&quot;ember&quot;</span>,{" "}
+    <span className="tok-a">grain</span>: 3,{" "}
+    <span className="tok-a">duration</span>: 1500,
+  </>,
+  <>{"    })}>"}</>,
+  <>{"      {/* card content */}"}</>,
+  <>{"    </div>"}</>,
   <>{"  );"}</>,
   <>{"}"}</>,
 ];
@@ -56,10 +90,6 @@ function useElapsed() {
       return;
     }
     let start = 0;
-    // The timeline is re-rendered from state, so the clock is quantised to
-    // 50ms steps: every visual cue in it is a fade or a character that lands
-    // no more than a step late, and the hero stops re-rendering on all but
-    // every third frame instead of on every frame the monitor sends.
     const STEP = 50;
     let last = -1;
     const tick = (t: number) => {
@@ -84,59 +114,65 @@ function vis(el: number, at: number): React.CSSProperties {
 
 export function HeroStage() {
   const el = useElapsed();
+  const [copied, setCopied] = useState(false);
   const typed = CMD.slice(
     0,
     Math.round(CMD.length * clamp01((el - TL.cmdStart) / (TL.cmdEnd - TL.cmdStart)))
   );
 
+  const copy = async () => {
+    setCopied(true);
+    await copyText(SNIPPET);
+    setTimeout(() => setCopied(false), 1600);
+  };
+
   return (
-    <div className="stage">
-      <div className="stage-bar">
-        <span className="stage-dot" />
-        <span className="stage-dot" />
-        <span className="stage-dot" />
-        <span className="stage-title">Terminal - 508&#215;590</span>
-      </div>
-      <div className="stage-tabbar">
-        <span className="stage-tab">app/page.tsx</span>
-        <span className="stage-tab-add">+</span>
-      </div>
-      <div className="stage-body">
-        <div className="t-cmd">
-          <span className="t-prompt">$ </span>
-          {typed}
-          {el < TL.install && <span className="cursor-block" />}
+    <div className="stage-shell">
+      <div className="stage">
+        <div className="stage-bar">
+          <div className="stage-dots" aria-hidden="true">
+            <span className="stage-dot" />
+            <span className="stage-dot" />
+            <span className="stage-dot" />
+          </div>
+          <span className="stage-title">app/page.tsx</span>
+          <button
+            type="button"
+            className="stage-copy"
+            onClick={copy}
+            aria-label={copied ? "Example copied" : "Copy example code"}
+          >
+            {copied ? <IconCheck size={13} /> : <IconCopy size={13} />}
+            <span>{copied ? "copied" : "copy"}</span>
+          </button>
         </div>
+        <div className="stage-body">
+          <div className="t-cmd">
+            <span className="t-prompt">$ </span>
+            {typed}
+            {el < TL.install && <span className="cursor-block" />}
+          </div>
 
-        <div className="t-install" style={vis(el, TL.install)}>
-          added 1 package in 1.2s
-        </div>
+          <div className="t-install" style={vis(el, TL.install)}>
+            added 1 package in 1.2s
+          </div>
 
-        <div className="t-code">
-          {CODE.map((line, i) => (
-            <div
-              className="cl"
-              key={i}
-              style={vis(el, TL.codeStart + i * TL.codeStep)}
-            >
-              {line}
-            </div>
-          ))}
-        </div>
+          <div className="t-code">
+            {CODE.map((line, i) => (
+              <div
+                className="cl"
+                key={i}
+                style={vis(el, TL.codeStart + i * TL.codeStep)}
+              >
+                {line}
+              </div>
+            ))}
+          </div>
 
-        <div className="t-preview" style={vis(el, TL.preview)}>
-          <span className="cursor-block" />
-          ember settled
-        </div>
-
-        <div className="t-stat" style={vis(el, TL.stats)}>
-          <span className="check">&#10003;</span> 0 dependencies
-        </div>
-        <div className="t-stat" style={vis(el, TL.stats + 200)}>
-          <span className="check">&#10003;</span> 22 effects, one hook
-        </div>
-        <div className="t-stat" style={vis(el, TL.stats + 400)}>
-          <span className="check">&#10003;</span> SSR &middot; reduced-motion &middot; TypeScript
+          <div className="t-preview" style={vis(el, TL.preview)}>
+            <span className="t-ok">&#10003;</span>
+            ember settled
+          </div>
         </div>
       </div>
     </div>

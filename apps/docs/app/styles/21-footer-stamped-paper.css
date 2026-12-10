@@ -1,0 +1,82 @@
+/* ------------------------------------------- footer, stamped-paper edition */
+/* The sheet language continued to the end of the page: torn top edge, paper
+   fill, dashed rule — and the big wordmark stays at the bottom, now
+   handwritten in ink. */
+.footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 40px;
+  --torn-clip-top: polygon(
+    0 22px, 6% 6px, 14% 20px, 24% 4px, 35% 18px, 47% 5px, 58% 19px, 69% 3px,
+    80% 17px, 91% 5px, 100% 20px, 100% 100%, 0 100%
+  );
+  background: radial-gradient(
+      120% 40% at 20% 0%,
+      color-mix(in srgb, var(--color-fg) 6%, transparent),
+      transparent 60%
+    ),
+    color-mix(in srgb, var(--color-raised) 55%, var(--color-surface));
+  clip-path: var(--torn-clip-top);
+  filter: drop-shadow(0 -12px 24px rgba(0, 0, 0, 0.75));
+  overflow: hidden;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 60px repeat(3, minmax(0, 1fr));
+  gap: 32px 85px;
+  padding: 72px 24px 36px;
+  max-width: 1120px;
+  margin: 0 auto;
+  border-bottom: 1px dashed var(--color-rule);
+}
+.footer-logo {
+  display: inline-grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  color: var(--color-accent);
+}
+.footer-logo svg {
+  width: 60px;
+  height: 60px;
+}
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.footer-col a {
+  font-size: var(--text-base);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--color-muted);
+  transition: color 0.15s var(--ease-out);
+}
+.footer-col a:hover {
+  color: var(--color-fg);
+}
+.footer-mark {
+  display: block;
+  margin: clamp(24px, 4vw, 48px) auto -0.14em;
+  /* Handwritten in ink, slightly tilted like a stamp. */
+  font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+  font-weight: 600;
+  font-size: clamp(96px, 22vw, 480px);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-align: center;
+  white-space: nowrap;
+  transform: rotate(-1.2deg);
+  color: transparent;
+  background: linear-gradient(180deg, #4a4a4a 0%, #3a3a3a 55%, rgba(42, 42, 42, 0.55) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  user-select: none;
+  pointer-events: none;
+}
+@media (max-width: 820px) {
+  .footer-top {
+    grid-template-columns: 60px repeat(2, minmax(0, 1fr));
+    gap: 28px 40px;
+  }
+}

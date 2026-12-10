@@ -11,6 +11,8 @@ export interface PromptButtonProps {
   /** Set for external URLs: opens in a new tab with rel="noreferrer". */
   external?: boolean;
   onClick?: () => void;
+  className?: string;
+  ariaLabel?: string;
 }
 
 /**
@@ -25,10 +27,14 @@ export function PromptButton({
   href,
   external,
   onClick,
+  className,
+  ariaLabel,
 }: PromptButtonProps) {
   const hostRef = useRef<HTMLAnchorElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   usePixelCanvas(hostRef, canvasRef);
+
+  const classes = className ? `btn btn-primary ${className}` : "btn btn-primary";
 
   const inner = (
     <>
@@ -45,14 +51,15 @@ export function PromptButton({
           href={href}
           target="_blank"
           rel="noreferrer"
-          className="btn btn-primary"
+          className={classes}
+          aria-label={ariaLabel}
         >
           {inner}
         </a>
       );
     }
     return (
-      <Link ref={hostRef} href={href} className="btn btn-primary">
+      <Link ref={hostRef} href={href} className={classes} aria-label={ariaLabel}>
         {inner}
       </Link>
     );
@@ -62,7 +69,8 @@ export function PromptButton({
       ref={hostRef as never}
       type="button"
       onClick={onClick}
-      className="btn btn-primary"
+      className={classes}
+      aria-label={ariaLabel}
     >
       {inner}
     </button>

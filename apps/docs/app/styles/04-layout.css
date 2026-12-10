@@ -1,0 +1,101 @@
+/* --------------------------------------------------------------- layout */
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 9px 20px;
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  background: var(--color-inset);
+  border-bottom: 1px solid var(--color-line);
+}
+.banner .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: 9999px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 24%, transparent);
+}
+.banner a {
+  color: var(--color-fg);
+  font-weight: 500;
+}
+.banner a:hover {
+  color: var(--color-accent);
+}
+
+/* the sheet — one framed column floating on the same-colour page */
+.sheet-page {
+  min-height: 100vh;
+  padding: 0 16px;
+}
+/* the paper inside the sheet: a dot lattice that dissolves under the pointer.
+   Fixed to the sheet's own box so the dotted frame still reads, and painted
+   under the content (see .home > * below) so nothing loses a hover. */
+.sheet {
+  max-width: 1600px;
+  margin: 0 auto;
+  background-color: var(--color-sheet);
+  /* The frame is the sheet's own grid, not four dashed hairlines: a 4px
+     column of 2px dots every 8px down each side, and the same dots every
+     8px along the last edge. */
+  background-image: var(--grid-rail), var(--grid-rail), var(--grid-rule);
+  background-size: 4px 8px, 4px 8px, 8px 4px;
+  /* The rails share the rules' lattice: dot centres on x = 4 + 8k, and the
+     y phase lands a dot exactly on the header's bottom rule (y 65 in a 67px
+     bar), so each top corner closes as one corner, not two near-misses. */
+  background-position: 2px 0, calc(100% - 6px) 0, left bottom;
+  background-repeat: repeat-y, repeat-y, repeat-x;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+/* A canvas is a replaced element: its intrinsic 300x150 wins over insets, so
+   the box is sized explicitly to the sheet (max 1600px inside the 16px gutter). */
+.grain-field {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: min(1600px, calc(100% - 32px));
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 700ms var(--ease-out);
+}
+.grain-field[data-ready="true"] {
+  opacity: 1;
+}
+.home > *:not(.grain-field) {
+  position: relative;
+  z-index: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .grain-field {
+    transition: none;
+  }
+}
+
+:root {
+  /* anchored targets and focused elements clear the sticky header */
+  scroll-padding-block-start: 67px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.wrap-wide {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 24px;
+}

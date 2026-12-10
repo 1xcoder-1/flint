@@ -1,0 +1,21 @@
+/* --------------------------------------------------- dissolve token mapping
+   The grain components read --dissolve-* tokens (kit.ts → token()).
+   Upstream ships a light/dark system palette. The docs site is always dark,
+   so every dissolve token resolves to a site token. Product API, not chrome. */
+:root {
+  --dissolve-background: var(--color-page);
+  --dissolve-surface: var(--color-surface);
+  --dissolve-surface-2: var(--color-line);
+  --dissolve-foreground: var(--color-fg);
+  --dissolve-muted: var(--color-muted);
+  --dissolve-primary: var(--color-accent);
+  --dissolve-primary-foreground: var(--color-accent-ink);
+  --dissolve-success: rgb(74 222 128);
+  --dissolve-danger: rgb(255 92 92);
+  --dissolve-danger-foreground: #ffffff;
+  --dissolve-accent: var(--color-accent);
+  --dissolve-border: color-mix(in srgb, var(--color-fg) 12%, transparent);
+  --dissolve-chart-1: rgb(168 189 118);
+  --dissolve-chart-2: rgb(201 201 205);
+  --dissolve-chart-3: rgb(108 108 116);
+}

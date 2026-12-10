@@ -14,3 +14,4 @@ skills-lock.json
 
 # Internal planning docs and one-off scripts, not for the public repo
 docs/superpowers/
+/.pnpm-store/

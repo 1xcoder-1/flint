@@ -27,6 +27,7 @@ interface Rect {
 interface DirCtx {
   hover: (el: HTMLElement) => void;
   unhover: (el: HTMLElement) => void;
+  register: (el: HTMLElement, id: string, active: boolean) => void;
 }
 
 const Ctx = createContext<DirCtx | null>(null);
@@ -69,15 +70,29 @@ function Odometer({ n }: { n: number }) {
 
 export interface WordProps {
   children: ReactNode;
+  /** Stable identity for this word; the host parks its selection frame on
+   * whichever registered word is flagged active (the current nav link). */
+  id?: string;
+  /** Keep the selection frame parked on this word while nothing is hovered. */
+  active?: boolean;
 }
 
 /** A selectable word: muted until the pointer reaches it, then it fills
  * with the bright colour from the edge the pointer came in, and the
  * selection frame slides over from the previous word. */
-export function Word({ children }: WordProps) {
+export function Word({ children, id, active }: WordProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const fillRef = useRef<HTMLSpanElement>(null);
   const ctx = useContext(Ctx);
+
+  /* Publish the node (and its active flag) to the host so the frame can rest
+     on the current selection, not only under the pointer. */
+  useEffect(() => {
+    if (!id) return;
+    const el = ref.current;
+    if (!el) return;
+    ctx?.register(el, id, !!active);
+  }, [ctx, id, active]);
 
   useEffect(() => {
     const el = ref.current;
@@ -144,12 +159,16 @@ export function Word({ children }: WordProps) {
 export interface DirectionSelectProps {
   children: ReactNode;
   className?: string;
+  /** When set, the frame parks on the registered Word whose id matches this
+   * whenever the pointer is not over any word, instead of disappearing. */
+  activeId?: string;
 }
 
 /** Wrap a sentence; every <Word> inside becomes a selectable layer. */
 export function DirectionSelect({
   children,
   className,
+  activeId,
 }: DirectionSelectProps) {
   // Must be an inline element: DirectionSelect renders inside <p> in the hero,
   // and a <div> child of <p> is invalid HTML (causes a hydration error).
@@ -167,6 +186,52 @@ export function DirectionSelect({
   const vel = useRef<Rect>({ x: 0, y: 0, w: 0, h: 0 });
   const raf = useRef(0);
   const last = useRef(0);
+  /* The frame no longer vanishes on leave: it falls back ("parks") on the
+     word the host was told is the current selection. */
+  const registry = useRef(new Map<string, { el: HTMLElement; active: boolean }>());
+
+  const measure = useCallback((el: HTMLElement): Rect | null => {
+    const host = hostRef.current;
+    if (!host) return null;
+    const hr = host.getBoundingClientRect();
+    const wr = el.getBoundingClientRect();
+    return { x: wr.left - hr.left, y: wr.top - hr.top, w: wr.width, h: wr.height };
+  }, []);
+
+  useEffect(() => {
+    if (active.current.size) return;
+    /* The current selection moved while nothing is hovered: put the parked
+       frame onto the new word immediately. */
+    const entry = activeId ? registry.current.get(activeId) : undefined;
+    if (entry?.active) {
+      const next = measure(entry.el);
+      if (next) {
+        if (hideTimer.current) {
+          clearTimeout(hideTimer.current);
+          hideTimer.current = null;
+        }
+        visible.current = true;
+        cur.current = next;
+        vel.current = { x: 0, y: 0, w: 0, h: 0 };
+        target.current = next;
+        setRect({ ...next });
+        setShown(true);
+      }
+      return;
+    }
+    /* The selection went away (e.g. navigating back to the home page, where no
+       section is in view yet): un-park, or the frame and its size tag would
+       stay frozen on the last word forever. */
+    if (!activeId) {
+      if (hideTimer.current) {
+        clearTimeout(hideTimer.current);
+        hideTimer.current = null;
+      }
+      visible.current = false;
+      target.current = null;
+      setShown(false);
+    }
+  }, [activeId, measure]);
 
   const tick = useCallback((now: number) => {
     raf.current = 0;
@@ -231,17 +296,37 @@ export function DirectionSelect({
         active.current.delete(el);
         if (!active.current.size && !hideTimer.current) {
           // Grace period: a hover on the next word (across the space between)
-          // cancels this and glides instead of re-snapping.
+          // cancels this and glides instead of re-snapping. With a current
+          // selection (activeId) the frame parks there instead of hiding.
           hideTimer.current = setTimeout(() => {
             hideTimer.current = null;
+            const entry = activeId
+              ? registry.current.get(activeId)
+              : undefined;
+            const next =
+              entry?.active && entry.el.isConnected
+                ? measure(entry.el)
+                : null;
+            if (next) {
+              visible.current = true;
+              cur.current = next;
+              vel.current = { x: 0, y: 0, w: 0, h: 0 };
+              target.current = next;
+              setRect({ ...next });
+              setShown(true);
+              return;
+            }
             visible.current = false;
             target.current = null;
             setShown(false);
           }, 160);
         }
       },
+      register: (el, id, active) => {
+        registry.current.set(id, { el, active });
+      },
     }),
-    [tick],
+    [tick, activeId, measure],
   );
 
   useEffect(

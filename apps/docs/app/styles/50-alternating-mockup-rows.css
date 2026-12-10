@@ -1,0 +1,56 @@
+/* ------------------------------------------- alternating mockup rows */
+.alt-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+.alt-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 48px;
+}
+.alt-row--flip .alt-copy {
+  order: 2;
+}
+.alt-row--flip .alt-win {
+  order: 1;
+}
+@media (max-width: 820px) {
+  .alt-rows {
+    gap: 44px;
+  }
+  .alt-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .alt-row--flip .alt-copy,
+  .alt-row--flip .alt-win {
+    order: unset;
+  }
+}
+
+.alt-copy h3 {
+  font-size: var(--text-xl);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--color-fg);
+  margin: 0 0 12px;
+}
+.alt-copy p {
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--color-muted);
+  margin: 0;
+}
+.alt-copy code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  color: var(--color-ink);
+}
+
+.alt-win-tab[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-line));
+  color: var(--color-accent);
+}

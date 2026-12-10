@@ -12,6 +12,39 @@ const ORDER = [
   ...EFFECTS.map((e) => ({ href: `/docs/effects/${e.slug}`, title: e.name })),
 ];
 
+/** The arrow is the only mark in the tile: direction, then the target by name. */
+function Arrow({ dir }: { dir: "l" | "r" }) {
+  return (
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden>
+      <path
+        d={dir === "l" ? "M10.5 3.25 5.75 8l4.75 4.75" : "M5.5 3.25 10.25 8 5.5 12.75"}
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+type Page = { href: string; title: string };
+
+function Card({ page, dir }: { page: Page; dir: "prev" | "next" }) {
+  return (
+    <Link
+      className={`pager-card is-${dir}`}
+      href={page.href}
+      rel={dir === "prev" ? "prev" : "next"}
+    >
+      <span className="pager-arrow"><Arrow dir={dir === "prev" ? "l" : "r"} /></span>
+      <span className="pager-copy">
+        <span className="pager-dir">{dir === "prev" ? "Previous" : "Next"}</span>
+        <span className="pager-title">{page.title}</span>
+      </span>
+    </Link>
+  );
+}
+
 /**
  * Two cards at the foot of every docs page: where you came from and where
  * you go next. Renders nothing on pages outside the reading order.
@@ -26,44 +59,8 @@ export function DocsPager() {
 
   return (
     <nav className="docs-pager" aria-label="Documentation pages">
-      {prev ? (
-        <Link className="pager-card" href={prev.href}>
-          <span className="pager-dir">
-            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden>
-              <path
-                d="M10 3.5 5.5 8 10 12.5"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            Previous
-          </span>
-          <span className="pager-title">{prev.title}</span>
-        </Link>
-      ) : (
-        <span aria-hidden />
-      )}
-      {next ? (
-        <Link className="pager-card is-next" href={next.href}>
-          <span className="pager-dir">
-            Next
-            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden>
-              <path
-                d="M6 3.5 10.5 8 6 12.5"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </span>
-          <span className="pager-title">{next.title}</span>
-        </Link>
-      ) : (
-        <span aria-hidden />
-      )}
+      {prev ? <Card page={prev} dir="prev" /> : null}
+      {next ? <Card page={next} dir="next" /> : null}
     </nav>
   );
 }

@@ -1,0 +1,79 @@
+/* ---------- Responsive (upstream breakpoints) ---------- */
+@media (max-width: 860px) {
+  .fx-view {
+    padding: 20px 18px 40px;
+    border-radius: var(--r-md);
+  }
+  .fx-view h1 {
+    font-size: var(--text-2xl);
+  }
+  .fx-view .toolbar {
+    align-items: flex-start;
+  }
+  .fx-view .toolbar-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .fx-view .stage {
+    height: 300px;
+    border-radius: var(--r-md);
+  }
+  .fx-view .tiles,
+  .fx-view .pg {
+    grid-template-columns: 1fr;
+  }
+  .fx-view .pg-stage {
+    min-height: 320px;
+  }
+  .fx-view .tile {
+    height: 260px;
+  }
+  .fx-view .opt-table td:nth-child(4) {
+    min-width: 220px;
+  }
+  .fx-view .gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .fx-view .gallery {
+    grid-template-columns: 1fr;
+  }
+  .fx-view .g-thumb {
+    height: 190px;
+  }
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}

@@ -14,14 +14,13 @@ export function Footer() {
           <Link href="/docs/examples">Examples</Link>
         </nav>
         <nav className="footer-col" aria-label="Effects">
-          <Link href="/docs/effects">All effects</Link>
           <Link href="/docs/effects/dust">Dust</Link>
           <Link href="/docs/effects/gather">Gather</Link>
           <Link href="/docs/effects/morph">Morph</Link>
         </nav>
         <nav className="footer-col" aria-label="Project">
           <a
-            href="https://github.com/1xcoder-1/swash"
+            href="https://github.com/1xcoder-1/flint"
             target="_blank"
             rel="noreferrer"
           >

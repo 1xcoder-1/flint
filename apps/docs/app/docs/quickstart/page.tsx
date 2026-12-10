@@ -1,115 +1,78 @@
 import Link from "next/link";
-import { CodeBlock } from "@/components/code-block";
 import { InstallTabs } from "@/components/install-tabs";
+import { FxCode } from "@/components/fx/fx-kit";
+
+export const metadata = { title: "Quickstart" };
 
 export default function Quickstart() {
   return (
-    <>
-      <h1>Quickstart</h1>
-      <p className="lead">
-        Install the package, attach one ref to any element, and call one
-        function. The grain engine snapshots the node, runs the effect and
-        resolves when the last grain lands. No config, no CSS framework
-        required.
-      </p>
+    <div className="fx-view">
+      <header className="head">
+        <h1>Quickstart</h1>
+        <p className="sub">
+          One ref, one call. The engine snapshots the node, runs the effect and
+          resolves when the last grain lands.
+        </p>
+      </header>
 
-      <h2>1. Install</h2>
+      <h2 className="section-title">1. Install</h2>
       <InstallTabs />
-      <p>
-        Flint is a single ESM + CJS package with React 18+ as its only peer
-        dependency. All twenty-three effects share one hand-written Canvas2D grain
-        engine, and the whole surface tree-shakes to what you import —
-        pulling in <code className="inline-code">useDissolve</code> gets you
-        the hook and the engine, nothing else.
+      <p className="dc-text">
+        A single ESM + CJS package with React 18+ as its only peer. The surface
+        tree-shakes to what you import — pulling in <code>useFlint</code> gets
+        you the hook and the engine, nothing else.
       </p>
 
-      <h2>2. Dissolve anything</h2>
-      <CodeBlock
-        caption="inbox.tsx"
-        copy={`import { useDissolve } from "react-flint";\n\nexport function MailRow({ mail, onRemove }) {\n  const { ref, dissolving, dissolve } = useDissolve();\n\n  return (\n    <div\n      ref={ref}\n      style={{ opacity: dissolving ? 0 : 1 }}\n      onClick={async () => {\n        await dissolve({ preset: "dust", grain: 3, duration: 1500 });\n        onRemove(mail.id);\n      }}\n    >\n      {mail.subject}\n    </div>\n  );\n}`}
+      <h2 className="section-title">2. Flint anything</h2>
+      <p className="dc-text">
+        Hide the original with <code>flinting</code>, do your state update
+        after the <code>await</code>.
+      </p>
+      <FxCode
+        title="inbox.tsx"
+        code={`import { useFlint } from "react-flint";\n\nexport function MailRow({ mail, onRemove }) {\n  const { ref, flinting, flint } = useFlint();\n\n  return (\n    <div\n      ref={ref}\n      style={{ opacity: flinting ? 0 : 1 }}\n      onClick={async () => {\n        await flint({ preset: "dust", grain: 3, duration: 1500 });\n        onRemove(mail.id);\n      }}\n    >\n      {mail.subject}\n    </div>\n  );\n}`}
       />
-      <p>
-        The hook is a client component boundary already marked for you, so this
-        works straight away in a Next.js App Router page, a Remix route, or any
-        Vite React app. Hide the original with{" "}
-        <code className="inline-code">dissolving</code> and do your state
-        update after the <code className="inline-code">await</code>.
+      <p className="dc-note">
+        The hook is already a client boundary, so this drops straight into a Next
+        App Router page, a Remix route or a Vite app.
       </p>
 
-      <h3>The twenty-three presets</h3>
-      <p>
-        Exits: <code className="inline-code">dust</code>,{" "}
-        <code className="inline-code">sand</code>,{" "}
-        <code className="inline-code">ember</code>,{" "}
-        <code className="inline-code">pixel</code>,{" "}
-        <code className="inline-code">vortex</code>,{" "}
-        <code className="inline-code">shatter</code>,{" "}
-        <code className="inline-code">stream</code>,{" "}
-        <code className="inline-code">puff</code>,{" "}
-        <code className="inline-code">shred</code>,{" "}
-        <code className="inline-code">crush</code>,{" "}
-        <code className="inline-code">ripple</code>. Entrances:{" "}
-        <code className="inline-code">gather</code>,{" "}
-        <code className="inline-code">rain</code>,{" "}
-        <code className="inline-code">print</code>,{" "}
-        <code className="inline-code">sparkle</code>,{" "}
-        <code className="inline-code">sink</code>. Gestures:{" "}
-        <code className="inline-code">snap</code>,{" "}
-        <code className="inline-code">fling</code>,{" "}
-        <code className="inline-code">charge</code>. Special:{" "}
-        <code className="inline-code">morph</code>,{" "}
-        <code className="inline-code">zap</code>. Casual:{" "}
-        <code className="inline-code">peel</code>,{" "}
-        <code className="inline-code">melt</code>.
-      </p>
-
-      <h2>3. Use the ready-made wrappers</h2>
-      <p>
-        For the common shapes there is a purpose-built hook so you do not have
-        to wire the gesture yourself:
-      </p>
-      <CodeBlock
-        copy={`import { DissolveIn, useDissolveMorph, useDissolvePeel } from "react-flint";\n\n// Mount with a grain entrance\n<DissolveIn preset="gather">assembled</DissolveIn>\n\n// Cross-fade two views by brightness\nconst { refA, refB, morph } = useDissolveMorph();\n\n// Drag a sticker corner, it peels and flies\nconst { ref, gesture, style } = useDissolvePeel({ onCommit: drop });`}
+      <h2 className="section-title">3. Reach for a wrapper</h2>
+      <p className="dc-text">For the common shapes, do not wire the gesture yourself:</p>
+      <FxCode
+        code={`import { FlintIn, useFlintMorph, useFlintPeel } from "react-flint";\n\n// Mount with a grain entrance\n<FlintIn preset="gather">assembled</FlintIn>\n\n// Cross-fade two views by brightness\nconst { refA, refB, morph } = useFlintMorph();\n\n// Drag a sticker corner, it peels and flies\nconst { ref, gesture, style } = useFlintPeel({ onCommit: drop });`}
       />
-      <p>
-        <code className="inline-code">useDissolveHold</code> is the same idea
-        for press-and-hold: hold to charge the grain, release to commit.
+      <p className="dc-note">
+        <code>useFlintHold</code> is the same idea for press-and-hold: hold to
+        charge, release to commit.
       </p>
 
-      <h2>4. Respect reduced motion</h2>
-      <p>
-        You do nothing. The engine reads{" "}
-        <code className="inline-code">prefers-reduced-motion</code> through a
-        live subscription — the effect is skipped and the promise resolves at
-        once, so your state update after the <code className="inline-code">await</code>{" "}
-        still runs. Toggling the OS setting mid-session works without a reload.
-        See <Link className="inline" href="/docs/accessibility">Accessibility</Link>{" "}
-        for the details.
+      <h2 className="section-title">4. Motion off, logic on</h2>
+      <p className="dc-text">
+        Nothing to wire. The engine reads <code>prefers-reduced-motion</code> live
+        and resolves at once, so the code after your <code>await</code> still
+        runs. <Link href="/docs/accessibility">See the accessibility page</Link>.
       </p>
 
-      <h2>Next steps</h2>
-      <ul>
-        <li>
-          <Link className="inline" href="/docs/effects">
-            All effects
-          </Link>
-          : the twenty-three presets, each with a tunable playground and copy-paste
-          code
-        </li>
-        <li>
-          <Link className="inline" href="/docs/examples">
-            Examples
-          </Link>{" "}
-          : every effect running live on one page
-        </li>
-        <li>
-          Start with{" "}
-          <Link className="inline" href="/docs/effects/dust">
-            Dust
-          </Link>{" "}
-          if you just want something to blow away.
-        </li>
+      <h2 className="section-title">Where to next</h2>
+      <ul className="dc-note">
+        <li><Link href="/docs/examples">Examples</Link> — every effect running on one page</li>
+        <li><Link href="/docs/effects/dust">Dust</Link> — if you just want something to blow away</li>
       </ul>
-    </>
+
+      <h2 className="section-title">The presets</h2>
+      <div className="dc-table-wrap">
+        <table className="dc-table">
+          <thead><tr><th>Group</th><th>Presets</th></tr></thead>
+          <tbody>
+            <tr><td>Exits</td><td><code>dust sand ember pixel vortex shatter stream puff shred crush ripple crumble sweep evaporate ash glitch frost scatter</code></td></tr>
+            <tr><td>Entrances</td><td><code>gather rain print sparkle sink unfold bloom dew weave tide</code></td></tr>
+            <tr><td>Gestures</td><td><code>snap fling charge</code></td></tr>
+            <tr><td>Special</td><td><code>morph zap iris blinds tunnel phosphor</code></td></tr>
+            <tr><td>Casual</td><td><code>peel melt confetti fizz popcorn</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   );
 }

@@ -1,0 +1,73 @@
+/* -------------------------------------------------- terminal text blocks */
+.t-cmd {
+  color: #fff;
+  min-height: 1.75em;
+}
+.t-prompt {
+  color: var(--color-faint);
+}
+
+.cat {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.cursor-block {
+  display: inline-block;
+  width: 9px;
+  height: 17px;
+  background: #e6e6e6;
+  vertical-align: -2px;
+  animation: blink 1.05s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.stage-cta {
+  text-align: center;
+  margin: 22px auto 0;
+}
+.t-install {
+  color: var(--color-muted);
+  margin: 2px 0 16px;
+}
+.t-code {
+  font-family: var(--font-mono);
+  margin-bottom: 16px;
+  counter-reset: line;
+}
+.t-code .cl {
+  counter-increment: line;
+  position: relative;
+  padding-left: 28px;
+  white-space: pre;
+  overflow-x: auto;
+}
+.t-code .cl::before {
+  content: counter(line);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 16px;
+  text-align: right;
+  color: var(--color-faint);
+  font-size: var(--text-xs);
+  opacity: 0.5;
+}
+.t-preview {
+  margin: 16px 0 0;
+  color: var(--color-muted);
+}
+.t-preview .t-ok {
+  color: var(--color-accent);
+  margin-right: 6px;
+}
+
+.t-stat .check {
+  color: #2ea043;
+  font-weight: 500;
+}

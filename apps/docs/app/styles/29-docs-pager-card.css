@@ -1,0 +1,99 @@
+/* ------------------------------------------------------- docs pager card
+   Two directions out of the page. Same dark chip family as the header arrows: a
+   quiet tile with the direction in words, the target's glyph if it has one, and an
+   arrow that answers the hover. */
+.docs-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 28px 0 0;
+}
+.doc > .fx-view + .docs-pager {
+  margin: 24px 32px 0;
+}
+.pager-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  transition: background 0.2s, box-shadow 0.2s, transform 0.25s var(--ease-out);
+}
+.pager-card:hover {
+  background: var(--color-line);
+  box-shadow: inset 0 0 0 1px rgba(138, 180, 255, 0.34);
+}
+.pager-card:active {
+  transform: scale(0.99);
+}
+.pager-card.is-next {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.pager-arrow {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--color-line);
+  color: #cdcdcd;
+  transition: background 0.2s, color 0.2s, transform 0.25s var(--ease-out);
+}
+.pager-card:hover .pager-arrow {
+  background: rgba(138, 180, 255, 0.16);
+  color: var(--color-accent);
+}
+.pager-card.is-prev:hover .pager-arrow {
+  transform: translateX(-3px);
+}
+.pager-card.is-next:hover .pager-arrow {
+  transform: translateX(3px);
+}
+.pager-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.pager-dir {
+  font-size: var(--text-xs);
+  font-weight: 620;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.pager-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-sm);
+  font-weight: 560;
+  line-height: 1.3;
+  color: var(--color-fg);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: color 0.2s;
+}
+.pager-card.is-next .pager-title {
+  justify-content: flex-end;
+}
+.pager-card:hover .pager-title {
+  color: var(--color-accent);
+}
+
+.pager-card:hover .pager-glyph {
+  color: var(--color-accent);
+}
+
+.props-card .props {
+  margin: 0;
+  border: none;
+  border-radius: 19px;
+  background: var(--color-card);
+}
