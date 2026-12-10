@@ -1,14 +1,28 @@
-/* Grain engine hooks: run any of the 33 grain effects on any element. */
-export { useDissolve } from "./effects/use-grain";
+/* Grain engine hooks: run any of the 42 grain effects on any element. */
+export { useFlint } from "./effects/use-grain";
 export {
-  DissolveIn, useDissolveHold, useDissolveMorph, useDissolvePeel,
+  FlintIn, useFlintHold, useFlintMorph, useFlintPeel,
 } from "./effects/wrappers";
-export type { DissolveInProps } from "./effects/wrappers";
+export type { FlintInProps, UseFlintHoldOptions, UseFlintPeelOptions } from "./effects/wrappers";
 export type {
-  DissolveOptions,
+  FlintOptions,
   SwashBox,
   SwashOrigin,
   SwashPoint,
   SwashPreset,
-  UseDissolveResult,
+  UseFlintResult,
 } from "./effects/types";
+
+/* Names from 0.1.0, kept so existing imports keep working. Same functions, only the names
+   changed: prefer the Flint names and see docs/migration in the docs site. */
+/** @deprecated Renamed to `useFlint`. Same hook, same return value. */
+export { useFlint as useDissolve } from "./effects/use-grain";
+/** @deprecated Renamed to `FlintIn`, `useFlintHold`, `useFlintMorph` and `useFlintPeel`. */
+export {
+  FlintIn as DissolveIn, useFlintHold as useDissolveHold,
+  useFlintMorph as useDissolveMorph, useFlintPeel as useDissolvePeel,
+} from "./effects/wrappers";
+/** @deprecated Renamed to `FlintInProps`. */
+export type { FlintInProps as DissolveInProps } from "./effects/wrappers";
+/** @deprecated Renamed to `FlintOptions` and `UseFlintResult`. */
+export type { DissolveOptions, UseDissolveResult } from "./effects/types";

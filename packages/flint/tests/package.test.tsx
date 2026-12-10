@@ -5,11 +5,11 @@ import { fileURLToPath } from "node:url";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import {
-  DissolveIn,
-  useDissolve,
-  useDissolveHold,
-  useDissolveMorph,
-  useDissolvePeel,
+  FlintIn,
+  useFlint,
+  useFlintHold,
+  useFlintMorph,
+  useFlintPeel,
 } from "../src/index";
 
 /**
@@ -20,8 +20,8 @@ import {
  */
 
 const samples = [
-  <DissolveIn preset="gather">assembled</DissolveIn>,
-  <DissolveIn preset="dust">blown away</DissolveIn>,
+  <FlintIn preset="gather">assembled</FlintIn>,
+  <FlintIn preset="dust">blown away</FlintIn>,
 ];
 
 describe("ssr safety", () => {
@@ -35,7 +35,7 @@ describe("ssr safety", () => {
   });
 
   it("keeps the words in the markup, where a reader without script finds them", () => {
-    expect(renderToString(<DissolveIn preset="gather">assembled</DissolveIn>)).toContain("assembled");
+    expect(renderToString(<FlintIn preset="gather">assembled</FlintIn>)).toContain("assembled");
   });
 
   it("renders without saying anything", () => {
@@ -55,10 +55,10 @@ describe("ssr safety", () => {
   });
 
   it("exports the hooks the docs promise", () => {
-    expect(useDissolve).toBeTypeOf("function");
-    expect(useDissolveHold).toBeTypeOf("function");
-    expect(useDissolveMorph).toBeTypeOf("function");
-    expect(useDissolvePeel).toBeTypeOf("function");
+    expect(useFlint).toBeTypeOf("function");
+    expect(useFlintHold).toBeTypeOf("function");
+    expect(useFlintMorph).toBeTypeOf("function");
+    expect(useFlintPeel).toBeTypeOf("function");
   });
 
   it("keeps effect internals in a meaningfully named folder", () => {
@@ -90,6 +90,7 @@ describe("ssr safety", () => {
   it("keeps the compatibility export names", () => {
     const entry = readFileSync(new URL("../src/index.ts", import.meta.url), "utf8");
     const exports = [
+      "useFlint", "FlintIn", "useFlintHold", "useFlintMorph", "useFlintPeel",
       "useDissolve", "DissolveIn", "useDissolveHold", "useDissolveMorph",
       "useDissolvePeel", "DissolveInProps", "DissolveOptions", "SwashBox",
       "SwashOrigin", "SwashPoint", "SwashPreset", "UseDissolveResult",
