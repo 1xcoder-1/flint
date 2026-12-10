@@ -6,11 +6,6 @@
 
 Turn real React elements into dust, embers, shards, flowing sand, and more — then bring them back together with a library of 42 Canvas2D effects.
 
-[![npm version](https://img.shields.io/npm/v/react-flint?color=cb7657)](https://www.npmjs.com/package/react-flint)
-[![npm downloads](https://img.shields.io/npm/dm/react-flint)](https://www.npmjs.com/package/@flintt/react-flint)
-[![CI](https://github.com/1xcoder-1/flint/actions/workflows/ci.yml/badge.svg)](https://github.com/1xcoder-1/flint/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-6b806c.svg)](LICENSE)
-
 [Get started](#quick-start) · [Effects](#42-effects) · [API](#api-at-a-glance) · [Documentation source](apps/docs/README.md) · [npm package](https://www.npmjs.com/package/react-flint)
 
 </div>
