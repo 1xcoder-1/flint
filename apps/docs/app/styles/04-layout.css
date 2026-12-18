@@ -63,7 +63,8 @@
   left: 50%;
   translate: -50% 0;
   width: min(1600px, calc(100% - 32px));
-  height: 100%;
+  /* 22px extra so the scroll-drift transform never leaves a gap at the bottom */
+  height: calc(100% + 22px);
   z-index: 0;
   pointer-events: none;
   opacity: 0;

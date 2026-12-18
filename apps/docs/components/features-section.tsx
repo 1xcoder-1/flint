@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface FeaturePillar {
   number: string;
@@ -55,19 +55,46 @@ const STEP_TO_EDGE = [-1, 0, -1, 1, -1, 2, -1, 4, -1, 3, -1];
 
 export function FeaturesSection() {
   const [step, setStep] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const id = window.setInterval(() => {
-      setStep((s) => (s + 1) % 11);
-    }, 1250); // keep in sync with --fx-dur in globals.css (.stamped-grid)
-    return () => window.clearInterval(id);
+    const node = sectionRef.current;
+    if (!node) return;
+    let id: number | undefined;
+    const start = () => {
+      if (id !== undefined) return;
+      id = window.setInterval(() => {
+        setStep((s) => (s + 1) % 11);
+      }, 1250); // keep in sync with --fx-dur in globals.css (.stamped-grid)
+    };
+    const stop = () => {
+      if (id === undefined) return;
+      window.clearInterval(id);
+      id = undefined;
+    };
+    /* The card glow repaints heavy drop-shadow filters. Only run the cycle
+       while the section is near the viewport so other sections stay smooth. */
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) start();
+          else stop();
+        }
+      },
+      { rootMargin: "160px 0px" },
+    );
+    io.observe(node);
+    return () => {
+      stop();
+      io.disconnect();
+    };
   }, []);
 
   const activeCard = STEP_TO_CARD[step];
   const activeEdge = STEP_TO_EDGE[step];
 
   return (
-    <section className="section" id="features">
+    <section className="section" id="features" ref={sectionRef}>
       <div className="section-head">
         <h2>Built for real interfaces.</h2>
         <p>
