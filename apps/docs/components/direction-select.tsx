@@ -106,31 +106,55 @@ export function Word({ children, id, active }: WordProps) {
           : dir === "top"
             ? "inset(0 0 100% 0)"
             : "inset(100% 0 0 0)";
+    /* The header hides the fill layer. Skip its style work there so hovering
+       a nav link never forces a synchronous layout pass. */
+    let hasFill = false;
+    const fillVisible = () => {
+      hasFill = getComputedStyle(fill).display !== "none";
+      return hasFill;
+    };
+    let raf = 0;
     const enter = (event: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      const sides: Array<[string, number]> = [
-        ["left", event.clientX - r.left],
-        ["right", r.right - event.clientX],
-        ["top", event.clientY - r.top],
-        ["bottom", r.bottom - event.clientY],
-      ];
-      const dir = sides.reduce((a, b) => (b[1] < a[1] ? b : a))[0];
-      fill.style.transition = "none";
-      fill.style.clipPath = clipFor(dir);
-      // Force the hidden clip to commit before animating in, so the sweep
-      // starts from the edge the pointer entered rather than the last side.
-      void fill.offsetWidth;
-      fill.style.transition = "";
-      fill.style.clipPath = "inset(0 0 0 0)";
+      if (fillVisible()) {
+        const r = el.getBoundingClientRect();
+        const sides: Array<[string, number]> = [
+          ["left", event.clientX - r.left],
+          ["right", r.right - event.clientX],
+          ["top", event.clientY - r.top],
+          ["bottom", r.bottom - event.clientY],
+        ];
+        const dir = sides.reduce((a, b) => (b[1] < a[1] ? b : a))[0];
+        cancelAnimationFrame(raf);
+        fill.style.transition = "none";
+        fill.style.clipPath = clipFor(dir);
+        // Commit the hidden clip on the next frame instead of reading
+        // offsetWidth (a forced reflow), then sweep the fill in.
+        if (reduced()) {
+          fill.style.clipPath = "inset(0 0 0 0)";
+        } else {
+          raf = requestAnimationFrame(() => {
+            raf = requestAnimationFrame(() => {
+              fill.style.transition = "";
+              fill.style.clipPath = "inset(0 0 0 0)";
+            });
+          });
+        }
+      }
       ctx?.hover(el);
     };
     const leave = () => {
-      fill.style.transition = "";
-      fill.style.clipPath = "inset(0 100% 0 0)";
+      if (hasFill) {
+        cancelAnimationFrame(raf);
+        fill.style.transition = "";
+        fill.style.clipPath = "inset(0 100% 0 0)";
+      }
       ctx?.unhover(el);
     };
     const focus = () => {
-      fill.style.clipPath = "inset(0 0 0 0)";
+      if (fillVisible()) {
+        cancelAnimationFrame(raf);
+        fill.style.clipPath = "inset(0 0 0 0)";
+      }
       ctx?.hover(el);
     };
     const blur = leave;
@@ -139,6 +163,7 @@ export function Word({ children, id, active }: WordProps) {
     el.addEventListener("focus", focus);
     el.addEventListener("blur", blur);
     return () => {
+      cancelAnimationFrame(raf);
       el.removeEventListener("pointerenter", enter);
       el.removeEventListener("pointerleave", leave);
       el.removeEventListener("focus", focus);
@@ -173,8 +198,10 @@ export function DirectionSelect({
   // Must be an inline element: DirectionSelect renders inside <p> in the hero,
   // and a <div> child of <p> is invalid HTML (causes a hydration error).
   const hostRef = useRef<HTMLSpanElement>(null);
-  const [rect, setRect] = useState<Rect | null>(null);
-  const [shown, setShown] = useState(false);
+  const frameRef = useRef<HTMLSpanElement>(null);
+  const tagRef = useRef<HTMLSpanElement>(null);
+  const [dims, setDims] = useState({ w: 0, h: 0 });
+  const dimsRef = useRef({ w: 0, h: 0 });
   const active = useRef<Set<HTMLElement>>(new Set());
   // The frame stays "visible" through the tiny gap between two words, so
   // moving from one word to the next glides with the spring instead of
@@ -198,6 +225,33 @@ export function DirectionSelect({
     return { x: wr.left - hr.left, y: wr.top - hr.top, w: wr.width, h: wr.height };
   }, []);
 
+  /* Paint the frame directly on the DOM node. The spring in tick() runs at
+     60fps, so keeping it out of React state avoids a full re-render per frame
+     and keeps the navbar hover response smooth. The odometer only updates
+     when the rounded width or height changes. */
+  const paint = useCallback((r: Rect | null, visibleNow: boolean) => {
+    const el = frameRef.current;
+    if (!el) return;
+    if (!r) {
+      el.style.opacity = "0";
+      return;
+    }
+    el.style.transform = `translate(${r.x}px, ${r.y}px)`;
+    el.style.width = `${r.w}px`;
+    el.style.height = `${r.h}px`;
+    el.style.opacity = visibleNow ? "1" : "0";
+    if (tagRef.current) {
+      tagRef.current.style.left = `${r.w / 2}px`;
+      tagRef.current.style.top = `${r.h}px`;
+    }
+    const w = Math.max(0, Math.round(r.w));
+    const h = Math.max(0, Math.round(r.h));
+    if (w !== dimsRef.current.w || h !== dimsRef.current.h) {
+      dimsRef.current = { w, h };
+      setDims({ w, h });
+    }
+  }, []);
+
   useEffect(() => {
     if (active.current.size) return;
     /* The current selection moved while nothing is hovered: put the parked
@@ -214,8 +268,7 @@ export function DirectionSelect({
         cur.current = next;
         vel.current = { x: 0, y: 0, w: 0, h: 0 };
         target.current = next;
-        setRect({ ...next });
-        setShown(true);
+        paint(next, true);
       }
       return;
     }
@@ -229,9 +282,9 @@ export function DirectionSelect({
       }
       visible.current = false;
       target.current = null;
-      setShown(false);
+      paint(null, false);
     }
-  }, [activeId, measure]);
+  }, [activeId, measure, paint]);
 
   const tick = useCallback((now: number) => {
     raf.current = 0;
@@ -252,9 +305,9 @@ export function DirectionSelect({
       )
         moving = true;
     });
-    setRect({ ...cur.current });
+    paint(cur.current, true);
     if (moving) raf.current = requestAnimationFrame(tick);
-  }, []);
+  }, [paint]);
 
   const ctx = useMemo<DirCtx>(
     () => ({
@@ -274,7 +327,6 @@ export function DirectionSelect({
           w: wr.width,
           h: wr.height,
         };
-        setShown(true);
         if (!visible.current || reduced()) {
           // First appearance (or reduced motion): snap onto the word so the
           // frame is correct even before the spring has a chance to tick.
@@ -282,7 +334,7 @@ export function DirectionSelect({
           cur.current = next;
           vel.current = { x: 0, y: 0, w: 0, h: 0 };
           target.current = next;
-          setRect({ ...next });
+          paint(next, true);
           return;
         }
         // Already on a word: spring-glide to the new one.
@@ -312,13 +364,12 @@ export function DirectionSelect({
               cur.current = next;
               vel.current = { x: 0, y: 0, w: 0, h: 0 };
               target.current = next;
-              setRect({ ...next });
-              setShown(true);
+              paint(next, true);
               return;
             }
             visible.current = false;
             target.current = null;
-            setShown(false);
+            paint(null, false);
           }, 160);
         }
       },
@@ -326,7 +377,7 @@ export function DirectionSelect({
         registry.current.set(id, { el, active });
       },
     }),
-    [tick, activeId, measure],
+    [tick, activeId, measure, paint],
   );
 
   useEffect(
@@ -342,26 +393,19 @@ export function DirectionSelect({
       <span ref={hostRef} className={`ds ${className || ""}`}>
         {children}
         <span
+          ref={frameRef}
           aria-hidden
           className="ds-frame"
-          style={{
-            opacity: shown && rect ? 1 : 0,
-            transform: `translate(${rect ? rect.x : 0}px, ${rect ? rect.y : 0}px)`,
-            width: rect ? rect.w : 0,
-            height: rect ? rect.h : 0,
-          }}
+          style={{ opacity: 0 }}
         >
           <span className="ds-handle ds-handle-tl" />
           <span className="ds-handle ds-handle-tr" />
           <span className="ds-handle ds-handle-br" />
           <span className="ds-handle ds-handle-bl" />
-          <span
-            className="ds-tag"
-            style={{ left: rect ? rect.w / 2 : 0, top: rect ? rect.h : 0 }}
-          >
-            <Odometer n={rect ? rect.w : 0} />
+          <span ref={tagRef} className="ds-tag" style={{ left: 0, top: 0 }}>
+            <Odometer n={dims.w} />
             <span className="ds-times">×</span>
-            <Odometer n={rect ? rect.h : 0} />
+            <Odometer n={dims.h} />
           </span>
         </span>
       </span>

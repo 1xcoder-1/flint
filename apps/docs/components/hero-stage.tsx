@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { IconCheck, IconCopy } from "./brand-icons";
 import { copyText } from "./clipboard";
 
@@ -78,10 +78,11 @@ const CODE: React.ReactNode[] = [
 
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 
-function useElapsed() {
+function useElapsed(targetRef: RefObject<HTMLDivElement | null>) {
   const [el, setEl] = useState(0);
-  const raf = useRef(0);
   useEffect(() => {
+    const node = targetRef.current;
+    if (!node) return;
     const reduce =
       typeof matchMedia !== "undefined" &&
       matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -89,21 +90,51 @@ function useElapsed() {
       setEl(TL.cycle);
       return;
     }
-    let start = 0;
     const STEP = 50;
+    let raf = 0;
+    let start = 0;
+    let elapsed = 0;
     let last = -1;
+    let running = false;
     const tick = (t: number) => {
-      if (!start) start = t;
-      const at = Math.floor(((t - start) % TL.cycle) / STEP) * STEP;
+      /* Resume from the saved phase after the hero leaves and re-enters view. */
+      if (!start) start = t - elapsed;
+      elapsed = t - start;
+      const at = Math.floor((elapsed % TL.cycle) / STEP) * STEP;
       if (at !== last) {
         last = at;
         setEl(at);
       }
-      raf.current = requestAnimationFrame(tick);
+      raf = requestAnimationFrame(tick);
     };
-    raf.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf.current);
-  }, []);
+    const startLoop = () => {
+      if (running) return;
+      running = true;
+      start = 0;
+      raf = requestAnimationFrame(tick);
+    };
+    const stopLoop = () => {
+      if (!running) return;
+      running = false;
+      cancelAnimationFrame(raf);
+    };
+    /* Stop the loop while the hero is off screen; it otherwise re-renders
+       React every 50ms for the whole length of the page scroll. */
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) startLoop();
+          else stopLoop();
+        }
+      },
+      { rootMargin: "120px 0px" },
+    );
+    io.observe(node);
+    return () => {
+      stopLoop();
+      io.disconnect();
+    };
+  }, [targetRef]);
   return el;
 }
 
@@ -113,7 +144,8 @@ function vis(el: number, at: number): React.CSSProperties {
 }
 
 export function HeroStage() {
-  const el = useElapsed();
+  const shellRef = useRef<HTMLDivElement>(null);
+  const el = useElapsed(shellRef);
   const [copied, setCopied] = useState(false);
   const typed = CMD.slice(
     0,
@@ -127,7 +159,7 @@ export function HeroStage() {
   };
 
   return (
-    <div className="stage-shell">
+    <div className="stage-shell" ref={shellRef}>
       <div className="stage">
         <div className="stage-bar">
           <div className="stage-dots" aria-hidden="true">

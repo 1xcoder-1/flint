@@ -65,14 +65,9 @@
 
 .install-card {
   overflow: hidden;
-  background: var(--color-raised);
-  clip-path: polygon(
-    1% 0.8%, 16% 0%, 34% 1.2%, 52% 0.2%, 70% 1.3%, 86% 0.2%, 99% 0.6%,
-    100% 16%, 98.6% 36%, 99.8% 58%, 98.5% 78%, 99.6% 98%,
-    84% 100%, 66% 98.8%, 48% 99.8%, 30% 98.7%, 14% 99.8%, 1% 99.4%,
-    0% 80%, 1.4% 60%, 0.2% 40%, 1.5% 20%
-  );
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-fg) 6%, transparent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='1,0.8 16,0 34,1.2 52,0.2 70,1.3 86,0.2 99,0.6 100,16 98.6,36 99.8,58 98.5,78 99.6,98 84,100 66,98.8 48,99.8 30,98.7 14,99.8 1,99.4 0,80 1.4,60 0.2,40 1.5,20' fill='%231c1c1c' stroke='%23f2f2f3' stroke-opacity='0.07' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
 }
 /* The file tree fills the rest of the column, so the right side reads as one
    stack instead of two floating cards. */
